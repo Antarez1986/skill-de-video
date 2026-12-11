@@ -1,0 +1,532 @@
+{
+ "_leeme": "Catálogo de personajes animables. En el storyboard: {\"tipo\":\"personaje\",\"personaje\":\"sakura\",\"anim\":\"run\",\"x\":0.5,\"y\":0.8,\"altura\":0.28}. altura = fracción del alto del video. \"mira\": hacia dónde mira el sprite original; usa \"espejo\":true para invertirlo.",
+ "personajes": {
+  "sakura": {
+   "nombre": "Sakura",
+   "descripcion": "Heroína ninja chibi: pelo negro con mechas magenta y flor rosa, traje oscuro magenta, bufanda rosa.",
+   "manifest": "sakura",
+   "altura_ref": 245,
+   "mira": "derecha",
+   "animaciones": {
+    "idle": {
+     "archivos": [
+      "assets/characters/sakura/idle_00.png",
+      "assets/characters/sakura/idle_01.png",
+      "assets/characters/sakura/idle_02.png",
+      "assets/characters/sakura/idle_03.png",
+      "assets/characters/sakura/idle_04.png",
+      "assets/characters/sakura/idle_05.png"
+     ],
+     "fps": 8,
+     "bucle": true,
+     "nota": "respira y parpadea"
+    },
+    "run": {
+     "archivos": [
+      "assets/characters/sakura/run_00.png",
+      "assets/characters/sakura/run_01.png",
+      "assets/characters/sakura/run_02.png",
+      "assets/characters/sakura/run_03.png",
+      "assets/characters/sakura/run_04.png",
+      "assets/characters/sakura/run_05.png",
+      "assets/characters/sakura/run_06.png",
+      "assets/characters/sakura/run_07.png",
+      "assets/characters/sakura/run_08.png",
+      "assets/characters/sakura/run_09.png",
+      "assets/characters/sakura/run_10.png",
+      "assets/characters/sakura/run_11.png",
+      "assets/characters/sakura/run_12.png",
+      "assets/characters/sakura/run_13.png"
+     ],
+     "fps": 18,
+     "bucle": true,
+     "nota": ""
+    },
+    "run2": {
+     "archivos": [
+      "assets/characters/sakura/run2_00.png",
+      "assets/characters/sakura/run2_01.png",
+      "assets/characters/sakura/run2_02.png",
+      "assets/characters/sakura/run2_03.png",
+      "assets/characters/sakura/run2_04.png",
+      "assets/characters/sakura/run2_05.png",
+      "assets/characters/sakura/run2_06.png",
+      "assets/characters/sakura/run2_07.png"
+     ],
+     "fps": 14,
+     "bucle": true,
+     "nota": ""
+    },
+    "sprint": {
+     "archivos": [
+      "assets/characters/sakura/sprint_00.png",
+      "assets/characters/sakura/sprint_01.png",
+      "assets/characters/sakura/sprint_02.png",
+      "assets/characters/sakura/sprint_03.png",
+      "assets/characters/sakura/sprint_04.png"
+     ],
+     "fps": 16,
+     "bucle": true,
+     "nota": ""
+    },
+    "jump": {
+     "archivos": [
+      "assets/characters/sakura/jump_00.png",
+      "assets/characters/sakura/jump_01.png",
+      "assets/characters/sakura/jump_02.png",
+      "assets/characters/sakura/jump_03.png"
+     ],
+     "fps": 10,
+     "bucle": false,
+     "nota": ""
+    },
+    "atk": {
+     "archivos": [
+      "assets/characters/sakura/atk_00.png",
+      "assets/characters/sakura/atk_01.png",
+      "assets/characters/sakura/atk_02.png",
+      "assets/characters/sakura/atk_03.png",
+      "assets/characters/sakura/atk_04.png",
+      "assets/characters/sakura/atk_05.png",
+      "assets/characters/sakura/atk_06.png"
+     ],
+     "fps": 16,
+     "bucle": false,
+     "nota": "golpe de katana"
+    },
+    "hurt": {
+     "archivos": [
+      "assets/characters/sakura/hurt_00.png",
+      "assets/characters/sakura/hurt_01.png",
+      "assets/characters/sakura/hurt_02.png",
+      "assets/characters/sakura/hurt_03.png",
+      "assets/characters/sakura/hurt_04.png"
+     ],
+     "fps": 12,
+     "bucle": false,
+     "nota": ""
+    },
+    "death": {
+     "archivos": [
+      "assets/characters/sakura/death_00.png",
+      "assets/characters/sakura/death_01.png",
+      "assets/characters/sakura/death_02.png",
+      "assets/characters/sakura/death_03.png",
+      "assets/characters/sakura/death_04.png",
+      "assets/characters/sakura/death_05.png"
+     ],
+     "fps": 10,
+     "bucle": false,
+     "nota": ""
+    },
+    "crouch": {
+     "archivos": [
+      "assets/characters/sakura/crouch_00.png"
+     ],
+     "fps": 1,
+     "bucle": true,
+     "nota": ""
+    },
+    "extra": {
+     "archivos": [
+      "assets/characters/sakura/extra_00.png",
+      "assets/characters/sakura/extra_01.png",
+      "assets/characters/sakura/extra_02.png",
+      "assets/characters/sakura/extra_03.png",
+      "assets/characters/sakura/extra_04.png"
+     ],
+     "fps": 8,
+     "bucle": false,
+     "nota": ""
+    }
+   }
+  },
+  "kage": {
+   "nombre": "Kage",
+   "descripcion": "Héroe ninja chibi: pelo negro-rojo en pinchos, bufanda roja larga, traje negro con detalles rojos.",
+   "manifest": "kage",
+   "altura_ref": 249,
+   "mira": "derecha",
+   "animaciones": {
+    "idle": {
+     "archivos": [
+      "assets/characters/kage/idle_00.png",
+      "assets/characters/kage/idle_01.png",
+      "assets/characters/kage/idle_02.png",
+      "assets/characters/kage/idle_03.png",
+      "assets/characters/kage/idle_04.png",
+      "assets/characters/kage/idle_05.png"
+     ],
+     "fps": 8,
+     "bucle": true,
+     "nota": ""
+    },
+    "run": {
+     "archivos": [
+      "assets/characters/kage/run_00.png",
+      "assets/characters/kage/run_01.png",
+      "assets/characters/kage/run_02.png",
+      "assets/characters/kage/run_03.png",
+      "assets/characters/kage/run_04.png",
+      "assets/characters/kage/run_05.png",
+      "assets/characters/kage/run_06.png",
+      "assets/characters/kage/run_07.png",
+      "assets/characters/kage/run_08.png",
+      "assets/characters/kage/run_09.png",
+      "assets/characters/kage/run_10.png",
+      "assets/characters/kage/run_11.png",
+      "assets/characters/kage/run_12.png",
+      "assets/characters/kage/run_13.png",
+      "assets/characters/kage/run_14.png"
+     ],
+     "fps": 18,
+     "bucle": true,
+     "nota": ""
+    },
+    "atk": {
+     "archivos": [
+      "assets/characters/kage/atk_00.png",
+      "assets/characters/kage/atk_01.png",
+      "assets/characters/kage/atk_02.png",
+      "assets/characters/kage/atk_03.png",
+      "assets/characters/kage/atk_04.png",
+      "assets/characters/kage/atk_05.png"
+     ],
+     "fps": 16,
+     "bucle": false,
+     "nota": ""
+    },
+    "hurt": {
+     "archivos": [
+      "assets/characters/kage/hurt_00.png",
+      "assets/characters/kage/hurt_01.png",
+      "assets/characters/kage/hurt_02.png",
+      "assets/characters/kage/hurt_03.png",
+      "assets/characters/kage/hurt_04.png",
+      "assets/characters/kage/hurt_05.png"
+     ],
+     "fps": 12,
+     "bucle": false,
+     "nota": ""
+    },
+    "death": {
+     "archivos": [
+      "assets/characters/kage/death_00.png",
+      "assets/characters/kage/death_01.png",
+      "assets/characters/kage/death_02.png",
+      "assets/characters/kage/death_03.png",
+      "assets/characters/kage/death_04.png",
+      "assets/characters/kage/death_05.png"
+     ],
+     "fps": 10,
+     "bucle": false,
+     "nota": ""
+    }
+   }
+  },
+  "mago_del_caos": {
+   "nombre": "Mago del Caos",
+   "descripcion": "Villano encapuchado con armadura negra y dorada, capa morada, ojos rojos brillantes.",
+   "manifest": "villain",
+   "altura_ref": 201,
+   "mira": "derecha",
+   "animaciones": {
+    "walk": {
+     "archivos": [
+      "assets/characters/villain/walk_00.png",
+      "assets/characters/villain/walk_01.png",
+      "assets/characters/villain/walk_02.png",
+      "assets/characters/villain/walk_03.png",
+      "assets/characters/villain/walk_04.png",
+      "assets/characters/villain/walk_05.png",
+      "assets/characters/villain/walk_06.png",
+      "assets/characters/villain/walk_07.png",
+      "assets/characters/villain/walk_08.png",
+      "assets/characters/villain/walk_09.png",
+      "assets/characters/villain/walk_10.png",
+      "assets/characters/villain/walk_11.png",
+      "assets/characters/villain/walk_12.png",
+      "assets/characters/villain/walk_13.png",
+      "assets/characters/villain/walk_14.png",
+      "assets/characters/villain/walk_15.png",
+      "assets/characters/villain/walk_16.png",
+      "assets/characters/villain/walk_17.png",
+      "assets/characters/villain/walk_18.png",
+      "assets/characters/villain/walk_19.png",
+      "assets/characters/villain/walk_20.png",
+      "assets/characters/villain/walk_21.png",
+      "assets/characters/villain/walk_22.png",
+      "assets/characters/villain/walk_23.png",
+      "assets/characters/villain/walk_24.png"
+     ],
+     "fps": 16,
+     "bucle": true,
+     "nota": ""
+    },
+    "idle": {
+     "archivos": [
+      "assets/characters/villain/walk_00.png",
+      "assets/characters/villain/walk_01.png",
+      "assets/characters/villain/walk_02.png",
+      "assets/characters/villain/walk_03.png",
+      "assets/characters/villain/walk_04.png",
+      "assets/characters/villain/walk_05.png",
+      "assets/characters/villain/walk_06.png",
+      "assets/characters/villain/walk_07.png",
+      "assets/characters/villain/walk_08.png",
+      "assets/characters/villain/walk_09.png",
+      "assets/characters/villain/walk_10.png",
+      "assets/characters/villain/walk_11.png",
+      "assets/characters/villain/walk_12.png",
+      "assets/characters/villain/walk_13.png",
+      "assets/characters/villain/walk_14.png",
+      "assets/characters/villain/walk_15.png",
+      "assets/characters/villain/walk_16.png",
+      "assets/characters/villain/walk_17.png",
+      "assets/characters/villain/walk_18.png",
+      "assets/characters/villain/walk_19.png",
+      "assets/characters/villain/walk_20.png",
+      "assets/characters/villain/walk_21.png",
+      "assets/characters/villain/walk_22.png",
+      "assets/characters/villain/walk_23.png",
+      "assets/characters/villain/walk_24.png"
+     ],
+     "fps": 6,
+     "bucle": true,
+     "nota": ""
+    }
+   }
+  },
+  "sakura_hd": {
+   "nombre": "Sakura HD (perspectivas)",
+   "descripcion": "La misma Sakura, ~500 px de alto y vista desde varios ángulos (frente, espalda, 3/4, diagonales). Úsala para planos cercanos y para girar la cámara alrededor.",
+   "manifest": "sakura_persp",
+   "altura_ref": 500,
+   "mira": "derecha",
+   "animaciones": {
+    "correr_lado": {
+     "archivos": [
+      "assets/characters/sakura_persp/run_lado_01.png",
+      "assets/characters/sakura_persp/run_lado_02.png",
+      "assets/characters/sakura_persp/run_lado_03.png",
+      "assets/characters/sakura_persp/run_lado_04.png",
+      "assets/characters/sakura_persp/run_lado_05.png",
+      "assets/characters/sakura_persp/run_lado_06.png",
+      "assets/characters/sakura_persp/run_lado_07.png",
+      "assets/characters/sakura_persp/run_lado_08.png"
+     ],
+     "fps": 16,
+     "bucle": true
+    },
+    "correr_frente": {
+     "archivos": [
+      "assets/characters/sakura_persp/run_frente_01.png",
+      "assets/characters/sakura_persp/run_frente_02.png",
+      "assets/characters/sakura_persp/run_frente_03.png",
+      "assets/characters/sakura_persp/run_frente_04.png",
+      "assets/characters/sakura_persp/run_frente_05.png",
+      "assets/characters/sakura_persp/run_frente_06.png",
+      "assets/characters/sakura_persp/run_frente_07.png",
+      "assets/characters/sakura_persp/run_frente_08.png"
+     ],
+     "fps": 16,
+     "bucle": true
+    },
+    "correr_espalda": {
+     "archivos": [
+      "assets/characters/sakura_persp/run_espalda_01.png",
+      "assets/characters/sakura_persp/run_espalda_02.png",
+      "assets/characters/sakura_persp/run_espalda_03.png",
+      "assets/characters/sakura_persp/run_espalda_04.png",
+      "assets/characters/sakura_persp/run_espalda_05.png",
+      "assets/characters/sakura_persp/run_espalda_06.png",
+      "assets/characters/sakura_persp/run_espalda_07.png",
+      "assets/characters/sakura_persp/run_espalda_08.png"
+     ],
+     "fps": 16,
+     "bucle": true
+    },
+    "correr_diag_frente": {
+     "archivos": [
+      "assets/characters/sakura_persp/run_diag_frente_der_01.png",
+      "assets/characters/sakura_persp/run_diag_frente_der_02.png",
+      "assets/characters/sakura_persp/run_diag_frente_der_03.png",
+      "assets/characters/sakura_persp/run_diag_frente_der_04.png",
+      "assets/characters/sakura_persp/run_diag_frente_der_05.png",
+      "assets/characters/sakura_persp/run_diag_frente_der_06.png",
+      "assets/characters/sakura_persp/run_diag_frente_der_07.png",
+      "assets/characters/sakura_persp/run_diag_frente_der_08.png"
+     ],
+     "fps": 16,
+     "bucle": true
+    },
+    "correr_diag_espalda": {
+     "archivos": [
+      "assets/characters/sakura_persp/run_diag_espalda_der_01.png",
+      "assets/characters/sakura_persp/run_diag_espalda_der_02.png",
+      "assets/characters/sakura_persp/run_diag_espalda_der_03.png",
+      "assets/characters/sakura_persp/run_diag_espalda_der_04.png",
+      "assets/characters/sakura_persp/run_diag_espalda_der_05.png",
+      "assets/characters/sakura_persp/run_diag_espalda_der_06.png",
+      "assets/characters/sakura_persp/run_diag_espalda_der_07.png",
+      "assets/characters/sakura_persp/run_diag_espalda_der_08.png"
+     ],
+     "fps": 16,
+     "bucle": true
+    },
+    "salto_frente": {
+     "archivos": [
+      "assets/characters/sakura_persp/salto_frente_01.png",
+      "assets/characters/sakura_persp/salto_frente_02.png",
+      "assets/characters/sakura_persp/salto_frente_03.png",
+      "assets/characters/sakura_persp/salto_frente_04.png",
+      "assets/characters/sakura_persp/salto_frente_05.png",
+      "assets/characters/sakura_persp/salto_frente_06.png",
+      "assets/characters/sakura_persp/salto_frente_07.png",
+      "assets/characters/sakura_persp/salto_frente_08.png"
+     ],
+     "fps": 12,
+     "bucle": false
+    },
+    "salto": {
+     "archivos": [
+      "assets/characters/sakura_persp/salto_01_agacha.png",
+      "assets/characters/sakura_persp/salto_02_despegue.png",
+      "assets/characters/sakura_persp/salto_03_subida.png",
+      "assets/characters/sakura_persp/salto_04_recogida.png",
+      "assets/characters/sakura_persp/salto_05_cima.png",
+      "assets/characters/sakura_persp/salto_06_inicio_caida.png",
+      "assets/characters/sakura_persp/salto_07_caida.png",
+      "assets/characters/sakura_persp/salto_08_aterriza.png"
+     ],
+     "fps": 9,
+     "bucle": true
+    },
+    "kunai": {
+     "archivos": [
+      "assets/characters/sakura_persp/kunai_01_guardia.png",
+      "assets/characters/sakura_persp/kunai_02_carga.png",
+      "assets/characters/sakura_persp/kunai_03_lanza_der.png",
+      "assets/characters/sakura_persp/kunai_04_lanza_izq.png",
+      "assets/characters/sakura_persp/kunai_05_lanza_doble.png",
+      "assets/characters/sakura_persp/kunai_08_recupera.png"
+     ],
+     "fps": 8,
+     "bucle": true
+    },
+    "frente": {
+     "archivos": [
+      "assets/characters/sakura_persp/vista_frente.png"
+     ],
+     "fps": 1,
+     "bucle": true
+    },
+    "espalda": {
+     "archivos": [
+      "assets/characters/sakura_persp/vista_espalda.png"
+     ],
+     "fps": 1,
+     "bucle": true
+    },
+    "lado_der": {
+     "archivos": [
+      "assets/characters/sakura_persp/vista_lado_der.png"
+     ],
+     "fps": 1,
+     "bucle": true
+    },
+    "lado_izq": {
+     "archivos": [
+      "assets/characters/sakura_persp/vista_lado_izq.png"
+     ],
+     "fps": 1,
+     "bucle": true
+    },
+    "3_4_frente_der": {
+     "archivos": [
+      "assets/characters/sakura_persp/vista_tres_cuartos_der_frente.png"
+     ],
+     "fps": 1,
+     "bucle": true
+    },
+    "3_4_frente_izq": {
+     "archivos": [
+      "assets/characters/sakura_persp/vista_tres_cuartos_izq_frente.png"
+     ],
+     "fps": 1,
+     "bucle": true
+    },
+    "3_4_espalda_der": {
+     "archivos": [
+      "assets/characters/sakura_persp/vista_tres_cuartos_der_espalda.png"
+     ],
+     "fps": 1,
+     "bucle": true
+    },
+    "3_4_espalda_izq": {
+     "archivos": [
+      "assets/characters/sakura_persp/vista_tres_cuartos_izq_espalda.png"
+     ],
+     "fps": 1,
+     "bucle": true
+    },
+    "idle": {
+     "archivos": [
+      "assets/characters/sakura_persp/accion_idle.png"
+     ],
+     "fps": 1,
+     "bucle": true
+    },
+    "victoria": {
+     "archivos": [
+      "assets/characters/sakura_persp/accion_victoria.png"
+     ],
+     "fps": 1,
+     "bucle": true
+    },
+    "victoria_frente": {
+     "archivos": [
+      "assets/characters/sakura_persp/accion_victoria_frente.png"
+     ],
+     "fps": 1,
+     "bucle": true
+    },
+    "golpe": {
+     "archivos": [
+      "assets/characters/sakura_persp/accion_golpe.png"
+     ],
+     "fps": 1,
+     "bucle": true
+    },
+    "caida": {
+     "archivos": [
+      "assets/characters/sakura_persp/accion_caida.png"
+     ],
+     "fps": 1,
+     "bucle": true
+    },
+    "agachar": {
+     "archivos": [
+      "assets/characters/sakura_persp/accion_agachar.png"
+     ],
+     "fps": 1,
+     "bucle": true
+    },
+    "deslizar": {
+     "archivos": [
+      "assets/characters/sakura_persp/accion_deslizar.png"
+     ],
+     "fps": 1,
+     "bucle": true
+    },
+    "doble_salto": {
+     "archivos": [
+      "assets/characters/sakura_persp/accion_doble_salto.png"
+     ],
+     "fps": 1,
+     "bucle": true
+    }
+   }
+  }
+ }
+}

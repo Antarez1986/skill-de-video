@@ -1,0 +1,588 @@
+{
+ "titulo": "Demo: El puente del Mago del Caos (ficción de ejemplo)",
+ "fps": 30,
+ "ancho": 1080,
+ "alto": 1920,
+ "subtitulos": {
+  "palabras_por_grupo": 3,
+  "y": 0.68
+ },
+ "musica": "public/musica_misterio.wav",
+ "volumen_musica": 0.3,
+ "carpeta_sfx": "public/sfx",
+ "look": {
+  "vineta": 0.4,
+  "grano": 0.03,
+  "brillo_bloom": 0.2,
+  "saturacion": 1.12
+ },
+ "anticipo": 0.06,
+ "cola": 0.9,
+ "escenas": [
+  {
+   "texto": "Nadie se atrevía a cruzar ese puente.",
+   "cielo": [
+    "#0b0626",
+    "#2a1560",
+    "#a2407f"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/sky/sun_moon/moon_full.png",
+     "ancho": 0.34,
+     "x": 0.72,
+     "y": 0.17,
+     "parallax": 0.03,
+     "flotar": {
+      "amp": 0.004,
+      "vel": 0.15
+     }
+    },
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/backgrounds/themes/montanas_night.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#8a6fd0"
+    },
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/backgrounds/scenery/floating_islands_sakura.png",
+     "ancho": 1.5,
+     "x": 0.5,
+     "y": 0.62,
+     "ancla": "abajo",
+     "parallax": 0.3,
+     "opacidad": 0.9,
+     "tinte": "#2a1560",
+     "tinte_fuerza": 0.35
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "parallax": 1.0
+    },
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/props/lights/stone_lantern_a.png",
+     "ancho": 0.22,
+     "x": 0.12,
+     "y": 0.8,
+     "ancla": "abajo",
+     "parallax": 1.0
+    },
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/props/lights/stone_lantern_a.png",
+     "ancho": 0.22,
+     "x": 0.88,
+     "y": 0.8,
+     "ancla": "abajo",
+     "parallax": 1.0
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "petalos",
+     "cantidad": 30
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.22
+    ],
+    "foco": [
+     0.5,
+     0.62
+    ]
+   },
+   "sfx": [
+    {
+     "t": 0.0,
+     "tipo": "latido",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "texto": "Decían que el Mago del Caos lo vigilaba cada noche.",
+   "cielo": [
+    "#14061f",
+    "#3a0f4a",
+    "#7a1d4f"
+   ],
+   "capas": [
+    {
+     "tipo": "rayos",
+     "cantidad": 3,
+     "opacidad": 0.1,
+     "color": "#c070ff"
+    },
+    {
+     "tipo": "imagen",
+     "ruta": "assets/characters/villain/portrait.png",
+     "altura": 0.78,
+     "x": [
+      0.62,
+      0.5
+     ],
+     "y": 0.6,
+     "parallax": 0.05
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "chispas",
+     "cantidad": 25,
+     "color": "#c070ff"
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.05,
+     1.22
+    ],
+    "foco": [
+     0.5,
+     0.35
+    ],
+    "rot": [
+     -1.5,
+     1.5
+    ]
+   },
+   "transicion": {
+    "tipo": "latigazo",
+    "dur": 0.18
+   },
+   "sfx": [
+    {
+     "t": 0.3,
+     "tipo": "riser",
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "texto": "Sakura respiró hondo y cruzó con los ojos cerrados.",
+   "cielo": [
+    "#0b0626",
+    "#2a1560",
+    "#a2407f"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/sky/sun_moon/moon_full.png",
+     "ancho": 0.34,
+     "x": 0.72,
+     "y": 0.17,
+     "parallax": 0.03,
+     "flotar": {
+      "amp": 0.004,
+      "vel": 0.15
+     }
+    },
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/backgrounds/themes/montanas_night.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.25
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#8a6fd0"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "parallax": 1.0
+    },
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/props/lights/stone_lantern_a.png",
+     "ancho": 0.22,
+     "x": 0.2,
+     "y": 0.8,
+     "ancla": "abajo",
+     "parallax": 1.0
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura_hd",
+     "anim": "correr_lado",
+     "x": 0.42,
+     "y": 0.8,
+     "altura": 0.34,
+     "sombra": true,
+     "aura": "#ff4fd8",
+     "aura_fuerza": 0.35
+    }
+   ],
+   "camara": {
+    "x": [
+     0,
+     0.35
+    ],
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "foco": [
+     0.5,
+     0.7
+    ]
+   },
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   }
+  },
+  {
+   "texto": "Entonces oyó pasos detrás de ella.",
+   "cielo": [
+    "#08041a",
+    "#1d0f4a",
+    "#5a2a80"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/sky/sun_moon/moon_full.png",
+     "ancho": 0.34,
+     "x": 0.72,
+     "y": 0.17,
+     "parallax": 0.03,
+     "flotar": {
+      "amp": 0.004,
+      "vel": 0.15
+     }
+    },
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/backgrounds/themes/montanas_night.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.1
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#8a6fd0"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "parallax": 1.0
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura_hd",
+     "anim": "espalda",
+     "x": 0.5,
+     "y": 0.82,
+     "altura": 0.4
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.7,
+     "alto": 0.2,
+     "opacidad": 0.4
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.15
+    ],
+    "foco": [
+     0.5,
+     0.7
+    ],
+    "shake": 0.002
+   },
+   "sfx": [
+    {
+     "t": 0.2,
+     "tipo": "golpe_madera",
+     "vol": 0.6
+    },
+    {
+     "t": 0.9,
+     "tipo": "golpe_madera",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "texto": "Se giró lista para luchar.",
+   "cielo": [
+    "#0b0626",
+    "#2a1560",
+    "#a2407f"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/sky/sun_moon/moon_full.png",
+     "ancho": 0.34,
+     "x": 0.72,
+     "y": 0.17,
+     "parallax": 0.03,
+     "flotar": {
+      "amp": 0.004,
+      "vel": 0.15
+     }
+    },
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/backgrounds/themes/montanas_night.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.1
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#8a6fd0"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "parallax": 1.0
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura_hd",
+     "anim": "golpe",
+     "x": 0.5,
+     "y": 0.84,
+     "altura": 0.45,
+     "aura": "#ffe14a",
+     "aura_fuerza": 0.5
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "chispas",
+     "cantidad": 40
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.1,
+     1.0
+    ],
+    "foco": [
+     0.5,
+     0.62
+    ]
+   },
+   "golpes": [
+    {
+     "t": 0.15,
+     "fuerza": 0.12,
+     "shake": 0.015,
+     "sfx": "impacto"
+    }
+   ],
+   "transicion": {
+    "tipo": "flash",
+    "dur": 0.2
+   }
+  },
+  {
+   "texto": "Y vio al mago agarrado a la cuerda, temblando.",
+   "cielo": [
+    "#0b0626",
+    "#2a1560",
+    "#a2407f"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/sky/sun_moon/moon_full.png",
+     "ancho": 0.34,
+     "x": 0.72,
+     "y": 0.17,
+     "parallax": 0.03,
+     "flotar": {
+      "amp": 0.004,
+      "vel": 0.15
+     }
+    },
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/backgrounds/themes/montanas_night.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.1
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#8a6fd0"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "parallax": 1.0
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "mago_del_caos",
+     "anim": "walk",
+     "x": 0.5,
+     "y": 0.84,
+     "altura": 0.36,
+     "espejo": true,
+     "secuencia": [
+      [
+       0,
+       "idle"
+      ]
+     ],
+     "aura": "#8f3bff",
+     "aura_fuerza": 0.3
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "foco": [
+     0.5,
+     0.6
+    ],
+    "shake": 0.004
+   },
+   "transicion": {
+    "tipo": "zoom",
+    "dur": 0.2
+   }
+  },
+  {
+   "texto": "El gran villano le tenía pánico a las alturas.",
+   "cielo": [
+    "#2a1560",
+    "#8a3a8a",
+    "#ffb06b"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/sky/sun_moon/moon_full.png",
+     "ancho": 0.34,
+     "x": 0.72,
+     "y": 0.17,
+     "parallax": 0.03,
+     "flotar": {
+      "amp": 0.004,
+      "vel": 0.15
+     }
+    },
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/backgrounds/themes/montanas_night.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.1
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#8a6fd0"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "parallax": 1.0
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "mago_del_caos",
+     "anim": "walk",
+     "x": 0.62,
+     "y": 0.84,
+     "altura": 0.34,
+     "espejo": true
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura_hd",
+     "anim": "victoria",
+     "x": 0.34,
+     "y": 0.84,
+     "altura": 0.38
+    },
+    {
+     "tipo": "texto",
+     "t": "¡PÁNICO A LAS ALTURAS!",
+     "x": 0.5,
+     "y": 0.28,
+     "tam": 120,
+     "ini": 1.0,
+     "fin": 9
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.05,
+     1.0
+    ],
+    "foco": [
+     0.5,
+     0.65
+    ]
+   },
+   "sfx": [
+    {
+     "t": 1.0,
+     "tipo": "ding",
+     "vol": 0.7
+    }
+   ],
+   "transicion": {
+    "tipo": "corte",
+    "dur": 0
+   }
+  }
+ ]
+}
