@@ -3,7 +3,7 @@ Skill para Google Antigravity: convierte un **tema**, una idea o un guion (con *
 
 - Instalación: `INSTALAR.md`
 - Instrucciones del agente: `SKILL.md` (+ `references/01…10`)
-- Herramientas: `scripts/` (**motor de historias**, **generador de storyboard**, buscar arte, alinear voz, sonidos propios, render, revisión, prueba de instalación)
+- Herramientas: `scripts/` (**motor de historias**, **generador de storyboard**, **voz latina natural (`voz.py`)**, **producción por lotes (`lote.py`)**, capas de matemáticas y 12 transiciones, buscar arte, alinear voz, sonidos propios, render, revisión, prueba de instalación)
 - Datos: `data/` (índice de 1.427 imágenes, personajes, escenarios, arcos narrativos, perspectivas, palabras→imagen)
 - Arte incluido: `referencias/` (1.152 imágenes del banco, comprimidas)
 - Demo: `plantillas/historia-ejemplo.json` + `plantillas/guion-ejemplo.txt` (7 escenas, ficción de ejemplo)

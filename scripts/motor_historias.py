@@ -93,7 +93,8 @@ def construir(args):
             if not re.search(r'[.!?…]$', f): f += '.'
             elegidas = [f]; vacios += 1
         for f in elegidas:
-            guion.append(f); beats.append(b['id'])
+            for sub in frases(f):          # una entrada por frase real (así beats.json coincide con voz.py y generar_storyboard.py)
+                guion.append(sub); beats.append(b['id'])
     return arco, guion, beats, vacios
 
 

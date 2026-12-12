@@ -1,0 +1,33 @@
+{
+ "_leeme": "Cómo se pronuncia cada palabra (minúsculas). Escribe la palabra tal como debe sonar en español. Añade las que oigas mal.",
+ "palabras": {
+  "kunai": "kunái",
+  "shuriken": "shuriquen",
+  "shurikens": "shuriquens",
+  "kage": "kague",
+  "katana": "katána",
+  "senpai": "sempái",
+  "sensei": "sensei",
+  "wifi": "guaifai",
+  "wi-fi": "guaifai",
+  "internet": "internet",
+  "software": "sofguer",
+  "hardware": "járguer",
+  "mouse": "máus",
+  "click": "clic",
+  "email": "imeil",
+  "youtube": "yutub",
+  "pdf": "pe de efe",
+  "usb": "u ese be",
+  "cpu": "ce pe u",
+  "ia": "i a",
+  "url": "u erre ele",
+  "hd": "hache de",
+  "cm": "centímetros",
+  "km": "kilómetros",
+  "kg": "kilogramos",
+  "mm": "milímetros",
+  "m²": "metros cuadrados",
+  "cm²": "centímetros cuadrados"
+ }
+}

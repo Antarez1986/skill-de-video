@@ -117,6 +117,9 @@ def main():
     ap.add_argument('--guion', required=True); ap.add_argument('--historia'); ap.add_argument('--beats')
     ap.add_argument('--arco'); ap.add_argument('--escenario'); ap.add_argument('--protagonista'); ap.add_argument('--antagonista')
     ap.add_argument('--titulo'); ap.add_argument('--semilla', type=int, default=7)
+    ap.add_argument('--transiciones', default='divertidas', choices=['sobrias', 'amigables', 'divertidas'], help='sobrias: solo corte/flash/fundido; amigables: deslizar/cortina; divertidas: iris, persiana, pop…')
+    ap.add_argument('--barra-progreso', action='store_true', help='barrita de avance arriba (útil en clases)')
+    ap.add_argument('--sin-mates', action='store_true', help='no añadir operación/matriz/fracción automáticas')
     ap.add_argument('--salida', default='storyboard.json'); ap.add_argument('--escena-objetivo', type=int, default=6, help='palabras por escena (≈ 2,6 palabras/s)')
     a = ap.parse_args()
 
@@ -152,7 +155,10 @@ def main():
         b = beat_por_id[e['beat']]; t = ' '.join(e['fs'])
         k = palabra_clave(t, pal, usadas_pal); tiene_obj = bool(k)
         tiene_antag = bool(antag)
-        pid = elegir_plano(b, previos, per, rnd, tiene_obj, tiene_antag)
+        mm = None if a.sin_mates else re.search(r'(\d{1,2})\s*(?:por|×|x)\s*(\d{1,2})\b', t)
+        if mm and not (1 <= int(mm.group(1)) <= 10 and 1 <= int(mm.group(2)) <= 12): mm = None
+        fr_m = None if (a.sin_mates or mm) else re.search(r'\b(\d{1,2})/(\d{1,2})\b', t)
+        pid = 'general_quieto' if (mm or fr_m) else elegir_plano(b, previos, per, rnd, tiene_obj, tiene_antag)
         if i == 0 and pid in ('detalle_objeto',): pid = 'primer_plano'
         p = per[pid]; previos.append(pid)
         oscuro = b['paleta'] == 'oscuro' or p.get('oscuro')
@@ -187,19 +193,33 @@ def main():
             if 'antagonista' in p and antag:
                 ad = p['antagonista']; aa = 'idle' if 'idle' in pers[antag]['animaciones'] else None
                 capas.append(capa_personaje(antag, aa or 'idle', p, per, pers, espejo=ad.get('espejo', False), x=ad['x'], altura=ad['altura']))
+        # matemáticas: operación animada + matriz de estrellas / fracción (se activan solos al detectar «a por b» o «a/b»)
+        if mm:
+            fa, fb = int(mm.group(1)), int(mm.group(2)); de = max(1.8, e['n'] / 2.6)       # duración estimada de la escena
+            op_paso = min(.4, de * .1); m_ini = .3 + 4 * op_paso
+            m_paso = max(.01, min(.05, (de * .6 - m_ini) / (fa * fb)))
+            capas.append(dict(tipo='operacion', tokens=[str(fa), '×', str(fb), '=', str(fa * fb)], x=.5, y=.20, tam=120, ini=.2, paso=round(op_paso, 2)))
+            capas.append(dict(tipo='matriz', filas=fa, columnas=fb, x=.5, y=.42, ancho=.78, alto=.30, forma='estrella', ini=round(m_ini, 2), paso=round(m_paso, 3)))
+        elif fr_m and int(fr_m.group(2)) in range(2, 13) and int(fr_m.group(1)) <= int(fr_m.group(2)):
+            capas.append(dict(tipo='fraccion', num=int(fr_m.group(1)), den=int(fr_m.group(2)), x=.5, y=.32, radio=.22, ini=.3, paso=.22))
         # cifras/años
-        m = re.search(r'\d[\d.,]*', t)
+        m = None if (mm or fr_m) else re.search(r'\d[\d.,]*', t)
         if m and pid not in ('detalle_objeto', 'primer_plano', 'contrapicado', 'antagonista_cerca'):  # en planos con cara grande el número no tapa: lo dicen los subtítulos
             capas.append(dict(tipo='texto', t=m.group(0).rstrip('.,'), x=.5, y=.26, tam=150, ini=.3, fin=3.0, color='#ffe14a', color_borde='#1a0b2e', borde=12, rebote=True, mayus=True))
         capas.append(dict(tipo='particulas', estilo=('chispas' if oscuro else esc['particulas']['estilo']), cantidad=25 if oscuro else 30, color=esc['particulas']['color'], semilla=3 + i))
         cam = json.loads(json.dumps(p['camara']))
+        if mm or fr_m: cam = {'zoom': [1.0, 1.03], 'foco': [.5, .5]}   # las capas de mates no deben desplazarse con un zoom fuerte
         if b['energia'] == 'alta': cam['shake'] = max(cam.get('shake', 0), .006)
         escena = dict(texto=t, dur=round(max(1.8, e['n'] / 2.6), 2), cielo=cielo, capas=capas, camara=cam)
         # primer escena de un momento: transición y sonido; giro: golpe
         primera_del_beat = i == 0 or escenas[i - 1]['beat'] != e['beat']
         if i > 0:
-            tr = b['transicion'] if primera_del_beat else ('latigazo' if b['energia'] == 'alta' and i % 2 == 0 else 'corte')
-            escena['transicion'] = dict(tipo=tr, dur=.0 if tr == 'corte' else .18, sfx=tr in ('latigazo', 'flash'))
+            if primera_del_beat:
+                tr = b['transicion']
+                if tr == 'corte' and a.transiciones != 'sobrias': tr = rnd.choice(('cortina', 'deslizar', 'iris', 'persiana', 'pop') if a.transiciones == 'divertidas' else ('deslizar', 'cortina'))
+            else: tr = 'latigazo' if b['energia'] == 'alta' and i % 2 == 0 else 'corte'
+            dur_t = {'corte': 0.0, 'latigazo': .18, 'flash': .2, 'fundido': .45}.get(tr, .42)
+            escena['transicion'] = dict(tipo=tr, dur=dur_t, sfx=tr in ('latigazo', 'flash', 'cortina', 'deslizar', 'iris', 'persiana', 'pop'))
         if primera_del_beat and b.get('sfx'): escena['sfx'] = [dict(t=.3, tipo=b['sfx'], vol=.45)]
         if b['id'] == 'giro' and primera_del_beat: escena['golpes'] = [dict(t=.25, fuerza=.12, shake=.014, sfx='impacto', dur=.22)]
         resultado.append(escena)
@@ -215,6 +235,7 @@ def main():
     base = json.load(open(os.path.join(RAIZ, 'plantillas', 'historia-ejemplo.json'), encoding='utf-8'))
     sb = {k: base[k] for k in base if k != 'escenas'}
     sb['titulo'] = a.titulo or hist.get('tema') or sb.get('titulo', 'Short'); sb['escenas'] = resultado
+    if a.barra_progreso: sb['barra_progreso'] = True
     os.makedirs(os.path.dirname(os.path.abspath(a.salida)), exist_ok=True)
     json.dump(sb, open(a.salida, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     ruta_plan = os.path.splitext(a.salida)[0] + '-plan.txt'

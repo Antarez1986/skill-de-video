@@ -1,0 +1,50 @@
+[
+ {
+  "slug": "tabla-del-7",
+  "tema": "la tabla del 7",
+  "arco": "mision_aprendiz",
+  "escenario": "bambu",
+  "lugar": "el puente de bambú",
+  "pregunta": "¿Cómo cruzó Sakura un puente de 56 tablones antes del amanecer?",
+  "problema": "contar 56 tablones antes del amanecer",
+  "regla": "7 por 8 es 7 por 4, doblado",
+  "hechos": [
+   "7 por 4 es 28",
+   "28 y 28 suman 56",
+   "Dividir el problema lo hace pequeño"
+  ],
+  "remate": "Dividir el problema es resolver la mitad."
+ },
+ {
+  "slug": "fracciones-tres-cuartos",
+  "tema": "las fracciones",
+  "arco": "mision_aprendiz",
+  "escenario": "templo",
+  "lugar": "el templo del arroz",
+  "pregunta": "¿Cómo repartió Sakura una torta entre cuatro aprendices?",
+  "problema": "repartir la torta en partes iguales",
+  "regla": "el número de abajo dice en cuántas partes se corta",
+  "hechos": [
+   "Cortó la torta en 4 partes iguales",
+   "Tres aprendices comieron 3/4",
+   "Queda 1/4 para el maestro"
+  ],
+  "remate": "Las partes iguales hacen justo el reparto."
+ },
+ {
+  "slug": "perimetro-jardin",
+  "tema": "el perímetro",
+  "arco": "cuenta_atras",
+  "escenario": "aldea",
+  "lugar": "el jardín de la aldea",
+  "pregunta": "¿Cuánta cuerda necesita Sakura para cercar el jardín?",
+  "problema": "cercar el jardín antes de que anochezca",
+  "regla": "el perímetro es sumar todos los lados",
+  "hechos": [
+   "El jardín tiene lados de 5 y de 3",
+   "Suma 5 más 3 más 5 más 3",
+   "Necesita 16 metros de cuerda"
+  ],
+  "remate": "Para cercar, suma todos los lados."
+ }
+]

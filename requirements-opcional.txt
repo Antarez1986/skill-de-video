@@ -1,0 +1,4 @@
+# opcionales
+faster-whisper   # tiempos exactos para voces externas
+kokoro-onnx      # voz offline (luego: python3 scripts/voz.py --instalar-kokoro)
+soundfile

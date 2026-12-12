@@ -42,3 +42,7 @@
 - ¿Cada frase aporta algo nuevo? Si una frase se puede quitar sin perder nada, quítala.
 - ¿El giro está **justo antes del final** y no antes de la mitad?
 - ¿Toda la información sale de las fuentes anotadas? Nada «de memoria».
+
+
+## Voz automática (recomendado)
+`python3 scripts/voz.py …` genera la locución latina natural y `tiempos.json`. Ver `references/15-voz-natural.md`. Grabar tu propia voz sigue siendo válido: entrega `public/voz.wav` y ejecuta `alinear_voz.py`.

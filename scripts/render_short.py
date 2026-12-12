@@ -15,6 +15,8 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops, ImageEnhan
 
 sys.path.insert(0, os.path.dirname(__file__))
 from lib_referencias import resolver, leer_manifest, RAIZ_SKILL, normalizar
+from capas_mates import CAPAS as CAPAS_MATES
+from transiciones import TIPOS as TRANS_EXTRA, aplicar as TRANS_EXTRA_FN
 
 FUENTE = os.path.join(RAIZ_SKILL, 'fuentes', 'LilitaOne-Regular.ttf')
 
@@ -327,6 +329,7 @@ class Render:
                 elif tp == 'suelo': self.capa_suelo(L, c, t, dur, cam)
                 elif tp == 'niebla': self.capa_niebla(L, c, t, dur)
                 elif tp == 'texto': self.texto_pop(L, c, t, dur)
+                elif tp in CAPAS_MATES: CAPAS_MATES[tp](self, L, c, t, dur)
             except FileNotFoundError as ex:
                 print('⚠', ex)
         zoom = valor(cm.get('zoom'), t, dur, 1.0)
@@ -461,8 +464,16 @@ class Render:
                 im = ImageChops.offset(im, k, 0).filter(ImageFilter.BoxBlur(max(1, int(k / 25))))
             elif tipo == 'zoom':
                 z = 1 + (1 - u) ** 2 * .35; im = self.camara(im, z, .5, .5, 0, 0, 0)
+            elif tipo in TRANS_EXTRA:
+                prev, _ = self.escena(i - 1, min(t, self.sb['escenas'][i - 1]['_fin'] - 1e-3))
+                im = TRANS_EXTRA_FN(tipo, prev, im, u, tuple(int(tr.get('color', '#ffe14a').lstrip('#')[k:k + 2], 16) for k in (0, 2, 4)))
         im = self.look(im, e, t)
         im = self.subtitulos(im, t)
+        bp = self.sb.get('barra_progreso')
+        if bp:   # barrita de avance arriba (ayuda a los niños a ver cuánto falta)
+            d = ImageDraw.Draw(im); h = max(6, int(self.H * .007)); y = int(self.H * (bp.get('y', .045) if isinstance(bp, dict) else .045))
+            d.rounded_rectangle((self.W * .06, y, self.W * .94, y + h), radius=h // 2, fill=(255, 255, 255, 70) if im.mode == 'RGBA' else (60, 50, 90))
+            d.rounded_rectangle((self.W * .06, y, self.W * (.06 + .88 * min(1, t / max(.1, self.dur))), y + h), radius=h // 2, fill=(255, 225, 74))
         return im
 
 

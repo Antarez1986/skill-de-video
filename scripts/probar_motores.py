@@ -22,5 +22,6 @@ if __name__ == '__main__':
     out = run(os.path.join(AQUI, 'generar_storyboard.py'), '--guion', os.path.join(d, 'guion.txt'), '--historia', os.path.join(d, 'historia.json'),
               '--beats', os.path.join(d, 'beats.json'), '--salida', os.path.join(d, 'storyboard.json'))
     print(out.splitlines()[0])
+    run(os.path.join(AQUI, 'voz.py'), '--guion', os.path.join(d, 'guion.txt'), '--motor', 'prueba', '--beats', os.path.join(d, 'beats.json'), '--salida', os.path.join(d, 'voz.wav'), '--tiempos', os.path.join(d, 'tiempos.json'))
     run(os.path.join(AQUI, 'render_short.py'), '--storyboard', os.path.join(d, 'storyboard.json'), '--borrador', '--solo-fotograma', '2', '--salida', os.path.join(d, 'f.png'))
     print('✔ todo funciona. Resultado en', d)
