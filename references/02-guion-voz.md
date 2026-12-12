@@ -46,3 +46,5 @@
 
 ## Voz automática (recomendado)
 `python3 scripts/voz.py …` genera la locución latina natural y `tiempos.json`. Ver `references/15-voz-natural.md`. Grabar tu propia voz sigue siendo válido: entrega `public/voz.wav` y ejecuta `alinear_voz.py`.
+
+Más servicios (Gemini TTS, Piper), marcas `[pausa 0.6]` y mejora de una voz grabada: `references/19-voz-avanzada.md`.

@@ -3,7 +3,7 @@
 **El 50 % de la sensación de calidad es audio.** Orden de importancia: voz limpia → efectos que “pegan” a la imagen → música casi inaudible que da clima.
 
 ## Capas
-1. **Voz** (`public/voz.wav`): manda. Sin reverb ni música incrustada. Cómo generarla, limpiarla y sincronizarla: `12-voz-y-tts.md` (`generar_voz.py`, `mejorar_voz.py`, `alinear_voz.py`).
+1. **Voz** (`public/voz.wav`): manda. Sin reverb ni música incrustada. Cómo generarla, limpiarla y sincronizarla: `15-voz-natural.md` (`voz.py`) y `19-voz-avanzada.md` (`generar_voz.py`, `mejorar_voz.py`, `alinear_voz.py`).
 2. **Efectos** (`scripts/generar_sfx.py --todos`, se crean en `public/sfx/*.wav`):
 | Sonido | Para… |
 |---|---|
