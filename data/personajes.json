@@ -527,6 +527,830 @@
      "bucle": true
     }
    }
+  },
+  "antarez": {
+   "nombre": "Antarez",
+   "descripcion": "Héroe ninja de pelo plateado, armadura ligera y bufanda roja; maneja katanas de fuego (hono), viento (kaze) y rayo (raiden).",
+   "manifest": "antarez",
+   "altura_ref": 235,
+   "mira": "derecha",
+   "animaciones": {
+    "idle": {
+     "archivos": [
+      "assets/characters/antarez/mov_01.png",
+      "assets/characters/antarez/mov_02.png"
+     ],
+     "fps": 3,
+     "bucle": true,
+     "nota": ""
+    },
+    "idle_hono": {
+     "archivos": [
+      "assets/characters/antarez/hono_01.png"
+     ],
+     "fps": 3,
+     "bucle": true,
+     "nota": ""
+    },
+    "idle_raiden": {
+     "archivos": [
+      "assets/characters/antarez/raiden_01.png"
+     ],
+     "fps": 3,
+     "bucle": true,
+     "nota": ""
+    },
+    "idle_kaze": {
+     "archivos": [
+      "assets/characters/antarez/kazea_01.png",
+      "assets/characters/antarez/kazeb_01.png"
+     ],
+     "fps": 2.5,
+     "bucle": true,
+     "nota": ""
+    },
+    "walk": {
+     "archivos": [
+      "assets/characters/antarez/mov_03.png",
+      "assets/characters/antarez/mov_01.png",
+      "assets/characters/antarez/mov_04.png",
+      "assets/characters/antarez/mov_02.png"
+     ],
+     "fps": 8,
+     "bucle": true,
+     "nota": ""
+    },
+    "run": {
+     "archivos": [
+      "assets/characters/antarez/run_01.png",
+      "assets/characters/antarez/run_02.png",
+      "assets/characters/antarez/run_03.png",
+      "assets/characters/antarez/run_04.png",
+      "assets/characters/antarez/run_05.png",
+      "assets/characters/antarez/run_06.png",
+      "assets/characters/antarez/run_07.png",
+      "assets/characters/antarez/run_08.png",
+      "assets/characters/antarez/run_09.png",
+      "assets/characters/antarez/run_10.png",
+      "assets/characters/antarez/run_11.png",
+      "assets/characters/antarez/run_12.png",
+      "assets/characters/antarez/run_13.png",
+      "assets/characters/antarez/run_14.png",
+      "assets/characters/antarez/run_15.png",
+      "assets/characters/antarez/run_16.png",
+      "assets/characters/antarez/run_17.png",
+      "assets/characters/antarez/run_18.png",
+      "assets/characters/antarez/run_19.png",
+      "assets/characters/antarez/run_20.png",
+      "assets/characters/antarez/run_21.png",
+      "assets/characters/antarez/run_22.png",
+      "assets/characters/antarez/run_23.png",
+      "assets/characters/antarez/run_24.png"
+     ],
+     "fps": 24,
+     "bucle": true,
+     "nota": ""
+    },
+    "sprint": {
+     "archivos": [
+      "assets/characters/antarez/mov_05.png",
+      "assets/characters/antarez/mov_06.png",
+      "assets/characters/antarez/mov_07.png",
+      "assets/characters/antarez/mov_08.png"
+     ],
+     "fps": 16,
+     "bucle": true,
+     "nota": ""
+    },
+    "crouch_enter": {
+     "archivos": [
+      "assets/characters/antarez/mov2_04.png"
+     ],
+     "fps": 12,
+     "bucle": false,
+     "nota": ""
+    },
+    "crouch": {
+     "archivos": [
+      "assets/characters/antarez/mov2_04.png"
+     ],
+     "fps": 6,
+     "bucle": true,
+     "nota": ""
+    },
+    "crawl": {
+     "archivos": [
+      "assets/characters/antarez/mov2_04.png"
+     ],
+     "fps": 8,
+     "bucle": true,
+     "nota": ""
+    },
+    "slide": {
+     "archivos": [
+      "assets/characters/antarez/mov2_05.png"
+     ],
+     "fps": 14,
+     "bucle": false,
+     "nota": ""
+    },
+    "dash": {
+     "archivos": [
+      "assets/characters/antarez/mov2_05.png"
+     ],
+     "fps": 12,
+     "bucle": false,
+     "nota": ""
+    },
+    "dash_hono": {
+     "archivos": [
+      "assets/characters/antarez/hono_08.png"
+     ],
+     "fps": 12,
+     "bucle": false,
+     "nota": ""
+    },
+    "dash_raiden": {
+     "archivos": [
+      "assets/characters/antarez/raiden_08.png"
+     ],
+     "fps": 12,
+     "bucle": false,
+     "nota": ""
+    },
+    "dash_kaze": {
+     "archivos": [
+      "assets/characters/antarez/kazea_08.png"
+     ],
+     "fps": 12,
+     "bucle": false,
+     "nota": ""
+    },
+    "jump": {
+     "archivos": [
+      "assets/characters/antarez/mov2_01.png",
+      "assets/characters/antarez/mov2_02.png",
+      "assets/characters/antarez/jump_04.png",
+      "assets/characters/antarez/jump_13.png",
+      "assets/characters/antarez/jump_15.png"
+     ],
+     "fps": 12,
+     "bucle": false,
+     "nota": ""
+    },
+    "jump_up": {
+     "archivos": [
+      "assets/characters/antarez/mov2_01.png",
+      "assets/characters/antarez/jump_02.png",
+      "assets/characters/antarez/jump_03.png",
+      "assets/characters/antarez/jump_04.png",
+      "assets/characters/antarez/jump_05.png",
+      "assets/characters/antarez/jump_07.png",
+      "assets/characters/antarez/jump_08.png",
+      "assets/characters/antarez/jump_09.png",
+      "assets/characters/antarez/jump_10.png"
+     ],
+     "fps": 12,
+     "bucle": false,
+     "nota": ""
+    },
+    "jump_fall": {
+     "archivos": [
+      "assets/characters/antarez/jump_13.png",
+      "assets/characters/antarez/jump_14.png",
+      "assets/characters/antarez/jump_15.png",
+      "assets/characters/antarez/jump_16.png",
+      "assets/characters/antarez/jump_17.png"
+     ],
+     "fps": 10,
+     "bucle": false,
+     "nota": ""
+    },
+    "fall_fast": {
+     "archivos": [
+      "assets/characters/antarez/jump_11.png",
+      "assets/characters/antarez/jump_12.png"
+     ],
+     "fps": 12,
+     "bucle": true,
+     "nota": ""
+    },
+    "dive": {
+     "archivos": [
+      "assets/characters/antarez/jump_01.png"
+     ],
+     "fps": 10,
+     "bucle": true,
+     "nota": ""
+    },
+    "jump_up_A": {
+     "archivos": [
+      "assets/characters/antarez/mov2_01.png",
+      "assets/characters/antarez/mov2_02.png"
+     ],
+     "fps": 10,
+     "bucle": false,
+     "nota": ""
+    },
+    "jump_fall_A": {
+     "archivos": [
+      "assets/characters/antarez/mov2_03.png"
+     ],
+     "fps": 10,
+     "bucle": false,
+     "nota": ""
+    },
+    "jump_flip": {
+     "archivos": [
+      "assets/characters/antarez/mov2_02.png",
+      "assets/characters/antarez/mov2_07.png",
+      "assets/characters/antarez/jump_06.png"
+     ],
+     "fps": 14,
+     "bucle": false,
+     "nota": ""
+    },
+    "land": {
+     "archivos": [
+      "assets/characters/antarez/jump_18.png",
+      "assets/characters/antarez/jump_19.png",
+      "assets/characters/antarez/jump_24.png"
+     ],
+     "fps": 14,
+     "bucle": false,
+     "nota": ""
+    },
+    "land_hard": {
+     "archivos": [
+      "assets/characters/antarez/jump_19.png",
+      "assets/characters/antarez/jump_20.png",
+      "assets/characters/antarez/jump_21.png",
+      "assets/characters/antarez/jump_22.png",
+      "assets/characters/antarez/jump_23.png",
+      "assets/characters/antarez/jump_24.png"
+     ],
+     "fps": 14,
+     "bucle": false,
+     "nota": ""
+    },
+    "glide": {
+     "archivos": [
+      "assets/characters/antarez/kazea_05.png",
+      "assets/characters/antarez/kazeb_05.png",
+      "assets/characters/antarez/kazeb_07.png"
+     ],
+     "fps": 10,
+     "bucle": true,
+     "nota": ""
+    },
+    "wall_grab": {
+     "archivos": [
+      "assets/characters/antarez/mov2_06.png"
+     ],
+     "fps": 6,
+     "bucle": true,
+     "nota": ""
+    },
+    "wall_slide": {
+     "archivos": [
+      "assets/characters/antarez/mov2_06.png"
+     ],
+     "fps": 8,
+     "bucle": true,
+     "nota": ""
+    },
+    "wall_climb": {
+     "archivos": [
+      "assets/characters/antarez/mov2_06.png"
+     ],
+     "fps": 10,
+     "bucle": true,
+     "nota": ""
+    },
+    "wall_jump": {
+     "archivos": [
+      "assets/characters/antarez/mov2_06.png",
+      "assets/characters/antarez/mov2_07.png"
+     ],
+     "fps": 12,
+     "bucle": false,
+     "nota": ""
+    },
+    "melee": {
+     "archivos": [
+      "assets/characters/antarez/hono_02.png",
+      "assets/characters/antarez/hono_03.png",
+      "assets/characters/antarez/hono_04.png",
+      "assets/characters/antarez/hono_08.png",
+      "assets/characters/antarez/hono_01.png"
+     ],
+     "fps": 14,
+     "bucle": false,
+     "nota": ""
+    },
+    "melee_hono": {
+     "archivos": [
+      "assets/characters/antarez/hono_02.png",
+      "assets/characters/antarez/hono_03.png",
+      "assets/characters/antarez/hono_04.png",
+      "assets/characters/antarez/hono_08.png",
+      "assets/characters/antarez/hono_01.png"
+     ],
+     "fps": 14,
+     "bucle": false,
+     "nota": ""
+    },
+    "melee_air_hono": {
+     "archivos": [
+      "assets/characters/antarez/hono_05.png",
+      "assets/characters/antarez/hono_06.png"
+     ],
+     "fps": 14,
+     "bucle": false,
+     "nota": ""
+    },
+    "melee_raiden": {
+     "archivos": [
+      "assets/characters/antarez/raiden_02.png",
+      "assets/characters/antarez/raiden_03.png",
+      "assets/characters/antarez/raiden_04.png",
+      "assets/characters/antarez/raiden_08.png",
+      "assets/characters/antarez/raiden_01.png"
+     ],
+     "fps": 14,
+     "bucle": false,
+     "nota": ""
+    },
+    "melee_air_raiden": {
+     "archivos": [
+      "assets/characters/antarez/raiden_05.png",
+      "assets/characters/antarez/raiden_06.png"
+     ],
+     "fps": 14,
+     "bucle": false,
+     "nota": ""
+    },
+    "melee_kaze": {
+     "archivos": [
+      "assets/characters/antarez/kazea_02.png",
+      "assets/characters/antarez/kazea_03.png",
+      "assets/characters/antarez/kazea_04.png",
+      "assets/characters/antarez/kazeb_02.png",
+      "assets/characters/antarez/kazeb_03.png",
+      "assets/characters/antarez/kazeb_04.png",
+      "assets/characters/antarez/kazeb_08.png"
+     ],
+     "fps": 14,
+     "bucle": false,
+     "nota": ""
+    },
+    "melee_air_kaze": {
+     "archivos": [
+      "assets/characters/antarez/kazea_05.png",
+      "assets/characters/antarez/kazea_06.png",
+      "assets/characters/antarez/kazeb_05.png",
+      "assets/characters/antarez/kazeb_06.png"
+     ],
+     "fps": 14,
+     "bucle": false,
+     "nota": ""
+    },
+    "special": {
+     "archivos": [
+      "assets/characters/antarez/hono_07.png",
+      "assets/characters/antarez/hono_08.png"
+     ],
+     "fps": 10,
+     "bucle": false,
+     "nota": ""
+    },
+    "special_hono": {
+     "archivos": [
+      "assets/characters/antarez/hono_07.png",
+      "assets/characters/antarez/hono_08.png"
+     ],
+     "fps": 10,
+     "bucle": false,
+     "nota": ""
+    },
+    "special_raiden": {
+     "archivos": [
+      "assets/characters/antarez/raiden_07.png",
+      "assets/characters/antarez/raiden_08.png"
+     ],
+     "fps": 10,
+     "bucle": false,
+     "nota": ""
+    },
+    "special_kaze": {
+     "archivos": [
+      "assets/characters/antarez/kazea_07.png",
+      "assets/characters/antarez/kazeb_07.png",
+      "assets/characters/antarez/kazea_08.png"
+     ],
+     "fps": 10,
+     "bucle": false,
+     "nota": ""
+    },
+    "kunai": {
+     "archivos": [
+      "assets/characters/antarez/kunai_01.png",
+      "assets/characters/antarez/kunai_02.png",
+      "assets/characters/antarez/kunai_03.png",
+      "assets/characters/antarez/kunai_04.png",
+      "assets/characters/antarez/kunai_05.png",
+      "assets/characters/antarez/kunai_06.png",
+      "assets/characters/antarez/kunai_07.png",
+      "assets/characters/antarez/kunai_08.png",
+      "assets/characters/antarez/kunai_09.png",
+      "assets/characters/antarez/kunai_11.png",
+      "assets/characters/antarez/kunai_12.png",
+      "assets/characters/antarez/kunai_13.png",
+      "assets/characters/antarez/kunai_14.png",
+      "assets/characters/antarez/kunai_16.png",
+      "assets/characters/antarez/kunai_17.png",
+      "assets/characters/antarez/kunai_18.png",
+      "assets/characters/antarez/kunai_19.png",
+      "assets/characters/antarez/kunai_20.png"
+     ],
+     "fps": 12,
+     "bucle": false,
+     "nota": ""
+    },
+    "hurt": {
+     "archivos": [
+      "assets/characters/antarez/mov2_08.png",
+      "assets/characters/antarez/mov2_03.png"
+     ],
+     "fps": 10,
+     "bucle": false,
+     "nota": ""
+    },
+    "death": {
+     "archivos": [
+      "assets/characters/antarez/mov2_08.png",
+      "assets/characters/antarez/mov2_07.png",
+      "assets/characters/antarez/mov2_04.png",
+      "assets/characters/antarez/jump_23.png"
+     ],
+     "fps": 8,
+     "bucle": false,
+     "nota": ""
+    },
+    "win": {
+     "archivos": [
+      "assets/characters/antarez/hono_07.png",
+      "assets/characters/antarez/raiden_07.png",
+      "assets/characters/antarez/kazea_07.png"
+     ],
+     "fps": 6,
+     "bucle": false,
+     "nota": ""
+    }
+   }
+  },
+  "sakura_eve": {
+   "nombre": "Sakura Eve",
+   "descripcion": "Sakura en alta calidad (frames grandes ~500 px): cabello rosa-violeta en coleta, traje ninja morado. 24+ animaciones: idle, walk, run, jump, glide, crouch, slide, dash, melee, kunai, special, hurt, death, win.",
+   "altura_ref": 510,
+   "mira": "derecha",
+   "animaciones": {
+    "idle": {
+     "archivos": [
+      "assets/characters/sakura_assets/sakura/frames/idle/sakura_idle_01.png",
+      "assets/characters/sakura_assets/sakura/frames/idle/sakura_idle_02.png",
+      "assets/characters/sakura_assets/sakura/frames/idle/sakura_idle_03.png",
+      "assets/characters/sakura_assets/sakura/frames/idle/sakura_idle_04.png",
+      "assets/characters/sakura_assets/sakura/frames/idle/sakura_idle_05.png",
+      "assets/characters/sakura_assets/sakura/frames/idle/sakura_idle_06.png",
+      "assets/characters/sakura_assets/sakura/frames/idle/sakura_idle_07.png",
+      "assets/characters/sakura_assets/sakura/frames/idle/sakura_idle_08.png",
+      "assets/characters/sakura_assets/sakura/frames/idle/sakura_idle_09.png",
+      "assets/characters/sakura_assets/sakura/frames/idle/sakura_idle_10.png"
+     ],
+     "fps": 8,
+     "bucle": true,
+     "nota": "Respiración y parpadeo"
+    },
+    "walk": {
+     "archivos": [
+      "assets/characters/sakura_assets/sakura/frames/walk/sakura_walk_01.png",
+      "assets/characters/sakura_assets/sakura/frames/walk/sakura_walk_02.png",
+      "assets/characters/sakura_assets/sakura/frames/walk/sakura_walk_03.png",
+      "assets/characters/sakura_assets/sakura/frames/walk/sakura_walk_04.png",
+      "assets/characters/sakura_assets/sakura/frames/walk/sakura_walk_05.png",
+      "assets/characters/sakura_assets/sakura/frames/walk/sakura_walk_06.png",
+      "assets/characters/sakura_assets/sakura/frames/walk/sakura_walk_07.png",
+      "assets/characters/sakura_assets/sakura/frames/walk/sakura_walk_08.png",
+      "assets/characters/sakura_assets/sakura/frames/walk/sakura_walk_09.png",
+      "assets/characters/sakura_assets/sakura/frames/walk/sakura_walk_10.png"
+     ],
+     "fps": 10,
+     "bucle": true,
+     "nota": ""
+    },
+    "run": {
+     "archivos": [
+      "assets/characters/sakura_assets/sakura/frames/run/sakura_run_01.png",
+      "assets/characters/sakura_assets/sakura/frames/run/sakura_run_02.png",
+      "assets/characters/sakura_assets/sakura/frames/run/sakura_run_03.png",
+      "assets/characters/sakura_assets/sakura/frames/run/sakura_run_04.png",
+      "assets/characters/sakura_assets/sakura/frames/run/sakura_run_05.png",
+      "assets/characters/sakura_assets/sakura/frames/run/sakura_run_06.png",
+      "assets/characters/sakura_assets/sakura/frames/run/sakura_run_07.png",
+      "assets/characters/sakura_assets/sakura/frames/run/sakura_run_08.png",
+      "assets/characters/sakura_assets/sakura/frames/run/sakura_run_09.png",
+      "assets/characters/sakura_assets/sakura/frames/run/sakura_run_10.png"
+     ],
+     "fps": 14,
+     "bucle": true,
+     "nota": ""
+    },
+    "jump": {
+     "archivos": [
+      "assets/characters/sakura_assets/sakura/frames/jump/sakura_jump_01.png",
+      "assets/characters/sakura_assets/sakura/frames/jump/sakura_jump_02.png",
+      "assets/characters/sakura_assets/sakura/frames/jump/sakura_jump_03.png",
+      "assets/characters/sakura_assets/sakura/frames/jump/sakura_jump_04.png",
+      "assets/characters/sakura_assets/sakura/frames/jump/sakura_jump_05.png",
+      "assets/characters/sakura_assets/sakura/frames/jump/sakura_jump_06.png",
+      "assets/characters/sakura_assets/sakura/frames/jump/sakura_jump_07.png",
+      "assets/characters/sakura_assets/sakura/frames/jump/sakura_jump_08.png",
+      "assets/characters/sakura_assets/sakura/frames/jump/sakura_jump_09.png",
+      "assets/characters/sakura_assets/sakura/frames/jump/sakura_jump_10.png"
+     ],
+     "fps": 12,
+     "bucle": false,
+     "nota": "Salto completo: preparación, subida, apogeo, caída, aterrizaje"
+    },
+    "jump_rise": {
+     "archivos": [
+      "assets/characters/sakura_assets/sakura/frames/jump/sakura_jump_03.png",
+      "assets/characters/sakura_assets/sakura/frames/jump/sakura_jump_04.png",
+      "assets/characters/sakura_assets/sakura/frames/jump/sakura_jump_05.png",
+      "assets/characters/sakura_assets/sakura/frames/jump/sakura_jump_06.png"
+     ],
+     "fps": 12,
+     "bucle": false,
+     "nota": "Despegue y subida"
+    },
+    "jump_fall": {
+     "archivos": [
+      "assets/characters/sakura_assets/sakura/frames/jump/sakura_jump_07.png",
+      "assets/characters/sakura_assets/sakura/frames/jump/sakura_jump_08.png",
+      "assets/characters/sakura_assets/sakura/frames/jump/sakura_jump_09.png"
+     ],
+     "fps": 10,
+     "bucle": true,
+     "nota": "Caída con brazos abiertos"
+    },
+    "land": {
+     "archivos": [
+      "assets/characters/sakura_assets/sakura/frames/jump/sakura_jump_09.png",
+      "assets/characters/sakura_assets/sakura/frames/jump/sakura_jump_10.png"
+     ],
+     "fps": 14,
+     "bucle": false,
+     "nota": "Aterrizaje"
+    },
+    "glide_full": {
+     "archivos": [
+      "assets/characters/sakura_assets/sakura/frames/glide_fall/sakura_glide_fall_01.png",
+      "assets/characters/sakura_assets/sakura/frames/glide_fall/sakura_glide_fall_02.png",
+      "assets/characters/sakura_assets/sakura/frames/glide_fall/sakura_glide_fall_03.png",
+      "assets/characters/sakura_assets/sakura/frames/glide_fall/sakura_glide_fall_04.png",
+      "assets/characters/sakura_assets/sakura/frames/glide_fall/sakura_glide_fall_05.png",
+      "assets/characters/sakura_assets/sakura/frames/glide_fall/sakura_glide_fall_06.png",
+      "assets/characters/sakura_assets/sakura/frames/glide_fall/sakura_glide_fall_07.png",
+      "assets/characters/sakura_assets/sakura/frames/glide_fall/sakura_glide_fall_08.png",
+      "assets/characters/sakura_assets/sakura/frames/glide_fall/sakura_glide_fall_09.png",
+      "assets/characters/sakura_assets/sakura/frames/glide_fall/sakura_glide_fall_10.png"
+     ],
+     "fps": 8,
+     "bucle": false,
+     "nota": "Secuencia completa"
+    },
+    "glide_start": {
+     "archivos": [
+      "assets/characters/sakura_assets/sakura/frames/glide_fall/sakura_glide_fall_01.png",
+      "assets/characters/sakura_assets/sakura/frames/glide_fall/sakura_glide_fall_02.png",
+      "assets/characters/sakura_assets/sakura/frames/glide_fall/sakura_glide_fall_03.png"
+     ],
+     "fps": 10,
+     "bucle": false,
+     "nota": "Agarra la bufanda y despliega la capa"
+    },
+    "glide": {
+     "archivos": [
+      "assets/characters/sakura_assets/sakura/frames/glide_fall/sakura_glide_fall_04.png",
+      "assets/characters/sakura_assets/sakura/frames/glide_fall/sakura_glide_fall_05.png",
+      "assets/characters/sakura_assets/sakura/frames/glide_fall/sakura_glide_fall_06.png",
+      "assets/characters/sakura_assets/sakura/frames/glide_fall/sakura_glide_fall_07.png",
+      "assets/characters/sakura_assets/sakura/frames/glide_fall/sakura_glide_fall_08.png"
+     ],
+     "fps": 8,
+     "bucle": true,
+     "nota": "Planeo con capa abierta"
+    },
+    "fall": {
+     "archivos": [
+      "assets/characters/sakura_assets/sakura/frames/glide_fall/sakura_glide_fall_09.png",
+      "assets/characters/sakura_assets/sakura/frames/glide_fall/sakura_glide_fall_10.png"
+     ],
+     "fps": 8,
+     "bucle": true,
+     "nota": "Caída libre tras plegar la capa"
+    },
+    "crouch_enter": {
+     "archivos": [
+      "assets/characters/sakura_assets/sakura/frames/crouch_slide_dash/sakura_crouch_slide_dash_01.png",
+      "assets/characters/sakura_assets/sakura/frames/crouch_slide_dash/sakura_crouch_slide_dash_02.png"
+     ],
+     "fps": 12,
+     "bucle": false,
+     "nota": ""
+    },
+    "crouch": {
+     "archivos": [
+      "assets/characters/sakura_assets/sakura/frames/crouch_slide_dash/sakura_crouch_slide_dash_03.png",
+      "assets/characters/sakura_assets/sakura/frames/crouch_slide_dash/sakura_crouch_slide_dash_04.png"
+     ],
+     "fps": 6,
+     "bucle": true,
+     "nota": "Agachada quieta"
+    },
+    "crawl": {
+     "archivos": [
+      "assets/characters/sakura_assets/sakura/frames/crouch_slide_dash/sakura_crouch_slide_dash_05.png",
+      "assets/characters/sakura_assets/sakura/frames/crouch_slide_dash/sakura_crouch_slide_dash_06.png"
+     ],
+     "fps": 8,
+     "bucle": true,
+     "nota": "Arrastrarse agachada"
+    },
+    "slide": {
+     "archivos": [
+      "assets/characters/sakura_assets/sakura/frames/crouch_slide_dash/sakura_crouch_slide_dash_07.png",
+      "assets/characters/sakura_assets/sakura/frames/crouch_slide_dash/sakura_crouch_slide_dash_08.png",
+      "assets/characters/sakura_assets/sakura/frames/crouch_slide_dash/sakura_crouch_slide_dash_09.png"
+     ],
+     "fps": 14,
+     "bucle": false,
+     "nota": "Deslizamiento con polvo"
+    },
+    "dash": {
+     "archivos": [
+      "assets/characters/sakura_assets/sakura/frames/crouch_slide_dash/sakura_crouch_slide_dash_10.png"
+     ],
+     "fps": 12,
+     "bucle": false,
+     "nota": "Esquiva/embestida; 1 frame, mantener ~0.15 s"
+    },
+    "crouch_sheet_full": {
+     "archivos": [
+      "assets/characters/sakura_assets/sakura/frames/crouch_slide_dash/sakura_crouch_slide_dash_01.png",
+      "assets/characters/sakura_assets/sakura/frames/crouch_slide_dash/sakura_crouch_slide_dash_02.png",
+      "assets/characters/sakura_assets/sakura/frames/crouch_slide_dash/sakura_crouch_slide_dash_03.png",
+      "assets/characters/sakura_assets/sakura/frames/crouch_slide_dash/sakura_crouch_slide_dash_04.png",
+      "assets/characters/sakura_assets/sakura/frames/crouch_slide_dash/sakura_crouch_slide_dash_05.png",
+      "assets/characters/sakura_assets/sakura/frames/crouch_slide_dash/sakura_crouch_slide_dash_06.png",
+      "assets/characters/sakura_assets/sakura/frames/crouch_slide_dash/sakura_crouch_slide_dash_07.png",
+      "assets/characters/sakura_assets/sakura/frames/crouch_slide_dash/sakura_crouch_slide_dash_08.png",
+      "assets/characters/sakura_assets/sakura/frames/crouch_slide_dash/sakura_crouch_slide_dash_09.png",
+      "assets/characters/sakura_assets/sakura/frames/crouch_slide_dash/sakura_crouch_slide_dash_10.png"
+     ],
+     "fps": 12,
+     "bucle": false,
+     "nota": "Los 10 frames en orden (referencia)"
+    },
+    "wall_grab": {
+     "archivos": [
+      "assets/characters/sakura_assets/sakura/frames/wall/sakura_wall_01.png",
+      "assets/characters/sakura_assets/sakura/frames/wall/sakura_wall_02.png",
+      "assets/characters/sakura_assets/sakura/frames/wall/sakura_wall_03.png"
+     ],
+     "fps": 6,
+     "bucle": true,
+     "nota": "Agarrada a la pared"
+    },
+    "wall_slide": {
+     "archivos": [
+      "assets/characters/sakura_assets/sakura/frames/wall/sakura_wall_04.png",
+      "assets/characters/sakura_assets/sakura/frames/wall/sakura_wall_05.png"
+     ],
+     "fps": 8,
+     "bucle": true,
+     "nota": "Resbalar por la pared"
+    },
+    "wall_climb": {
+     "archivos": [
+      "assets/characters/sakura_assets/sakura/frames/wall/sakura_wall_06.png",
+      "assets/characters/sakura_assets/sakura/frames/wall/sakura_wall_07.png",
+      "assets/characters/sakura_assets/sakura/frames/wall/sakura_wall_08.png"
+     ],
+     "fps": 10,
+     "bucle": true,
+     "nota": "Trepar"
+    },
+    "wall_jump": {
+     "archivos": [
+      "assets/characters/sakura_assets/sakura/frames/wall/sakura_wall_09.png",
+      "assets/characters/sakura_assets/sakura/frames/wall/sakura_wall_10.png"
+     ],
+     "fps": 12,
+     "bucle": false,
+     "nota": "Salto de pared"
+    },
+    "melee": {
+     "archivos": [
+      "assets/characters/sakura_assets/sakura/frames/melee/sakura_melee_01.png",
+      "assets/characters/sakura_assets/sakura/frames/melee/sakura_melee_02.png",
+      "assets/characters/sakura_assets/sakura/frames/melee/sakura_melee_03.png",
+      "assets/characters/sakura_assets/sakura/frames/melee/sakura_melee_04.png",
+      "assets/characters/sakura_assets/sakura/frames/melee/sakura_melee_05.png",
+      "assets/characters/sakura_assets/sakura/frames/melee/sakura_melee_06.png",
+      "assets/characters/sakura_assets/sakura/frames/melee/sakura_melee_07.png",
+      "assets/characters/sakura_assets/sakura/frames/melee/sakura_melee_08.png",
+      "assets/characters/sakura_assets/sakura/frames/melee/sakura_melee_09.png",
+      "assets/characters/sakura_assets/sakura/frames/melee/sakura_melee_10.png"
+     ],
+     "fps": 14,
+     "bucle": false,
+     "nota": "Combo de katana; frames con golpe: 3,4,6,8,9"
+    },
+    "kunai": {
+     "archivos": [
+      "assets/characters/sakura_assets/sakura/frames/special/sakura_special_01.png",
+      "assets/characters/sakura_assets/sakura/frames/special/sakura_special_02.png",
+      "assets/characters/sakura_assets/sakura/frames/special/sakura_special_03.png",
+      "assets/characters/sakura_assets/sakura/frames/special/sakura_special_04.png"
+     ],
+     "fps": 12,
+     "bucle": false,
+     "nota": "Lanzar kunais; el proyectil sale en los frames 2 y 3"
+    },
+    "special": {
+     "archivos": [
+      "assets/characters/sakura_assets/sakura/frames/special/sakura_special_05.png",
+      "assets/characters/sakura_assets/sakura/frames/special/sakura_special_06.png",
+      "assets/characters/sakura_assets/sakura/frames/special/sakura_special_07.png",
+      "assets/characters/sakura_assets/sakura/frames/special/sakura_special_08.png",
+      "assets/characters/sakura_assets/sakura/frames/special/sakura_special_09.png",
+      "assets/characters/sakura_assets/sakura/frames/special/sakura_special_10.png"
+     ],
+     "fps": 10,
+     "bucle": false,
+     "nota": "Técnica de pétalos; liberación en frames 7-8"
+    },
+    "special_full": {
+     "archivos": [
+      "assets/characters/sakura_assets/sakura/frames/special/sakura_special_01.png",
+      "assets/characters/sakura_assets/sakura/frames/special/sakura_special_02.png",
+      "assets/characters/sakura_assets/sakura/frames/special/sakura_special_03.png",
+      "assets/characters/sakura_assets/sakura/frames/special/sakura_special_04.png",
+      "assets/characters/sakura_assets/sakura/frames/special/sakura_special_05.png",
+      "assets/characters/sakura_assets/sakura/frames/special/sakura_special_06.png",
+      "assets/characters/sakura_assets/sakura/frames/special/sakura_special_07.png",
+      "assets/characters/sakura_assets/sakura/frames/special/sakura_special_08.png",
+      "assets/characters/sakura_assets/sakura/frames/special/sakura_special_09.png",
+      "assets/characters/sakura_assets/sakura/frames/special/sakura_special_10.png"
+     ],
+     "fps": 11,
+     "bucle": false,
+     "nota": "Kunai + técnica completa"
+    },
+    "hurt": {
+     "archivos": [
+      "assets/characters/sakura_assets/sakura/frames/hurt_death_win/sakura_hurt_death_win_01.png",
+      "assets/characters/sakura_assets/sakura/frames/hurt_death_win/sakura_hurt_death_win_02.png",
+      "assets/characters/sakura_assets/sakura/frames/hurt_death_win/sakura_hurt_death_win_03.png",
+      "assets/characters/sakura_assets/sakura/frames/hurt_death_win/sakura_hurt_death_win_04.png"
+     ],
+     "fps": 12,
+     "bucle": false,
+     "nota": ""
+    },
+    "death": {
+     "archivos": [
+      "assets/characters/sakura_assets/sakura/frames/hurt_death_win/sakura_hurt_death_win_05.png",
+      "assets/characters/sakura_assets/sakura/frames/hurt_death_win/sakura_hurt_death_win_06.png",
+      "assets/characters/sakura_assets/sakura/frames/hurt_death_win/sakura_hurt_death_win_07.png",
+      "assets/characters/sakura_assets/sakura/frames/hurt_death_win/sakura_hurt_death_win_08.png"
+     ],
+     "fps": 8,
+     "bucle": false,
+     "nota": "Mantener el último frame; no vuelve a idle"
+    },
+    "win": {
+     "archivos": [
+      "assets/characters/sakura_assets/sakura/frames/hurt_death_win/sakura_hurt_death_win_09.png",
+      "assets/characters/sakura_assets/sakura/frames/hurt_death_win/sakura_hurt_death_win_10.png"
+     ],
+     "fps": 8,
+     "bucle": false,
+     "nota": "Mantener el último frame (o bucle suave)"
+    }
+   }
   }
  }
 }

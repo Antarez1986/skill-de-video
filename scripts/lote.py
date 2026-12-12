@@ -25,6 +25,7 @@ def main():
     ap.add_argument('--temas', required=True); ap.add_argument('--salida', default='shorts'); ap.add_argument('--solo', help='slug de un solo tema')
     ap.add_argument('--motor-voz', default='edge'); ap.add_argument('--perfil', default='ninos'); ap.add_argument('--voz')
     ap.add_argument('--borrador', action='store_true', help='render rápido 540x960 (revisar antes del final)')
+    ap.add_argument('--guardar-en', metavar='REPO', help='tras renderizar, guarda cada video en <REPO>/videos/<slug>/ (commit)'); ap.add_argument('--push', action='store_true')
     ap.add_argument('--sin-render', action='store_true'); ap.add_argument('--transiciones', default='divertidas'); ap.add_argument('--barra-progreso', action='store_true')
     a = ap.parse_args()
     temas = json.load(open(a.temas, encoding='utf-8'))
@@ -60,9 +61,13 @@ def main():
                       '--salida', os.path.join(d, 'salida', 'borrador.mp4' if a.borrador else 'video.mp4')]
                 if a.borrador: rs.append('--borrador')
                 correr(*rs, cwd=d); print('  ✔ video:', rs[-1] if not a.borrador else rs[-2])
+                if a.guardar_en: print('  ' + correr(os.path.join(AQUI, 'guardar_en_repo.py'), '--carpeta', d, '--repo', a.guardar_en, '--slug', slug, '--incluir-borrador' if a.borrador else '--incluir-borrador').splitlines()[0])
             ok.append(slug)
         except Exception as ex:
             mal.append(slug); print('  ✘ falló:', str(ex)[-500:])
+    if a.guardar_en and a.push and ok:
+        import base64; tok = os.environ.get('GITHUB_TOKEN'); cmd = ['git', '-C', a.guardar_en] + (['-c', 'http.extraHeader=Authorization: Basic ' + base64.b64encode(f'x-access-token:{tok}'.encode()).decode()] if tok else []) + ['push']
+        r = subprocess.run(cmd, capture_output=True, text=True); print('✔ subido al repo' if r.returncode == 0 else '✘ push falló: ' + r.stderr.replace(tok or '\0', '***')[-300:])
     print(f'\nResumen: {len(ok)} listos' + (f', {len(mal)} con error: {", ".join(mal)}' if mal else '') + f'  → {a.salida}/')
 
 

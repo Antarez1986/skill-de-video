@@ -58,17 +58,19 @@ def operacion(R, L, c, t, dur):
     px = c.get('tam', 130) * R.s; d = ImageDraw.Draw(L)
     f = R.fuente(px); sep = px * .35; pad = px * .22
     ancho = lambda tk, ff: d.textlength(tk, font=ff) + 2 * pad
-    while sum(ancho(tk, f) for tk in toks) + sep * (len(toks) - 1) > R.W * .92 and px > 40 * R.s:
+    while sum(ancho(tk, f) for tk in toks) + sep * (len(toks) - 1) > R.W * .82 and px > 40 * R.s:
         px *= .92; f = R.fuente(px); sep = px * .35; pad = px * .22
     total = sum(ancho(tk, f) for tk in toks) + sep * (len(toks) - 1)
     x = c.get('x', .5) * R.W - total / 2; y = c.get('y', .3) * R.H
     col_n = _rgb(c.get('color_numero', '#ffe14a')); col_op = _rgb(c.get('color_operador', '#ffffff')); col_res = _rgb(c.get('color_resultado', '#5be37d'))
-    ops = set('+-−×x*÷/=·:<>≠')
+    ops = set('+-−×x*÷/=·:<>≠R') | {'r', 'y', 'más', 'menos'}
+    etiq = c.get('etiquetas') or []; res_idx = c.get('resultado', None); res_idx = (len(toks) - 1) if res_idx is None else res_idx
+    resalt = c.get('resaltar', None)
     for i, tk in enumerate(toks):
         w = ancho(tk, f); ti = ini + i * paso
         if t >= ti:
             u = min(1, (t - ti) / .28); k = .35 + .65 * _rebote(u)
-            esres = (i == len(toks) - 1 and tk not in ops and len(toks) > 2)
+            esres = (i == res_idx and tk not in ops and len(toks) > 2)
             esop = tk in ops
             col = col_res if esres else (col_op if esop else col_n)
             cx = x + w / 2; h = px * 1.35
@@ -76,8 +78,15 @@ def operacion(R, L, c, t, dur):
                 caja = (cx - w * k / 2, y - h * k / 2, cx + w * k / 2, y + h * k / 2)
                 d.rounded_rectangle((caja[0] + 5 * R.s, caja[1] + 8 * R.s, caja[2] + 5 * R.s, caja[3] + 8 * R.s), radius=px * .25, fill=(0, 0, 0, 90))
                 d.rounded_rectangle(caja, radius=px * .25, fill=(26, 11, 46, 235), outline=col, width=max(3, int(6 * R.s)))
+            if resalt == i:                                  # la ficha que se está nombrando late
+                k *= 1 + .07 * math.sin((t - ti) * 9)
             ff = R.fuente(px * k)
             d.text((cx, y), tk, font=ff, anchor='mm', fill=col, stroke_width=max(2, int(8 * R.s)), stroke_fill=(26, 11, 46))
+            if i < len(etiq) and etiq[i]:                    # rótulo debajo (dividendo, divisor…)
+                fe = R.fuente(c.get('tam_etiqueta', 46) * R.s * (px / (c.get('tam', 130) * R.s)) * (1.12 if resalt == i else 1))
+                ce = _rgb(c.get('color_etiqueta', '#ffffff')) if resalt != i else _rgb('#ffe14a')
+                ew = d.textlength(etiq[i], font=fe) / 2 + 8 * R.s; ex = min(max(cx, ew + 6 * R.s), R.W - ew - 6 * R.s)   # que no se salga de la pantalla
+                d.text((ex, y + h * .62 + 30 * R.s), etiq[i], font=fe, anchor='mm', fill=ce, stroke_width=max(2, int(6 * R.s)), stroke_fill=(26, 11, 46))
             if esres and t - ti > .3:                       # latido del resultado
                 pass
         x += w + sep
@@ -89,15 +98,16 @@ def matriz(R, L, c, t, dur):
     ancho = c.get('ancho', .8) * R.W; celda = min(ancho / co, c.get('alto', .38) * R.H / fi); r = celda * .38
     x0 = c.get('x', .5) * R.W - celda * co / 2 + celda / 2; y0 = c.get('y', .45) * R.H - celda * fi / 2 + celda / 2
     cols = [_rgb(h) for h in c.get('colores', PALETA)]; forma = c.get('forma', 'estrella'); por = c.get('color_por', 'fila')
-    d = ImageDraw.Draw(L); n = 0
+    d = ImageDraw.Draw(L); n = 0; total = int(c.get('total', fi * co))
     for i in range(fi):
         for j in range(co):
+            if i * co + j >= total: continue
             ti = ini + n * paso; n += 1
             if t < ti: continue
             u = min(1, (t - ti) / .25); k = .2 + .8 * _rebote(u)
             col = cols[(i if por == 'fila' else j if por == 'columna' else (i + j)) % len(cols)]
             _forma(d, forma, x0 + j * celda, y0 + i * celda, r * k, col, (26, 11, 46))
-    if c.get('rotulo') and t >= ini + n * paso:
+    if c.get('rotulo') and t >= ini + max(1, n) * paso:
         d.text((c.get('x', .5) * R.W, y0 + celda * fi / 2 + celda * .55), c['rotulo'], font=R.fuente(c.get('tam', 90) * R.s), anchor='mm',
                fill=_rgb(c.get('color_rotulo', '#ffe14a')), stroke_width=int(8 * R.s), stroke_fill=(26, 11, 46))
 

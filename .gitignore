@@ -1,0 +1,6 @@
+# regenerable / pesado
+ejemplos/*/public/
+ejemplos/*/salida/
+shorts/
+__pycache__/
+*.pyc

@@ -34,6 +34,8 @@ python3 scripts/generar_storyboard.py --guion shorts/x/guion.txt --historia shor
 python3 scripts/buscar_referencias.py puente --cat fondos-escenario --hoja shorts/x/revision/refs.jpg
 # voz latina natural + tiempos por palabra (reemplaza grabar y alinear a mano)
 python3 scripts/voz.py --guion shorts/x/guion.txt --salida shorts/x/public/voz.wav --tiempos shorts/x/tiempos.json --perfil ninos --beats shorts/x/beats.json
+# guardar el video terminado en un repo (privado) y subirlo
+python3 scripts/guardar_en_repo.py --carpeta shorts/x --repo ../mis-videos --push      # o lote.py … --guardar-en ../mis-videos --push
 # muchos videos de clase de una vez
 python3 scripts/lote.py --temas plantillas/temas-matematicas.json --salida shorts --borrador --barra-progreso
 # (si la voz viene de otra herramienta) tiempos de cada palabra a partir de la voz (usa whisper si está; si no, estima)
@@ -73,4 +75,4 @@ Ejecuta los comandos largos en primer plano y avisa del progreso; si una orden p
 - El número de palabras de los `"texto"` de las escenas no coincide con el guion → el render avisa; revisa que las escenas cubran el guion entero, en orden.
 
 ## Mapa de la skill
-`references/` guías (01 historias · 02 guion y voz · 03 dirección visual · 04 cámara y planos · 05 sonido · 06 render y revisión · 07 política YouTube · 08 banco de referencias · 09 storyboard JSON · 10 recetas de escena · **11 motores de historia** · **12 modo educativo** · **13 perspectivas y arte** · **14 matemáticas para niños y transiciones** · **15 voz natural** · **16 herramientas**) · `scripts/` herramientas · `data/` índice de 1.427 imágenes, personajes, **escenarios, arcos narrativos, perspectivas y palabras→imagen** · `referencias/` imágenes del banco (webp) · `fuentes/` Lilita One (la del juego) · `plantillas/` storyboard y guion de ejemplo.
+`references/` guías (01 historias · 02 guion y voz · 03 dirección visual · 04 cámara y planos · 05 sonido · 06 render y revisión · 07 política YouTube · 08 banco de referencias · 09 storyboard JSON · 10 recetas de escena · **11 motores de historia** · **12 modo educativo** · **13 perspectivas y arte** · **14 matemáticas para niños y transiciones** · **15 voz natural** · **16 herramientas** · **17 héroes y poses**) · `scripts/` herramientas · `data/` índice de 2.304 imágenes, personajes, **escenarios, arcos narrativos, perspectivas y palabras→imagen** · `referencias/` imágenes del banco (webp) · `fuentes/` Lilita One (la del juego) · `plantillas/` storyboard y guion de ejemplo.

@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galería de arte · Mundo 8 y reutilizables</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0e1424;color:#eef}
+header{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;background:#0e1424ee;border-bottom:1px solid #fff2}
+h1{font-size:18px;margin:0 8px 0 0}input,select{font:inherit;padding:7px 10px;border-radius:8px;border:1px solid #fff4;background:#1b2440;color:#fff}input{flex:1;min-width:160px}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;padding:14px}
+.t{background:#18213a;border:1px solid #fff2;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.t .im{height:130px;display:grid;place-items:center;border-radius:8px;background:repeating-conic-gradient(#2a3354 0 25%,#222a46 0 50%) 0 0/16px 16px}
+.t img{max-width:100%;max-height:120px;object-fit:contain}.t b{font-size:14px}.t p{margin:0;font-size:12px;color:#c9d0e8;line-height:1.35}
+.t code{font-size:10.5px;color:#9fd0ff;word-break:break-all;cursor:pointer}.t small{color:#8a94b8;font-size:11px}
+.tag{display:inline-block;font-size:10px;background:#ffffff18;border-radius:6px;padding:1px 6px;margin:1px 2px 0 0}
+#n{margin-left:auto;font-size:13px;color:#aab}
+</style></head><body>
+<header><h1>🎨 Galería de arte</h1><input id="q" placeholder="Buscar: fuego, nube, pared, bomba…" autofocus><select id="g"><option value="">Todo</option></select><span id="n"></span></header>
+<main id="m"></main>
+<script>
+fetch('../catalogo.json').then(r=>r.json()).then(all=>{
+ const L=all.filter(c=>/^assets\/(nivel8|items-comunes)\//.test(c.ruta)),m=document.getElementById('m'),q=document.getElementById('q'),g=document.getElementById('g'),n=document.getElementById('n');
+ [...new Set(L.map(c=>c.grupo))].forEach(x=>{const o=document.createElement('option');o.value=x;o.textContent=x;g.appendChild(o);});
+ function pintar(){const t=q.value.toLowerCase().trim(),gr=g.value;m.innerHTML='';let k=0;
+  L.forEach(c=>{const txt=(c.nombre+' '+c.descripcion+' '+c.uso+' '+c.etiquetas.join(' ')+' '+c.ruta).toLowerCase();if((gr&&c.grupo!==gr)||(t&&!txt.includes(t)))return;k++;
+   const d=document.createElement('div');d.className='t';d.innerHTML='<div class="im"><img loading="lazy" alt="" src="../../'+c.ruta+'"></div><b></b><p></p><p><i></i></p><code title="Clic para copiar la ruta"></code><div></div><small></small>';
+   d.querySelector('b').textContent=c.nombre;d.querySelectorAll('p')[0].textContent=c.descripcion;d.querySelector('i').textContent='Uso: '+c.uso;d.querySelector('code').textContent=c.ruta;
+   d.querySelector('code').onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(c.ruta);
+   d.querySelector('div:not(.im)').innerHTML=c.etiquetas.map(e=>'<span class="tag">'+e+'</span>').join('');d.querySelector('small').textContent=c.grupo+' · '+c.tamano_px.join('×')+' px · '+(c.usado_en||'');m.appendChild(d);});
+  n.textContent=k+' de '+L.length+' imágenes';}
+ q.oninput=g.onchange=pintar;pintar();
+});
+</script></body></html>

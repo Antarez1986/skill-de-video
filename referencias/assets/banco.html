@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banco de arte — NINJA X</title>
+<style>
+:root{--f:#f6f4fb;--s:#fff;--t:#1d1830;--m:#6b6480;--b:#ddd6ee;--a:#7b3fe4;--ok:#1d9a5b;--no:#c77a00;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--f:#0e0b1a;--s:#1a1530;--t:#efeaff;--m:#a39cba;--b:#2f2850;--a:#b38bff;--ok:#4fd28e;--no:#ffb547;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;font:14px/1.4 system-ui,sans-serif;background:var(--f);color:var(--t)}
+header{position:sticky;top:0;z-index:2;background:var(--s);border-bottom:1px solid var(--b);padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+h1{font-size:16px;margin:0 10px 0 0}input,select{font:inherit;padding:7px 9px;border:1px solid var(--b);border-radius:8px;background:var(--f);color:var(--t)}
+#q{flex:1;min-width:200px}#info{color:var(--m);font-size:12px;width:100%}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:14px}
+.c{background:var(--s);border:1px solid var(--b);border-radius:10px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
+.c:hover{border-color:var(--a)}.im{height:120px;display:grid;place-items:center;background:repeating-conic-gradient(#8881 0 25%,transparent 0 50%) 0 0/16px 16px}
+.im img{max-width:100%;max-height:120px;object-fit:contain}.n{padding:6px 8px;font-size:12px}.n b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{display:inline-block;font-size:10px;padding:1px 6px;border-radius:9px;border:1px solid var(--b);color:var(--m);margin:2px 2px 0 0}
+.u{color:var(--ok);border-color:var(--ok)}.l{color:var(--no);border-color:var(--no)}
+dialog{max-width:min(720px,94vw);border:1px solid var(--b);border-radius:12px;background:var(--s);color:var(--t);padding:16px}
+dialog img{max-width:100%;max-height:50vh;display:block;margin:0 auto 10px;background:repeating-conic-gradient(#8881 0 25%,transparent 0 50%) 0 0/16px 16px}
+pre{background:var(--f);border:1px solid var(--b);border-radius:8px;padding:8px;overflow-x:auto;font-size:12px;white-space:pre-wrap}
+button{font:inherit;padding:6px 12px;border-radius:8px;border:1px solid var(--a);background:var(--a);color:#fff;cursor:pointer}
+#mas{margin:0 auto 30px;display:block}
+</style></head><body>
+<header>
+  <h1>🗂️ Banco de arte</h1>
+  <input id="q" type="search" placeholder="Busca: farol rojo, enemigo fuego, moneda, nube…" autofocus>
+  <select id="niv"><option value="">Todos los niveles</option></select>
+  <select id="cat"><option value="">Todas las categorías</option></select>
+  <select id="uso"><option value="">Usadas y sin usar</option><option value="1">Ya usadas en el juego</option><option value="0">Sin usar (listas para reutilizar)</option></select>
+  <div id="info">Cargando…</div>
+</header>
+<main id="g"></main><button id="mas" hidden>Ver más</button>
+<dialog id="d"><div id="dd"></div><p style="text-align:right;margin:8px 0 0"><button onclick="d.close()">Cerrar</button></p></dialog>
+<script src="../engine/core/banco-arte.js"></script>
+<script>
+// Las rutas del índice empiezan en la raíz del juego; esta página está en la carpeta de arte → se antepone '../'
+const $ = id => document.getElementById(id);
+let B, res = [], vis = 0;
+const PAG = 120, esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const miniatura = e => '../' + (e.webp || e.ruta);
+fetch('banco-arte.json').then(r => r.json()).then(datos => {
+  B = BancoArte.crear(datos);
+  for (const n of datos.niveles) $('niv').add(new Option(n === 'comun' ? 'Común (todos los niveles)' : n.replace('nivel', 'Nivel '), n));
+  for (const c of datos.categorias) $('cat').add(new Option(c, c));
+  const h = new URLSearchParams(location.hash.slice(1)); if (h.get('q')) $('q').value = h.get('q');
+  buscar();
+}).catch(e => { $('info').textContent = 'No se pudo leer el índice. Ábrelo desde el servidor del juego (npx serve) o en GitHub Pages. ' + e; });
+function buscar() {
+  const f = { max: 5000 };
+  if ($('niv').value) f.nivel = $('niv').value;
+  if ($('cat').value) f.categoria = $('cat').value;
+  if ($('uso').value) f.usada = $('uso').value === '1';
+  res = B.buscar($('q').value, f); vis = 0; $('g').innerHTML = ''; pintar();
+  $('info').textContent = res.length + ' resultados · ' + res.reduce((s, e) => s + (e.cuadros || 1), 0) + ' imágenes · clic en una para ver su ruta y el código para usarla';
+}
+function pintar() {
+  const html = res.slice(vis, vis + PAG).map((e, i) => `<div class="c" data-i="${vis + i}"><div class="im"><img loading="lazy" decoding="async" src="${esc(miniatura(e))}" alt=""></div>
+    <div class="n"><b title="${esc(e.nombre)}">${esc(e.nombre)}</b><span class="chip">${esc(e.nivel)}</span><span class="chip">${esc(e.categoria)}</span>
+    ${e.cuadros ? `<span class="chip">🎞 ${e.cuadros}</span>` : ''}<span class="chip ${e.usada ? 'u' : 'l'}">${e.usada ? 'en uso' : 'libre'}</span></div></div>`).join('');
+  $('g').insertAdjacentHTML('beforeend', html); vis += PAG; $('mas').hidden = vis >= res.length;
+}
+function detalle(e) {
+  const urls = B.urls(e);
+  const codigo = e.tipo === 'serie'
+    ? `const anim = BancoArte.obtener('${e.id}');\nconst cuadros = BancoArte.urls(anim);   // ${urls.length} rutas\nawait BancoArte.precargar(anim);`
+    : `const img = (await BancoArte.precargar('${e.ruta}')).get('${e.ruta}');`;
+  $('dd').innerHTML = `<img src="${esc(miniatura(e))}" alt=""><h3 style="margin:4px 0">${esc(e.nombre)}</h3>
+    <p>${esc(e.descripcion)}${e.uso ? '<br><b>Uso:</b> ' + esc(e.uso) : ''}</p>
+    <p><span class="chip">${esc(e.nivel)}</span><span class="chip">${esc(e.categoria)}</span><span class="chip">${e.w}×${e.h}px</span><span class="chip">${e.kb} KB${e.cuadros ? ' (todos los cuadros)' : ''}</span>${e.webp ? '<span class="chip u">webp liviano</span>' : ''}</p>
+    <pre>id:    ${esc(e.id)}\nruta:  ${esc(e.patron || e.ruta)}${e.webp ? '\nwebp:  ' + esc(e.webp) : ''}\nusada por: ${esc((e.usada_por || ['— (sin usar todavía)']).join(', '))}\netiquetas: ${esc((e.etiquetas || []).join(', '))}</pre>
+    <pre>${esc(codigo)}</pre>`;
+  $('d').showModal();
+}
+['q', 'niv', 'cat', 'uso'].forEach(id => $(id).addEventListener('input', () => { clearTimeout(window.__t); window.__t = setTimeout(buscar, 150); }));
+$('mas').onclick = pintar;
+$('g').onclick = ev => { const c = ev.target.closest('.c'); if (c) detalle(res[+c.dataset.i]); };
+</script>
+</body></html>

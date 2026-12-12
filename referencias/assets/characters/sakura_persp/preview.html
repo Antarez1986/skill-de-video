@@ -1,0 +1,47 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sakura · perspectivas</title>
+<style>
+body{margin:0;background:#1b1230;color:#fff;font-family:system-ui,sans-serif;padding:14px}
+h1{font-size:20px;margin:0 0 10px}h2{font-size:15px;margin:18px 0 8px;color:#ffb3e6}
+.damero{background:conic-gradient(#2a1f44 25%,#34285a 0 50%,#2a1f44 0 75%,#34285a 0) 0 0/24px 24px;border-radius:12px}
+.fila{display:flex;flex-wrap:wrap;gap:12px}
+.caja{padding:8px;text-align:center;font-size:12px}
+canvas{display:block;margin:0 auto}
+.vista img{height:230px;display:block;margin:0 auto 4px}
+button{background:#ff4fb6;border:0;color:#fff;border-radius:8px;padding:6px 12px;margin:4px;cursor:pointer}
+</style></head><body>
+<h1>Sakura · perspectivas (hojas 1 y 2)</h1>
+<h2>Correr de lado (8 cuadros, misma línea de suelo)</h2>
+<div class="fila"><div class="damero caja"><canvas id="run" width="420" height="560"></canvas>
+<div><button id="pp">Pausa</button><label>fps <input id="fps" type="range" min="4" max="24" value="12"></label></div></div>
+<div class="damero caja"><canvas id="giro" width="420" height="560"></canvas><div id="gnom">giro automático</div>
+<div><button id="gp">Pausa giro</button></div></div></div>
+<h2>Todas las animaciones (elige una)</h2>
+<div class="damero caja" style="display:inline-block"><select id="sel"></select><canvas id="anim" width="520" height="600"></canvas><div id="anom"></div></div>
+<h2>Las 8 vistas (frente · 3/4 · lado · espalda)</h2>
+<div class="fila" id="vistas"></div>
+<script src="manifest.js"></script>
+<script>
+(function(){
+const M=SAKURA_PERSP_MANIFEST,cache={};
+function img(f){return cache[f]||(cache[f]=Object.assign(new Image(),{src:M.base.replace('assets/characters/sakura_persp/','')+f}));}
+function dib(cv,f,k){const x=cv.getContext('2d');x.clearRect(0,0,cv.width,cv.height);const im=img(f.file);if(!im.complete)return;
+ const s=k;x.drawImage(im,cv.width/2-f.ax*s,cv.height-20-f.ay*s,f.w*s,f.h*s);x.strokeStyle='#ffffff30';x.beginPath();x.moveTo(0,cv.height-20);x.lineTo(cv.width,cv.height-20);x.stroke();}
+let i=0,pausa=false,fps=12,last=0;const cr=document.getElementById('run'),K=480/M.refH;
+function bucle(t){if(!pausa&&t-last>1000/fps){last=t;i=(i+1)%8;}dib(cr,M.animations.run_lado.frames[i],K);requestAnimationFrame(bucle);}
+document.getElementById('pp').onclick=e=>{pausa=!pausa;e.target.textContent=pausa?'Seguir':'Pausa';};
+document.getElementById('fps').oninput=e=>fps=+e.target.value;requestAnimationFrame(bucle);
+let g=0,gp=false;const cg=document.getElementById('giro');
+setInterval(()=>{if(!gp)g=(g+1)%8;const n=M.order[g];document.getElementById('gnom').textContent=n.replace(/_/g,' ');dib(cg,M.views[n],K);},600);
+document.getElementById('gp').onclick=e=>{gp=!gp;e.target.textContent=gp?'Seguir giro':'Pausa giro';};
+const sel=document.getElementById('sel'),ca=document.getElementById('anim');
+Object.keys(M.animations).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=k;sel.appendChild(o);});
+let ai=0;const KA=520/Math.max.apply(null,Object.values(M.animations).flatMap(a=>a.frames.map(f=>Math.max(f.w,f.h))));
+setInterval(()=>{const a=M.animations[sel.value];ai=(ai+1)%a.frames.length;const f=a.frames[ai];
+ const x=ca.getContext('2d');x.clearRect(0,0,ca.width,ca.height);const im=img(f.file);if(im.complete){x.drawImage(im,ca.width/2-f.ax*KA,ca.height-30-f.ay*KA,f.w*KA,f.h*KA);}
+ document.getElementById('anom').textContent=(a.names?a.names[ai]:f.file)+' ('+(ai+1)+'/'+a.frames.length+')';},220);
+sel.onchange=()=>ai=-1;
+const cont=document.getElementById('vistas');
+M.order.forEach(n=>{const d=document.createElement('div');d.className='damero caja vista';d.innerHTML='<img src="'+M.views[n].file+'" alt="'+n+'">'+n.replace(/_/g,' ');cont.appendChild(d);});
+})();
+</script></body></html>

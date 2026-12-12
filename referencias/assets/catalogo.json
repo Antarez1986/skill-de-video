@@ -1,0 +1,5560 @@
+[
+ {
+  "ruta": "assets/ui/hud/marcos/medallon_marco.png",
+  "grupo": "HUD · marcos",
+  "nombre": "Medallón (aro vacío)",
+  "descripcion": "Aro de acero azul con borde dorado, brillo cian por dentro, seis pinchos plateados y un shuriken dorado en la esquina superior izquierda. El centro está vacío y transparente.",
+  "uso": "Marco para retratos o logros: pantalla de pausa, perfil, ranking, selección de personaje, diálogos.",
+  "etiquetas": [
+   "marco",
+   "medallón",
+   "retrato",
+   "ui",
+   "dorado",
+   "shuriken"
+  ],
+  "tamano_px": [
+   320,
+   320
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Banco (aún sin usar en el juego)"
+ },
+ {
+  "ruta": "assets/ui/hud/marcos/insignia_nivel.png",
+  "grupo": "HUD · marcos",
+  "nombre": "Insignia hexagonal de nivel",
+  "descripcion": "Placa hexagonal dorada con interior de acero azul cepillado, línea cian y un shuriken dorado abajo. Interior vacío para escribir un número.",
+  "uso": "Número de nivel, rango, grado escolar, cantidad de algo. Escribe el número encima con texto (blanco con borde negro).",
+  "etiquetas": [
+   "insignia",
+   "hexágono",
+   "nivel",
+   "ui",
+   "número"
+  ],
+  "tamano_px": [
+   320,
+   320
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "HUD nuevo (insignia del nivel junto al retrato; hoy solo se ve el número)"
+ },
+ {
+  "ruta": "assets/ui/hud/marcos/boton_pausa.png",
+  "grupo": "HUD · marcos",
+  "nombre": "Botón de pausa",
+  "descripcion": "Botón redondo azul marino con borde dorado y dos barras doradas de pausa, con brillo arriba a la izquierda.",
+  "uso": "Botón táctil de pausa (≈ 36-44 px). Se puede reutilizar como botón redondo para cualquier acción cambiando el símbolo.",
+  "etiquetas": [
+   "botón",
+   "pausa",
+   "ui",
+   "redondo",
+   "dorado"
+  ],
+  "tamano_px": [
+   320,
+   320
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "HUD nuevo (arriba a la derecha)"
+ },
+ {
+  "ruta": "assets/ui/hud/barra-vida/barra_marco.png",
+  "grupo": "HUD · barra de vida",
+  "nombre": "Marco de la barra de vida con casilla de retrato",
+  "descripcion": "Cápsula larga de acero azul y dorado con luz cian por dentro y una casilla redonda a la izquierda para el retrato. Los dos huecos (casilla e interior de la barra) son transparentes.",
+  "uso": "Barra de vida/energía con retrato. Se corta en 3 partes (izquierda 0-300 px, centro 600-700 px que se repite, derecha 1290-1400 px) para hacerla tan larga como se necesite. El relleno va DETRÁS del marco.",
+  "etiquetas": [
+   "barra",
+   "vida",
+   "marco",
+   "retrato",
+   "hp",
+   "capsula",
+   "ui"
+  ],
+  "tamano_px": [
+   1400,
+   214
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "nota": "Hueco de la casilla: x52-193, y39-175 · hueco de la barra: x222-1348, y60-157 (en píxeles del archivo de 1400×214).",
+  "usado_en": "HUD nuevo (barra de vida)"
+ },
+ {
+  "ruta": "assets/ui/hud/barra-vida/barra_relleno.png",
+  "grupo": "HUD · barra de vida",
+  "nombre": "Relleno líquido (gris, se pinta por código)",
+  "descripcion": "Franja brillante tipo líquido en blanco y grises, con olas suaves y burbujas. Sin color a propósito.",
+  "uso": "Se estira dentro del hueco de la barra y se tiñe con color (verde, amarillo, rojo) usando fondo de color + multiplicar y un poco de brillo. Sirve para cualquier barra: energía, maná, carga.",
+  "etiquetas": [
+   "barra",
+   "relleno",
+   "líquido",
+   "tintable",
+   "gris",
+   "ui"
+  ],
+  "tamano_px": [
+   1400,
+   105
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "HUD nuevo (se tiñe verde → amarillo → rojo)"
+ },
+ {
+  "ruta": "assets/ui/hud/barra-vida/barra_brillo.png",
+  "grupo": "HUD · barra de vida",
+  "nombre": "Destello diagonal de la barra",
+  "descripcion": "Franja suave con destellos diagonales blancos y azul claro, que se desvanece en los bordes.",
+  "uso": "Pasarlo de izquierda a derecha sobre la barra con mezcla \"pantalla\" (screen) y opacidad ~0,7 para dar brillo.",
+  "etiquetas": [
+   "brillo",
+   "destello",
+   "barra",
+   "ui",
+   "efecto"
+  ],
+  "tamano_px": [
+   1400,
+   86
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "HUD nuevo (barrido de brillo cada ~3 s)"
+ },
+ {
+  "ruta": "assets/ui/hud/retratos/sakura_radiante.png",
+  "grupo": "HUD · retratos",
+  "nombre": "Retrato de Sakura · radiante",
+  "descripcion": "Sakura: ninja joven, pelo negro recogido con flor de cerezo rosa y mechas magenta, máscara negra y armadura oscura. Expresión \"radiante\", fondo amarillo con destellos. Recorte circular.",
+  "uso": "Vida llena (≥ 90 %): sonriente, confiado, con chispas. Se cambia solo según la barra de vida. También sirve para ranking, perfiles y diálogos.",
+  "etiquetas": [
+   "retrato",
+   "sakura",
+   "radiante",
+   "personaje",
+   "expresión",
+   "círculo"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "HUD nuevo (según la salud)"
+ },
+ {
+  "ruta": "assets/ui/hud/retratos/sakura_normal.png",
+  "grupo": "HUD · retratos",
+  "nombre": "Retrato de Sakura · normal",
+  "descripcion": "Sakura: ninja joven, pelo negro recogido con flor de cerezo rosa y mechas magenta, máscara negra y armadura oscura. Expresión \"normal\", fondo morado. Recorte circular.",
+  "uso": "Vida entre 50 % y 89 %: determinado, tranquilo. Se cambia solo según la barra de vida. También sirve para ranking, perfiles y diálogos.",
+  "etiquetas": [
+   "retrato",
+   "sakura",
+   "normal",
+   "personaje",
+   "expresión",
+   "círculo"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "HUD nuevo (según la salud)"
+ },
+ {
+  "ruta": "assets/ui/hud/retratos/sakura_herido.png",
+  "grupo": "HUD · retratos",
+  "nombre": "Retrato de Sakura · herido",
+  "descripcion": "Sakura: ninja joven, pelo negro recogido con flor de cerezo rosa y mechas magenta, máscara negra y armadura oscura. Expresión \"herido\", fondo rojo. Recorte circular.",
+  "uso": "Vida entre 25 % y 49 %: preocupado, con un rasguño. Se cambia solo según la barra de vida. También sirve para ranking, perfiles y diálogos.",
+  "etiquetas": [
+   "retrato",
+   "sakura",
+   "herido",
+   "personaje",
+   "expresión",
+   "círculo"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "HUD nuevo (según la salud)"
+ },
+ {
+  "ruta": "assets/ui/hud/retratos/sakura_agotado.png",
+  "grupo": "HUD · retratos",
+  "nombre": "Retrato de Sakura · agotado",
+  "descripcion": "Sakura: ninja joven, pelo negro recogido con flor de cerezo rosa y mechas magenta, máscara negra y armadura oscura. Expresión \"agotado\", fondo azul. Recorte circular.",
+  "uso": "Vida menor a 25 %: ojos cerrados o casi, sudor, colores apagados. Se cambia solo según la barra de vida. También sirve para ranking, perfiles y diálogos.",
+  "etiquetas": [
+   "retrato",
+   "sakura",
+   "agotado",
+   "personaje",
+   "expresión",
+   "círculo"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "HUD nuevo (según la salud)"
+ },
+ {
+  "ruta": "assets/ui/hud/retratos/kage_radiante.png",
+  "grupo": "HUD · retratos",
+  "nombre": "Retrato de Kage · radiante",
+  "descripcion": "Kage: ninja joven, pelo negro de puntas, máscara negra, bufanda roja y armadura negra con detalles rojos. Expresión \"radiante\", fondo amarillo con destellos. Recorte circular.",
+  "uso": "Vida llena (≥ 90 %): sonriente, confiado, con chispas. Se cambia solo según la barra de vida. También sirve para ranking, perfiles y diálogos.",
+  "etiquetas": [
+   "retrato",
+   "kage",
+   "radiante",
+   "personaje",
+   "expresión",
+   "círculo"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "HUD nuevo (según la salud)"
+ },
+ {
+  "ruta": "assets/ui/hud/retratos/kage_normal.png",
+  "grupo": "HUD · retratos",
+  "nombre": "Retrato de Kage · normal",
+  "descripcion": "Kage: ninja joven, pelo negro de puntas, máscara negra, bufanda roja y armadura negra con detalles rojos. Expresión \"normal\", fondo morado. Recorte circular.",
+  "uso": "Vida entre 50 % y 89 %: determinado, tranquilo. Se cambia solo según la barra de vida. También sirve para ranking, perfiles y diálogos.",
+  "etiquetas": [
+   "retrato",
+   "kage",
+   "normal",
+   "personaje",
+   "expresión",
+   "círculo"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "HUD nuevo (según la salud)"
+ },
+ {
+  "ruta": "assets/ui/hud/retratos/kage_herido.png",
+  "grupo": "HUD · retratos",
+  "nombre": "Retrato de Kage · herido",
+  "descripcion": "Kage: ninja joven, pelo negro de puntas, máscara negra, bufanda roja y armadura negra con detalles rojos. Expresión \"herido\", fondo rojo. Recorte circular.",
+  "uso": "Vida entre 25 % y 49 %: preocupado, con un rasguño. Se cambia solo según la barra de vida. También sirve para ranking, perfiles y diálogos.",
+  "etiquetas": [
+   "retrato",
+   "kage",
+   "herido",
+   "personaje",
+   "expresión",
+   "círculo"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "HUD nuevo (según la salud)"
+ },
+ {
+  "ruta": "assets/ui/hud/retratos/kage_agotado.png",
+  "grupo": "HUD · retratos",
+  "nombre": "Retrato de Kage · agotado",
+  "descripcion": "Kage: ninja joven, pelo negro de puntas, máscara negra, bufanda roja y armadura negra con detalles rojos. Expresión \"agotado\", fondo azul. Recorte circular.",
+  "uso": "Vida menor a 25 %: ojos cerrados o casi, sudor, colores apagados. Se cambia solo según la barra de vida. También sirve para ranking, perfiles y diálogos.",
+  "etiquetas": [
+   "retrato",
+   "kage",
+   "agotado",
+   "personaje",
+   "expresión",
+   "círculo"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "HUD nuevo (según la salud)"
+ },
+ {
+  "ruta": "assets/ui/hud/iconos/moneda.png",
+  "grupo": "HUD · iconos",
+  "nombre": "Moneda con estrella",
+  "descripcion": "Moneda dorada brillante con una estrella grabada.",
+  "uso": "Icono de puntos o monedas, fijo. Para la versión que gira usa animados/moneda_girando.png.",
+  "etiquetas": [
+   "moneda",
+   "puntos",
+   "icono",
+   "dorado"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)"
+ },
+ {
+  "ruta": "assets/ui/hud/iconos/calavera.png",
+  "grupo": "HUD · iconos",
+  "nombre": "Calavera con banda roja",
+  "descripcion": "Calavera blanca con banda ninja roja y ojos rojos brillantes.",
+  "uso": "Icono de enemigos derrotados / enemigos restantes.",
+  "etiquetas": [
+   "calavera",
+   "enemigos",
+   "icono",
+   "rojo"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "HUD nuevo (ficha de enemigos)"
+ },
+ {
+  "ruta": "assets/ui/hud/iconos/bandera_meta.png",
+  "grupo": "HUD · iconos",
+  "nombre": "Bandera de meta",
+  "descripcion": "Bandera roja con un shuriken negro sobre un asta de madera con puntas doradas.",
+  "uso": "Marca de llegada o meta (barra de progreso, mapa).",
+  "etiquetas": [
+   "bandera",
+   "meta",
+   "icono",
+   "rojo"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "HUD nuevo (final de la barra de progreso)"
+ },
+ {
+  "ruta": "assets/ui/hud/iconos/bandera_control.png",
+  "grupo": "HUD · iconos",
+  "nombre": "Bandera de punto de control",
+  "descripcion": "Bandera verde con un farol dibujado, sobre un asta de madera.",
+  "uso": "Punto de control / guardado.",
+  "etiquetas": [
+   "bandera",
+   "checkpoint",
+   "punto de control",
+   "icono",
+   "verde"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "HUD nuevo (marca en la barra de progreso)"
+ },
+ {
+  "ruta": "assets/ui/hud/iconos/cabeza_ninja.png",
+  "grupo": "HUD · iconos",
+  "nombre": "Cabeza de ninja (banda azul)",
+  "descripcion": "Cabeza de ninja con banda azul y máscara negra.",
+  "uso": "Marcador del jugador sobre una barra de progreso o mapa.",
+  "etiquetas": [
+   "ninja",
+   "marcador",
+   "jugador",
+   "icono"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "HUD nuevo (se mueve por la barra de progreso)"
+ },
+ {
+  "ruta": "assets/ui/hud/iconos/ficha_contador_parcial.png",
+  "grupo": "HUD · iconos",
+  "nombre": "Ficha de contador (cortada)",
+  "descripcion": "Cápsula azul y dorada con una casilla redonda a la izquierda. LA IMAGEN ORIGINAL VENÍA CORTADA a la derecha.",
+  "uso": "Solo de referencia de estilo. En el juego las fichas se arman con CSS imitando esta forma.",
+  "etiquetas": [
+   "ficha",
+   "contador",
+   "referencia",
+   "cortada"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "nota": "Si se necesita completa, pedir de nuevo con la cápsula entera visible."
+ },
+ {
+  "ruta": "assets/ui/hud/animados/corazon_latido.png",
+  "grupo": "HUD · animados",
+  "nombre": "Corazón latiendo (6 cuadros)",
+  "descripcion": "Corazón rojo brillante con un shuriken dorado. Late: crece con un resplandor y vuelve a su tamaño.",
+  "uso": "Tira horizontal de 6 cuadros. Se reproduce con CSS (steps(6)); más rápido cuando hay poca vida.",
+  "etiquetas": [
+   "corazón",
+   "latido",
+   "vida",
+   "animación",
+   "tira"
+  ],
+  "tamano_px": [
+   1200,
+   175
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "cuadros": 6,
+  "celda_px": [
+   200,
+   175
+  ],
+  "usado_en": "HUD nuevo (extremo de la barra de vida)"
+ },
+ {
+  "ruta": "assets/ui/hud/animados/moneda_girando.png",
+  "grupo": "HUD · animados",
+  "nombre": "Moneda girando (6 cuadros)",
+  "descripcion": "Moneda dorada con estrella girando sobre su eje vertical, con un destello al final.",
+  "uso": "Tira horizontal de 6 cuadros.",
+  "etiquetas": [
+   "moneda",
+   "giro",
+   "animación",
+   "tira",
+   "puntos"
+  ],
+  "tamano_px": [
+   960,
+   160
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "cuadros": 6,
+  "celda_px": [
+   160,
+   160
+  ],
+  "usado_en": "HUD nuevo (ficha de puntos)"
+ },
+ {
+  "ruta": "assets/ui/hud/progreso/progreso_marco.png",
+  "grupo": "HUD · progreso",
+  "nombre": "Marco de la barra de progreso",
+  "descripcion": "Cápsula delgada azul marino con borde dorado y un shuriken ornamental en cada extremo.",
+  "uso": "Barra de progreso del nivel o cualquier barra larga y fina. Interior oscuro y sólido (no transparente): rellenar con una capa encima.",
+  "etiquetas": [
+   "progreso",
+   "barra",
+   "marco",
+   "nivel",
+   "ui"
+  ],
+  "tamano_px": [
+   1200,
+   53
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "nota": "Interior aprox. de x28 a x1171 (en el archivo de 1200 px de ancho).",
+  "usado_en": "HUD nuevo (arriba al centro)"
+ },
+ {
+  "ruta": "assets/ui/hud/efectos-heroe/aura_radiante.png",
+  "grupo": "HUD · efectos del héroe",
+  "nombre": "Aura radiante",
+  "descripcion": "Anillo de destellos dorados que gira alrededor de un centro vacío, con estrellitas.",
+  "uso": "Héroe con la vida llena: dibujarla centrada en el personaje con transparencia ~0,5. Tira horizontal de 6 cuadros.",
+  "etiquetas": [
+   "efecto",
+   "héroe",
+   "animación",
+   "tira",
+   "aura radiante"
+  ],
+  "tamano_px": [
+   1410,
+   264
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "cuadros": 6,
+  "celda_px": [
+   235,
+   264
+  ],
+  "usado_en": "HUD nuevo (Salud ≥ 90 %)"
+ },
+ {
+  "ruta": "assets/ui/hud/efectos-heroe/curacion.png",
+  "grupo": "HUD · efectos del héroe",
+  "nombre": "Pulso de curación",
+  "descripcion": "Anillo verde que se expande con signos de más (+) que suben y se desvanecen.",
+  "uso": "Al recuperar vida o recoger una vida extra: dibujarlo a los pies del héroe. Tira horizontal de 6 cuadros.",
+  "etiquetas": [
+   "efecto",
+   "héroe",
+   "animación",
+   "tira",
+   "curacion"
+  ],
+  "tamano_px": [
+   1230,
+   264
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "cuadros": 6,
+  "celda_px": [
+   205,
+   264
+  ],
+  "usado_en": "HUD nuevo (Al curarse)"
+ },
+ {
+  "ruta": "assets/ui/hud/efectos-heroe/golpe.png",
+  "grupo": "HUD · efectos del héroe",
+  "nombre": "Tajo de golpe",
+  "descripcion": "Cortes rojos y blancos en diagonal con chispas.",
+  "uso": "Al recibir daño: dibujarlo sobre el héroe unos 0,4 s. Tira horizontal de 6 cuadros.",
+  "etiquetas": [
+   "efecto",
+   "héroe",
+   "animación",
+   "tira",
+   "golpe"
+  ],
+  "tamano_px": [
+   1500,
+   264
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "cuadros": 6,
+  "celda_px": [
+   250,
+   264
+  ],
+  "usado_en": "HUD nuevo (Al recibir un golpe)"
+ },
+ {
+  "ruta": "assets/ui/hud/efectos-heroe/sudor.png",
+  "grupo": "HUD · efectos del héroe",
+  "nombre": "Gotas de sudor",
+  "descripcion": "Tres gotas azules claras que salen disparadas hacia un lado.",
+  "uso": "Héroe cansado: junto a la cabeza, de vez en cuando. Tira horizontal de 4 cuadros.",
+  "etiquetas": [
+   "efecto",
+   "héroe",
+   "animación",
+   "tira",
+   "sudor"
+  ],
+  "tamano_px": [
+   1056,
+   102
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "cuadros": 4,
+  "celda_px": [
+   264,
+   102
+  ],
+  "usado_en": "HUD nuevo (Salud < 25 %)"
+ },
+ {
+  "ruta": "assets/ui/hud/efectos-heroe/mareo.png",
+  "grupo": "HUD · efectos del héroe",
+  "nombre": "Estrellas de mareo",
+  "descripcion": "Anillo de estrellitas amarillas que gira (para ponerlo sobre la cabeza).",
+  "uso": "Héroe agotado, aturdido o noqueado. Tira horizontal de 6 cuadros.",
+  "etiquetas": [
+   "efecto",
+   "héroe",
+   "animación",
+   "tira",
+   "mareo"
+  ],
+  "tamano_px": [
+   1584,
+   162
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "cuadros": 6,
+  "celda_px": [
+   264,
+   162
+  ],
+  "usado_en": "HUD nuevo (Salud < 25 %)"
+ },
+ {
+  "ruta": "assets/ui/hud/pantalla/esquina_roja_sup_izq.png",
+  "grupo": "HUD · pantalla",
+  "nombre": "Esquina roja agrietada (arriba izquierda)",
+  "descripcion": "Esquina con roca roja agrietada y vetas brillantes, el resto transparente.",
+  "uso": "Cuatro esquinas juntas forman el borde de peligro de la pantalla. Se pone cada una en su esquina y se hace latir su opacidad.",
+  "etiquetas": [
+   "peligro",
+   "vida baja",
+   "esquina",
+   "rojo",
+   "borde",
+   "pantalla",
+   "viñeta"
+  ],
+  "tamano_px": [
+   512,
+   512
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "HUD nuevo (peligro con vida baja y destello al golpe)"
+ },
+ {
+  "ruta": "assets/ui/hud/pantalla/esquina_roja_sup_der.png",
+  "grupo": "HUD · pantalla",
+  "nombre": "Esquina roja agrietada (arriba derecha)",
+  "descripcion": "Esquina con roca roja agrietada y vetas brillantes, el resto transparente.",
+  "uso": "Cuatro esquinas juntas forman el borde de peligro de la pantalla. Se pone cada una en su esquina y se hace latir su opacidad.",
+  "etiquetas": [
+   "peligro",
+   "vida baja",
+   "esquina",
+   "rojo",
+   "borde",
+   "pantalla",
+   "viñeta"
+  ],
+  "tamano_px": [
+   512,
+   512
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "HUD nuevo (peligro con vida baja y destello al golpe)"
+ },
+ {
+  "ruta": "assets/ui/hud/pantalla/esquina_roja_inf_izq.png",
+  "grupo": "HUD · pantalla",
+  "nombre": "Esquina roja agrietada (abajo izquierda)",
+  "descripcion": "Esquina con roca roja agrietada y vetas brillantes, el resto transparente.",
+  "uso": "Cuatro esquinas juntas forman el borde de peligro de la pantalla. Se pone cada una en su esquina y se hace latir su opacidad.",
+  "etiquetas": [
+   "peligro",
+   "vida baja",
+   "esquina",
+   "rojo",
+   "borde",
+   "pantalla",
+   "viñeta"
+  ],
+  "tamano_px": [
+   512,
+   512
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "HUD nuevo (peligro con vida baja y destello al golpe)"
+ },
+ {
+  "ruta": "assets/ui/hud/pantalla/esquina_roja_inf_der.png",
+  "grupo": "HUD · pantalla",
+  "nombre": "Esquina roja agrietada (abajo derecha)",
+  "descripcion": "Esquina con roca roja agrietada y vetas brillantes, el resto transparente.",
+  "uso": "Cuatro esquinas juntas forman el borde de peligro de la pantalla. Se pone cada una en su esquina y se hace latir su opacidad.",
+  "etiquetas": [
+   "peligro",
+   "vida baja",
+   "esquina",
+   "rojo",
+   "borde",
+   "pantalla",
+   "viñeta"
+  ],
+  "tamano_px": [
+   512,
+   512
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "HUD nuevo (peligro con vida baja y destello al golpe)"
+ },
+ {
+  "ruta": "assets/ui/hud/pantalla/vineta_peligro_izquierda_1920x1080.png",
+  "grupo": "HUD · pantalla",
+  "nombre": "Viñeta de peligro (solo el lado izquierdo)",
+  "descripcion": "Borde rojo agrietado de pantalla completa 1920×1080. SOLO TIENE el lado izquierdo (y algo de arriba); el centro y la derecha están vacíos.",
+  "uso": "Se puede reflejar horizontalmente para cubrir el lado derecho. Alternativa a las esquinas.",
+  "etiquetas": [
+   "viñeta",
+   "peligro",
+   "pantalla",
+   "rojo"
+  ],
+  "tamano_px": [
+   1920,
+   1080
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "nota": "Salió incompleta; las esquinas rojas la reemplazan."
+ },
+ {
+  "ruta": "assets/ui/hud/extras/barra_ornamental_azul_dorada.png",
+  "grupo": "HUD · extras",
+  "nombre": "Barra ornamental azul con extremos dorados",
+  "descripcion": "Barra de cristal azul brillante con extremos dorados ornamentados (estilo fantasía). Fondo limpiado a partir de un original con cuadriculado pintado.",
+  "uso": "Título, barra de carga, banner o cabecera de menú. Estilo distinto al HUD ninja: sirve para otros juegos o pantallas de fantasía.",
+  "etiquetas": [
+   "barra",
+   "banner",
+   "dorado",
+   "azul",
+   "ornamental",
+   "fantasía",
+   "extra"
+  ],
+  "tamano_px": [
+   1400,
+   250
+  ],
+  "origen": "Generado con ChatGPT; fondo limpiado con código",
+  "usado_en": "Banco (aún sin usar)"
+ },
+ {
+  "ruta": "assets/ui/poderes/life.png",
+  "grupo": "Poderes · iconos",
+  "nombre": "Icono de poder: life",
+  "descripcion": "Hongo verde con corazón (vida extra). Insignia redonda o silueta con contorno azul marino grueso, estilo brillante.",
+  "uso": "Objeto que cae del cielo, selector \"Elige tu poder\" y barra de poderes activos (el juego los carga solo).",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "life",
+   "power-up"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (objetos que caen, selector y poderes activos)"
+ },
+ {
+  "ruta": "assets/ui/poderes/star.png",
+  "grupo": "Poderes · iconos",
+  "nombre": "Icono de poder: star",
+  "descripcion": "Estrella dorada con estela arcoíris (invencible). Insignia redonda o silueta con contorno azul marino grueso, estilo brillante.",
+  "uso": "Objeto que cae del cielo, selector \"Elige tu poder\" y barra de poderes activos (el juego los carga solo).",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "star",
+   "power-up"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (objetos que caen, selector y poderes activos)"
+ },
+ {
+  "ruta": "assets/ui/poderes/speed.png",
+  "grupo": "Poderes · iconos",
+  "nombre": "Icono de poder: speed",
+  "descripcion": "Bota azul con alas (velocidad). Insignia redonda o silueta con contorno azul marino grueso, estilo brillante.",
+  "uso": "Objeto que cae del cielo, selector \"Elige tu poder\" y barra de poderes activos (el juego los carga solo).",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "speed",
+   "power-up"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (objetos que caen, selector y poderes activos)"
+ },
+ {
+  "ruta": "assets/ui/poderes/shield.png",
+  "grupo": "Poderes · iconos",
+  "nombre": "Icono de poder: shield",
+  "descripcion": "Escudo verde jade con shuriken (escudo). Insignia redonda o silueta con contorno azul marino grueso, estilo brillante.",
+  "uso": "Objeto que cae del cielo, selector \"Elige tu poder\" y barra de poderes activos (el juego los carga solo).",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "shield",
+   "power-up"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (objetos que caen, selector y poderes activos)"
+ },
+ {
+  "ruta": "assets/ui/poderes/magnet.png",
+  "grupo": "Poderes · iconos",
+  "nombre": "Icono de poder: magnet",
+  "descripcion": "Imán rojo atrayendo monedas (imán). Insignia redonda o silueta con contorno azul marino grueso, estilo brillante.",
+  "uso": "Objeto que cae del cielo, selector \"Elige tu poder\" y barra de poderes activos (el juego los carga solo).",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "magnet",
+   "power-up"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (objetos que caen, selector y poderes activos)"
+ },
+ {
+  "ruta": "assets/ui/poderes/giant.png",
+  "grupo": "Poderes · iconos",
+  "nombre": "Icono de poder: giant",
+  "descripcion": "Puño naranja con ondas (gigante). Insignia redonda o silueta con contorno azul marino grueso, estilo brillante.",
+  "uso": "Objeto que cae del cielo, selector \"Elige tu poder\" y barra de poderes activos (el juego los carga solo).",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "giant",
+   "power-up"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (objetos que caen, selector y poderes activos)"
+ },
+ {
+  "ruta": "assets/ui/poderes/gun.png",
+  "grupo": "Poderes · iconos",
+  "nombre": "Icono de poder: gun",
+  "descripcion": "Pistola láser naranja (disparo). Insignia redonda o silueta con contorno azul marino grueso, estilo brillante.",
+  "uso": "Objeto que cae del cielo, selector \"Elige tu poder\" y barra de poderes activos (el juego los carga solo).",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "gun",
+   "power-up"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (objetos que caen, selector y poderes activos)"
+ },
+ {
+  "ruta": "assets/ui/poderes/dualshot.png",
+  "grupo": "Poderes · iconos",
+  "nombre": "Icono de poder: dualshot",
+  "descripcion": "Dos pistolas magenta cruzadas (doble disparo). Insignia redonda o silueta con contorno azul marino grueso, estilo brillante.",
+  "uso": "Objeto que cae del cielo, selector \"Elige tu poder\" y barra de poderes activos (el juego los carga solo).",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "dualshot",
+   "power-up"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (objetos que caen, selector y poderes activos)"
+ },
+ {
+  "ruta": "assets/ui/poderes/clone.png",
+  "grupo": "Poderes · iconos",
+  "nombre": "Icono de poder: clone",
+  "descripcion": "Dos ninjas azules, uno translúcido (clon). Insignia redonda o silueta con contorno azul marino grueso, estilo brillante.",
+  "uso": "Objeto que cae del cielo, selector \"Elige tu poder\" y barra de poderes activos (el juego los carga solo).",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "clone",
+   "power-up"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (objetos que caen, selector y poderes activos)"
+ },
+ {
+  "ruta": "assets/ui/poderes/rocket.png",
+  "grupo": "Poderes · iconos",
+  "nombre": "Icono de poder: rocket",
+  "descripcion": "Cohete magenta (cohete). Insignia redonda o silueta con contorno azul marino grueso, estilo brillante.",
+  "uso": "Objeto que cae del cielo, selector \"Elige tu poder\" y barra de poderes activos (el juego los carga solo).",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "rocket",
+   "power-up"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (objetos que caen, selector y poderes activos)"
+ },
+ {
+  "ruta": "assets/ui/poderes/bounce.png",
+  "grupo": "Poderes · iconos",
+  "nombre": "Icono de poder: bounce",
+  "descripcion": "Pelota dorada rebotando (rebote). Insignia redonda o silueta con contorno azul marino grueso, estilo brillante.",
+  "uso": "Objeto que cae del cielo, selector \"Elige tu poder\" y barra de poderes activos (el juego los carga solo).",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "bounce",
+   "power-up"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (objetos que caen, selector y poderes activos)"
+ },
+ {
+  "ruta": "assets/ui/poderes/meteor.png",
+  "grupo": "Poderes · iconos",
+  "nombre": "Icono de poder: meteor",
+  "descripcion": "Meteorito en llamas (lluvia de meteoros). Insignia redonda o silueta con contorno azul marino grueso, estilo brillante.",
+  "uso": "Objeto que cae del cielo, selector \"Elige tu poder\" y barra de poderes activos (el juego los carga solo).",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "meteor",
+   "power-up"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (objetos que caen, selector y poderes activos)"
+ },
+ {
+  "ruta": "assets/ui/poderes/timefreeze.png",
+  "grupo": "Poderes · iconos",
+  "nombre": "Icono de poder: timefreeze",
+  "descripcion": "Reloj de arena entre cristales de hielo (congelar tiempo). Insignia redonda o silueta con contorno azul marino grueso, estilo brillante.",
+  "uso": "Objeto que cae del cielo, selector \"Elige tu poder\" y barra de poderes activos (el juego los carga solo).",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "timefreeze",
+   "power-up"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (objetos que caen, selector y poderes activos)"
+ },
+ {
+  "ruta": "assets/ui/poderes/timewarp.png",
+  "grupo": "Poderes · iconos",
+  "nombre": "Icono de poder: timewarp",
+  "descripcion": "Reloj de bolsillo morado con flechas (tiempo). Insignia redonda o silueta con contorno azul marino grueso, estilo brillante.",
+  "uso": "Objeto que cae del cielo, selector \"Elige tu poder\" y barra de poderes activos (el juego los carga solo).",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "timewarp",
+   "power-up"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (objetos que caen, selector y poderes activos)"
+ },
+ {
+  "ruta": "assets/ui/poderes/freeze.png",
+  "grupo": "Poderes · iconos",
+  "nombre": "Icono de poder: freeze",
+  "descripcion": "Flor de cerezo congelada (congelar enemigos). Insignia redonda o silueta con contorno azul marino grueso, estilo brillante.",
+  "uso": "Objeto que cae del cielo, selector \"Elige tu poder\" y barra de poderes activos (el juego los carga solo).",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "freeze",
+   "power-up"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (objetos que caen, selector y poderes activos)"
+ },
+ {
+  "ruta": "assets/ui/poderes/mirror.png",
+  "grupo": "Poderes · iconos",
+  "nombre": "Icono de poder: mirror",
+  "descripcion": "Espejo con silueta de ninja (espejo). Insignia redonda o silueta con contorno azul marino grueso, estilo brillante.",
+  "uso": "Objeto que cae del cielo, selector \"Elige tu poder\" y barra de poderes activos (el juego los carga solo).",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "mirror",
+   "power-up"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (objetos que caen, selector y poderes activos)"
+ },
+ {
+  "ruta": "assets/ui/poderes/ghost.png",
+  "grupo": "Poderes · iconos",
+  "nombre": "Icono de poder: ghost",
+  "descripcion": "Fantasma lavanda (fantasma). Insignia redonda o silueta con contorno azul marino grueso, estilo brillante.",
+  "uso": "Objeto que cae del cielo, selector \"Elige tu poder\" y barra de poderes activos (el juego los carga solo).",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "ghost",
+   "power-up"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (objetos que caen, selector y poderes activos)"
+ },
+ {
+  "ruta": "assets/ui/poderes/phantom.png",
+  "grupo": "Poderes · iconos",
+  "nombre": "Icono de poder: phantom",
+  "descripcion": "Vórtice morado con ninja (fantasma/portal). Insignia redonda o silueta con contorno azul marino grueso, estilo brillante.",
+  "uso": "Objeto que cae del cielo, selector \"Elige tu poder\" y barra de poderes activos (el juego los carga solo).",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "phantom",
+   "power-up"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (objetos que caen, selector y poderes activos)"
+ },
+ {
+  "ruta": "assets/ui/poderes/lightning_storm.png",
+  "grupo": "Poderes · iconos",
+  "nombre": "Icono de poder: lightning_storm",
+  "descripcion": "Rayo amarillo en nube de tormenta (tormenta). Insignia redonda o silueta con contorno azul marino grueso, estilo brillante.",
+  "uso": "Objeto que cae del cielo, selector \"Elige tu poder\" y barra de poderes activos (el juego los carga solo).",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "lightning_storm",
+   "power-up"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (objetos que caen, selector y poderes activos)"
+ },
+ {
+  "ruta": "assets/ui/poderes/rainbowstorm.png",
+  "grupo": "Poderes · iconos",
+  "nombre": "Icono de poder: rainbowstorm",
+  "descripcion": "Arcoíris con monedas (tormenta arcoíris). Insignia redonda o silueta con contorno azul marino grueso, estilo brillante.",
+  "uso": "Objeto que cae del cielo, selector \"Elige tu poder\" y barra de poderes activos (el juego los carga solo).",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "rainbowstorm",
+   "power-up"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (objetos que caen, selector y poderes activos)"
+ },
+ {
+  "ruta": "assets/ui/poderes/berserker.png",
+  "grupo": "Poderes · iconos",
+  "nombre": "Icono de poder: berserker",
+  "descripcion": "Máscara ninja furiosa en llamas (berserker). Insignia redonda o silueta con contorno azul marino grueso, estilo brillante.",
+  "uso": "Objeto que cae del cielo, selector \"Elige tu poder\" y barra de poderes activos (el juego los carga solo).",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "berserker",
+   "power-up"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (objetos que caen, selector y poderes activos)"
+ },
+ {
+  "ruta": "assets/ui/poderes/aura.png",
+  "grupo": "Poderes · iconos",
+  "nombre": "Icono de poder: aura",
+  "descripcion": "Ninja envuelto en llamas (aura). Insignia redonda o silueta con contorno azul marino grueso, estilo brillante.",
+  "uso": "Objeto que cae del cielo, selector \"Elige tu poder\" y barra de poderes activos (el juego los carga solo).",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "aura",
+   "power-up"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (objetos que caen, selector y poderes activos)"
+ },
+ {
+  "ruta": "assets/ui/poderes/crown.png",
+  "grupo": "Poderes · iconos",
+  "nombre": "Icono de poder: crown",
+  "descripcion": "Corona dorada con rubíes (puntos dobles). Insignia redonda o silueta con contorno azul marino grueso, estilo brillante.",
+  "uso": "Objeto que cae del cielo, selector \"Elige tu poder\" y barra de poderes activos (el juego los carga solo).",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "crown",
+   "power-up"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (objetos que caen, selector y poderes activos)"
+ },
+ {
+  "ruta": "assets/ui/poderes/dash.png",
+  "grupo": "Poderes · iconos",
+  "nombre": "Icono de poder: dash",
+  "descripcion": "Pez azul veloz con agua (dash marino). Insignia redonda o silueta con contorno azul marino grueso, estilo brillante.",
+  "uso": "Objeto que cae del cielo, selector \"Elige tu poder\" y barra de poderes activos (el juego los carga solo).",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "dash",
+   "power-up"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (objetos que caen, selector y poderes activos)"
+ },
+ {
+  "ruta": "assets/ui/poderes/superjump.png",
+  "grupo": "Poderes · iconos",
+  "nombre": "Icono de poder: superjump",
+  "descripcion": "Resorte verde con flecha (supersalto). Insignia redonda o silueta con contorno azul marino grueso, estilo brillante.",
+  "uso": "Objeto que cae del cielo, selector \"Elige tu poder\" y barra de poderes activos (el juego los carga solo).",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "superjump",
+   "power-up"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (objetos que caen, selector y poderes activos)"
+ },
+ {
+  "ruta": "assets/ui/poderes/superjump3x.png",
+  "grupo": "Poderes · iconos",
+  "nombre": "Icono de poder: superjump3x",
+  "descripcion": "Huella verde con tres flechas (triple salto). Insignia redonda o silueta con contorno azul marino grueso, estilo brillante.",
+  "uso": "Objeto que cae del cielo, selector \"Elige tu poder\" y barra de poderes activos (el juego los carga solo).",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "superjump3x",
+   "power-up"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (objetos que caen, selector y poderes activos)"
+ },
+ {
+  "ruta": "assets/ui/poderes/float.png",
+  "grupo": "Poderes · iconos",
+  "nombre": "Icono de poder: float",
+  "descripcion": "Ninja sobre una nube (flotar). Insignia redonda o silueta con contorno azul marino grueso, estilo brillante.",
+  "uso": "Objeto que cae del cielo, selector \"Elige tu poder\" y barra de poderes activos (el juego los carga solo).",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "float",
+   "power-up"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (objetos que caen, selector y poderes activos)"
+ },
+ {
+  "ruta": "assets/ui/poderes/gravity.png",
+  "grupo": "Poderes · iconos",
+  "nombre": "Icono de poder: gravity",
+  "descripcion": "Planeta morado con pluma (baja gravedad). Insignia redonda o silueta con contorno azul marino grueso, estilo brillante.",
+  "uso": "Objeto que cae del cielo, selector \"Elige tu poder\" y barra de poderes activos (el juego los carga solo).",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "gravity",
+   "power-up"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (objetos que caen, selector y poderes activos)"
+ },
+ {
+  "ruta": "assets/ui/poderes/turbo.png",
+  "grupo": "Poderes · iconos",
+  "nombre": "Icono de poder: turbo",
+  "descripcion": "Bota dorada con alas (turbo). Insignia redonda o silueta con contorno azul marino grueso, estilo brillante.",
+  "uso": "Objeto que cae del cielo, selector \"Elige tu poder\" y barra de poderes activos (el juego los carga solo).",
+  "etiquetas": [
+   "poder",
+   "icono",
+   "turbo",
+   "power-up"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (objetos que caen, selector y poderes activos)"
+ },
+ {
+  "ruta": "assets/effects/explosion_fuego_a.png",
+  "grupo": "Efectos · impacto",
+  "nombre": "Explosión de impacto a (fuego)",
+  "descripcion": "Explosión cartoon de 6 cuadros: destello, anillo con polvo, estallido con rocas, humo y polvo que se disipa.",
+  "uso": "Hoja 3×2 (6 cuadros). Se reproduce al caer un poder. Fuego = original; hielo y magia son versiones recoloreadas por código.",
+  "etiquetas": [
+   "explosión",
+   "impacto",
+   "meteorito",
+   "fuego",
+   "animación",
+   "hoja"
+  ],
+  "tamano_px": [
+   1152,
+   658
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "cuadros": 6,
+  "usado_en": "Juego (impacto del meteorito)"
+ },
+ {
+  "ruta": "assets/effects/explosion_fuego_b.png",
+  "grupo": "Efectos · impacto",
+  "nombre": "Explosión de impacto b (fuego)",
+  "descripcion": "Explosión cartoon de 6 cuadros: destello, anillo con polvo, estallido con rocas, humo y polvo que se disipa.",
+  "uso": "Hoja 3×2 (6 cuadros). Se reproduce al caer un poder. Fuego = original; hielo y magia son versiones recoloreadas por código.",
+  "etiquetas": [
+   "explosión",
+   "impacto",
+   "meteorito",
+   "fuego",
+   "animación",
+   "hoja"
+  ],
+  "tamano_px": [
+   1152,
+   658
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "cuadros": 6,
+  "usado_en": "Juego (impacto del meteorito)"
+ },
+ {
+  "ruta": "assets/effects/explosion_fuego_c.png",
+  "grupo": "Efectos · impacto",
+  "nombre": "Explosión de impacto c (fuego)",
+  "descripcion": "Explosión cartoon de 6 cuadros: destello, anillo con polvo, estallido con rocas, humo y polvo que se disipa.",
+  "uso": "Hoja 3×2 (6 cuadros). Se reproduce al caer un poder. Fuego = original; hielo y magia son versiones recoloreadas por código.",
+  "etiquetas": [
+   "explosión",
+   "impacto",
+   "meteorito",
+   "fuego",
+   "animación",
+   "hoja"
+  ],
+  "tamano_px": [
+   1152,
+   726
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "cuadros": 6,
+  "usado_en": "Juego (impacto del meteorito)"
+ },
+ {
+  "ruta": "assets/effects/fx_anillos_fuego.png",
+  "grupo": "Efectos · impacto",
+  "nombre": "Anillos (fuego)",
+  "descripcion": "Anillos de energía que se expanden en el suelo, con rocas.",
+  "uso": "Hoja de animación (cuadros iguales en rejilla). Versión fuego.",
+  "etiquetas": [
+   "efecto",
+   "anillos",
+   "fuego",
+   "animación",
+   "hoja"
+  ],
+  "tamano_px": [
+   1020,
+   364
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (impacto del meteorito)"
+ },
+ {
+  "ruta": "assets/effects/fx_brasas_fuego.png",
+  "grupo": "Efectos · impacto",
+  "nombre": "Brasas (fuego)",
+  "descripcion": "Brasas, chispas y estrellitas que salen despedidas.",
+  "uso": "Hoja de animación (cuadros iguales en rejilla). Versión fuego.",
+  "etiquetas": [
+   "efecto",
+   "brasas",
+   "fuego",
+   "animación",
+   "hoja"
+  ],
+  "tamano_px": [
+   900,
+   592
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (impacto del meteorito)"
+ },
+ {
+  "ruta": "assets/effects/fx_crater_fuego.png",
+  "grupo": "Efectos · impacto",
+  "nombre": "Crater (fuego)",
+  "descripcion": "Cráter ardiente: fuego y rocas al inicio, termina en brasas y humo.",
+  "uso": "Hoja de animación (cuadros iguales en rejilla). Versión fuego.",
+  "etiquetas": [
+   "efecto",
+   "crater",
+   "fuego",
+   "animación",
+   "hoja"
+  ],
+  "tamano_px": [
+   990,
+   686
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (impacto del meteorito)"
+ },
+ {
+  "ruta": "assets/effects/fx_grietas_fuego.png",
+  "grupo": "Efectos · impacto",
+  "nombre": "Grietas (fuego)",
+  "descripcion": "Grietas doradas de energía en el suelo con una columna de luz.",
+  "uso": "Hoja de animación (cuadros iguales en rejilla). Versión fuego.",
+  "etiquetas": [
+   "efecto",
+   "grietas",
+   "fuego",
+   "animación",
+   "hoja"
+  ],
+  "tamano_px": [
+   840,
+   432
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (impacto del meteorito)"
+ },
+ {
+  "ruta": "assets/effects/fx_grieta_cielo_fuego.png",
+  "grupo": "Efectos · impacto",
+  "nombre": "Grieta cielo (fuego)",
+  "descripcion": "Grieta de luz que se abre en el cielo (4 cuadros).",
+  "uso": "Hoja de animación (cuadros iguales en rejilla). Versión fuego.",
+  "etiquetas": [
+   "efecto",
+   "grieta cielo",
+   "fuego",
+   "animación",
+   "hoja"
+  ],
+  "tamano_px": [
+   800,
+   534
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (impacto del meteorito)"
+ },
+ {
+  "ruta": "assets/effects/explosion_hielo_a.png",
+  "grupo": "Efectos · impacto",
+  "nombre": "Explosión de impacto a (hielo)",
+  "descripcion": "Explosión cartoon de 6 cuadros: destello, anillo con polvo, estallido con rocas, humo y polvo que se disipa.",
+  "uso": "Hoja 3×2 (6 cuadros). Se reproduce al caer un poder. Fuego = original; hielo y magia son versiones recoloreadas por código.",
+  "etiquetas": [
+   "explosión",
+   "impacto",
+   "meteorito",
+   "hielo",
+   "animación",
+   "hoja"
+  ],
+  "tamano_px": [
+   1152,
+   658
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "cuadros": 6,
+  "usado_en": "Juego (impacto del meteorito)"
+ },
+ {
+  "ruta": "assets/effects/explosion_hielo_b.png",
+  "grupo": "Efectos · impacto",
+  "nombre": "Explosión de impacto b (hielo)",
+  "descripcion": "Explosión cartoon de 6 cuadros: destello, anillo con polvo, estallido con rocas, humo y polvo que se disipa.",
+  "uso": "Hoja 3×2 (6 cuadros). Se reproduce al caer un poder. Fuego = original; hielo y magia son versiones recoloreadas por código.",
+  "etiquetas": [
+   "explosión",
+   "impacto",
+   "meteorito",
+   "hielo",
+   "animación",
+   "hoja"
+  ],
+  "tamano_px": [
+   1152,
+   658
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "cuadros": 6,
+  "usado_en": "Juego (impacto del meteorito)"
+ },
+ {
+  "ruta": "assets/effects/explosion_hielo_c.png",
+  "grupo": "Efectos · impacto",
+  "nombre": "Explosión de impacto c (hielo)",
+  "descripcion": "Explosión cartoon de 6 cuadros: destello, anillo con polvo, estallido con rocas, humo y polvo que se disipa.",
+  "uso": "Hoja 3×2 (6 cuadros). Se reproduce al caer un poder. Fuego = original; hielo y magia son versiones recoloreadas por código.",
+  "etiquetas": [
+   "explosión",
+   "impacto",
+   "meteorito",
+   "hielo",
+   "animación",
+   "hoja"
+  ],
+  "tamano_px": [
+   1152,
+   726
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "cuadros": 6,
+  "usado_en": "Juego (impacto del meteorito)"
+ },
+ {
+  "ruta": "assets/effects/fx_anillos_hielo.png",
+  "grupo": "Efectos · impacto",
+  "nombre": "Anillos (hielo)",
+  "descripcion": "Anillos de energía que se expanden en el suelo, con rocas.",
+  "uso": "Hoja de animación (cuadros iguales en rejilla). Versión hielo.",
+  "etiquetas": [
+   "efecto",
+   "anillos",
+   "hielo",
+   "animación",
+   "hoja"
+  ],
+  "tamano_px": [
+   1020,
+   364
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (impacto del meteorito)"
+ },
+ {
+  "ruta": "assets/effects/fx_brasas_hielo.png",
+  "grupo": "Efectos · impacto",
+  "nombre": "Brasas (hielo)",
+  "descripcion": "Brasas, chispas y estrellitas que salen despedidas.",
+  "uso": "Hoja de animación (cuadros iguales en rejilla). Versión hielo.",
+  "etiquetas": [
+   "efecto",
+   "brasas",
+   "hielo",
+   "animación",
+   "hoja"
+  ],
+  "tamano_px": [
+   900,
+   592
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (impacto del meteorito)"
+ },
+ {
+  "ruta": "assets/effects/fx_crater_hielo.png",
+  "grupo": "Efectos · impacto",
+  "nombre": "Crater (hielo)",
+  "descripcion": "Cráter ardiente: fuego y rocas al inicio, termina en brasas y humo.",
+  "uso": "Hoja de animación (cuadros iguales en rejilla). Versión hielo.",
+  "etiquetas": [
+   "efecto",
+   "crater",
+   "hielo",
+   "animación",
+   "hoja"
+  ],
+  "tamano_px": [
+   990,
+   686
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (impacto del meteorito)"
+ },
+ {
+  "ruta": "assets/effects/fx_grietas_hielo.png",
+  "grupo": "Efectos · impacto",
+  "nombre": "Grietas (hielo)",
+  "descripcion": "Grietas doradas de energía en el suelo con una columna de luz.",
+  "uso": "Hoja de animación (cuadros iguales en rejilla). Versión hielo.",
+  "etiquetas": [
+   "efecto",
+   "grietas",
+   "hielo",
+   "animación",
+   "hoja"
+  ],
+  "tamano_px": [
+   840,
+   432
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (impacto del meteorito)"
+ },
+ {
+  "ruta": "assets/effects/fx_grieta_cielo_hielo.png",
+  "grupo": "Efectos · impacto",
+  "nombre": "Grieta cielo (hielo)",
+  "descripcion": "Grieta de luz que se abre en el cielo (4 cuadros).",
+  "uso": "Hoja de animación (cuadros iguales en rejilla). Versión hielo.",
+  "etiquetas": [
+   "efecto",
+   "grieta cielo",
+   "hielo",
+   "animación",
+   "hoja"
+  ],
+  "tamano_px": [
+   800,
+   534
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (impacto del meteorito)"
+ },
+ {
+  "ruta": "assets/effects/explosion_magia_a.png",
+  "grupo": "Efectos · impacto",
+  "nombre": "Explosión de impacto a (magia)",
+  "descripcion": "Explosión cartoon de 6 cuadros: destello, anillo con polvo, estallido con rocas, humo y polvo que se disipa.",
+  "uso": "Hoja 3×2 (6 cuadros). Se reproduce al caer un poder. Fuego = original; hielo y magia son versiones recoloreadas por código.",
+  "etiquetas": [
+   "explosión",
+   "impacto",
+   "meteorito",
+   "magia",
+   "animación",
+   "hoja"
+  ],
+  "tamano_px": [
+   1152,
+   658
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "cuadros": 6,
+  "usado_en": "Juego (impacto del meteorito)"
+ },
+ {
+  "ruta": "assets/effects/explosion_magia_b.png",
+  "grupo": "Efectos · impacto",
+  "nombre": "Explosión de impacto b (magia)",
+  "descripcion": "Explosión cartoon de 6 cuadros: destello, anillo con polvo, estallido con rocas, humo y polvo que se disipa.",
+  "uso": "Hoja 3×2 (6 cuadros). Se reproduce al caer un poder. Fuego = original; hielo y magia son versiones recoloreadas por código.",
+  "etiquetas": [
+   "explosión",
+   "impacto",
+   "meteorito",
+   "magia",
+   "animación",
+   "hoja"
+  ],
+  "tamano_px": [
+   1152,
+   658
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "cuadros": 6,
+  "usado_en": "Juego (impacto del meteorito)"
+ },
+ {
+  "ruta": "assets/effects/explosion_magia_c.png",
+  "grupo": "Efectos · impacto",
+  "nombre": "Explosión de impacto c (magia)",
+  "descripcion": "Explosión cartoon de 6 cuadros: destello, anillo con polvo, estallido con rocas, humo y polvo que se disipa.",
+  "uso": "Hoja 3×2 (6 cuadros). Se reproduce al caer un poder. Fuego = original; hielo y magia son versiones recoloreadas por código.",
+  "etiquetas": [
+   "explosión",
+   "impacto",
+   "meteorito",
+   "magia",
+   "animación",
+   "hoja"
+  ],
+  "tamano_px": [
+   1152,
+   726
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "cuadros": 6,
+  "usado_en": "Juego (impacto del meteorito)"
+ },
+ {
+  "ruta": "assets/effects/fx_anillos_magia.png",
+  "grupo": "Efectos · impacto",
+  "nombre": "Anillos (magia)",
+  "descripcion": "Anillos de energía que se expanden en el suelo, con rocas.",
+  "uso": "Hoja de animación (cuadros iguales en rejilla). Versión magia.",
+  "etiquetas": [
+   "efecto",
+   "anillos",
+   "magia",
+   "animación",
+   "hoja"
+  ],
+  "tamano_px": [
+   1020,
+   364
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (impacto del meteorito)"
+ },
+ {
+  "ruta": "assets/effects/fx_brasas_magia.png",
+  "grupo": "Efectos · impacto",
+  "nombre": "Brasas (magia)",
+  "descripcion": "Brasas, chispas y estrellitas que salen despedidas.",
+  "uso": "Hoja de animación (cuadros iguales en rejilla). Versión magia.",
+  "etiquetas": [
+   "efecto",
+   "brasas",
+   "magia",
+   "animación",
+   "hoja"
+  ],
+  "tamano_px": [
+   900,
+   592
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (impacto del meteorito)"
+ },
+ {
+  "ruta": "assets/effects/fx_crater_magia.png",
+  "grupo": "Efectos · impacto",
+  "nombre": "Crater (magia)",
+  "descripcion": "Cráter ardiente: fuego y rocas al inicio, termina en brasas y humo.",
+  "uso": "Hoja de animación (cuadros iguales en rejilla). Versión magia.",
+  "etiquetas": [
+   "efecto",
+   "crater",
+   "magia",
+   "animación",
+   "hoja"
+  ],
+  "tamano_px": [
+   990,
+   686
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (impacto del meteorito)"
+ },
+ {
+  "ruta": "assets/effects/fx_grietas_magia.png",
+  "grupo": "Efectos · impacto",
+  "nombre": "Grietas (magia)",
+  "descripcion": "Grietas doradas de energía en el suelo con una columna de luz.",
+  "uso": "Hoja de animación (cuadros iguales en rejilla). Versión magia.",
+  "etiquetas": [
+   "efecto",
+   "grietas",
+   "magia",
+   "animación",
+   "hoja"
+  ],
+  "tamano_px": [
+   840,
+   432
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (impacto del meteorito)"
+ },
+ {
+  "ruta": "assets/effects/fx_grieta_cielo_magia.png",
+  "grupo": "Efectos · impacto",
+  "nombre": "Grieta cielo (magia)",
+  "descripcion": "Grieta de luz que se abre en el cielo (4 cuadros).",
+  "uso": "Hoja de animación (cuadros iguales en rejilla). Versión magia.",
+  "etiquetas": [
+   "efecto",
+   "grieta cielo",
+   "magia",
+   "animación",
+   "hoja"
+  ],
+  "tamano_px": [
+   800,
+   534
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (impacto del meteorito)"
+ },
+ {
+  "ruta": "assets/effects/fx_haz.png",
+  "grupo": "Efectos · impacto",
+  "nombre": "Haz de luz (gris, se tiñe)",
+  "descripcion": "Columna de luz que sube con salpicaduras en la base y se disuelve en volutas. En grises.",
+  "uso": "Se tiñe con el color del poder y se mezcla con \"lighter\". Al aterrizar y al recoger.",
+  "etiquetas": [
+   "haz",
+   "luz",
+   "columna",
+   "tintable",
+   "animación"
+  ],
+  "tamano_px": [
+   780,
+   934
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (poderes)"
+ },
+ {
+  "ruta": "assets/effects/fx_humo.png",
+  "grupo": "Efectos · impacto",
+  "nombre": "Humo que se disipa",
+  "descripcion": "Nube de humo gris oscuro que sube y se deshace (6 cuadros).",
+  "uso": "Humo de impactos, explosiones, cráteres.",
+  "etiquetas": [
+   "humo",
+   "efecto",
+   "animación"
+  ],
+  "tamano_px": [
+   900,
+   726
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (impacto del meteorito)"
+ },
+ {
+  "ruta": "assets/effects/fx_rocas.png",
+  "grupo": "Efectos · impacto",
+  "nombre": "Rocas dispersándose",
+  "descripcion": "Rocas oscuras con vetas naranjas que se separan (6 cuadros; halo blanco original eliminado).",
+  "uso": "Escombros de explosiones.",
+  "etiquetas": [
+   "rocas",
+   "escombros",
+   "efecto",
+   "animación"
+  ],
+  "tamano_px": [
+   900,
+   552
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (impacto del meteorito)"
+ },
+ {
+  "ruta": "assets/effects/meteoro_cabeza.png",
+  "grupo": "Efectos · impacto",
+  "nombre": "Meteorito (bola de fuego)",
+  "descripcion": "Roca incandescente envuelta en llamas con su cola, vista de lado, avanzando abajo-izquierda.",
+  "uso": "Cuerpo del meteorito; se gira hacia donde se mueve.",
+  "etiquetas": [
+   "meteorito",
+   "fuego",
+   "roca"
+  ],
+  "tamano_px": [
+   560,
+   380
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (poderes que caen)"
+ },
+ {
+  "ruta": "assets/effects/meteoro_estela.png",
+  "grupo": "Efectos · impacto",
+  "nombre": "Estela de fuego larga",
+  "descripcion": "Cola de fuego horizontal con cabeza blanco-amarilla a la derecha.",
+  "uso": "Estela detrás del meteorito (cabeza a la derecha).",
+  "etiquetas": [
+   "estela",
+   "fuego",
+   "cometa"
+  ],
+  "tamano_px": [
+   1100,
+   352
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (poderes que caen)"
+ },
+ {
+  "ruta": "assets/environment/platforms/islands/isla_101.png",
+  "grupo": "Escenario · islas flotantes",
+  "nombre": "Isla 101",
+  "descripcion": "Isla flotante pintada (hoja 1).",
+  "uso": "Plataforma del aire. La fila de la superficie está en islas/islas.js (campo \"s\").",
+  "etiquetas": [
+   "isla",
+   "plataforma",
+   "escenario"
+  ],
+  "tamano_px": [
+   418,
+   335
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (plataformas)"
+ },
+ {
+  "ruta": "assets/environment/platforms/islands/isla_201.png",
+  "grupo": "Escenario · islas flotantes",
+  "nombre": "Isla 201",
+  "descripcion": "Isla flotante pintada (hoja 2).",
+  "uso": "Plataforma del aire. La fila de la superficie está en islas/islas.js (campo \"s\").",
+  "etiquetas": [
+   "isla",
+   "plataforma",
+   "escenario"
+  ],
+  "tamano_px": [
+   300,
+   211
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (plataformas)"
+ },
+ {
+  "ruta": "assets/environment/platforms/islands/isla_102.png",
+  "grupo": "Escenario · islas flotantes",
+  "nombre": "Isla 102",
+  "descripcion": "Isla flotante pintada (hoja 1).",
+  "uso": "Plataforma del aire. La fila de la superficie está en islas/islas.js (campo \"s\").",
+  "etiquetas": [
+   "isla",
+   "plataforma",
+   "escenario"
+  ],
+  "tamano_px": [
+   246,
+   320
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (plataformas)"
+ },
+ {
+  "ruta": "assets/environment/platforms/islands/isla_202.png",
+  "grupo": "Escenario · islas flotantes",
+  "nombre": "Isla 202",
+  "descripcion": "Isla flotante pintada (hoja 2).",
+  "uso": "Plataforma del aire. La fila de la superficie está en islas/islas.js (campo \"s\").",
+  "etiquetas": [
+   "isla",
+   "plataforma",
+   "escenario"
+  ],
+  "tamano_px": [
+   297,
+   225
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (plataformas)"
+ },
+ {
+  "ruta": "assets/environment/platforms/islands/isla_103.png",
+  "grupo": "Escenario · islas flotantes",
+  "nombre": "Isla 103",
+  "descripcion": "Isla flotante pintada (hoja 1).",
+  "uso": "Plataforma del aire. La fila de la superficie está en islas/islas.js (campo \"s\").",
+  "etiquetas": [
+   "isla",
+   "plataforma",
+   "escenario"
+  ],
+  "tamano_px": [
+   308,
+   311
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (plataformas)"
+ },
+ {
+  "ruta": "assets/environment/platforms/islands/isla_203.png",
+  "grupo": "Escenario · islas flotantes",
+  "nombre": "Isla 203",
+  "descripcion": "Isla flotante pintada (hoja 2).",
+  "uso": "Plataforma del aire. La fila de la superficie está en islas/islas.js (campo \"s\").",
+  "etiquetas": [
+   "isla",
+   "plataforma",
+   "escenario"
+  ],
+  "tamano_px": [
+   283,
+   224
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (plataformas)"
+ },
+ {
+  "ruta": "assets/environment/platforms/islands/isla_104.png",
+  "grupo": "Escenario · islas flotantes",
+  "nombre": "Isla 104",
+  "descripcion": "Isla flotante pintada (hoja 1).",
+  "uso": "Plataforma del aire. La fila de la superficie está en islas/islas.js (campo \"s\").",
+  "etiquetas": [
+   "isla",
+   "plataforma",
+   "escenario"
+  ],
+  "tamano_px": [
+   308,
+   336
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (plataformas)"
+ },
+ {
+  "ruta": "assets/environment/platforms/islands/isla_204.png",
+  "grupo": "Escenario · islas flotantes",
+  "nombre": "Isla 204",
+  "descripcion": "Isla flotante pintada (hoja 2).",
+  "uso": "Plataforma del aire. La fila de la superficie está en islas/islas.js (campo \"s\").",
+  "etiquetas": [
+   "isla",
+   "plataforma",
+   "escenario"
+  ],
+  "tamano_px": [
+   301,
+   229
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (plataformas)"
+ },
+ {
+  "ruta": "assets/environment/platforms/islands/isla_105.png",
+  "grupo": "Escenario · islas flotantes",
+  "nombre": "Isla 105",
+  "descripcion": "Isla flotante pintada (hoja 1).",
+  "uso": "Plataforma del aire. La fila de la superficie está en islas/islas.js (campo \"s\").",
+  "etiquetas": [
+   "isla",
+   "plataforma",
+   "escenario"
+  ],
+  "tamano_px": [
+   200,
+   277
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (plataformas)"
+ },
+ {
+  "ruta": "assets/environment/platforms/islands/isla_205.png",
+  "grupo": "Escenario · islas flotantes",
+  "nombre": "Isla 205",
+  "descripcion": "Isla flotante pintada (hoja 2).",
+  "uso": "Plataforma del aire. La fila de la superficie está en islas/islas.js (campo \"s\").",
+  "etiquetas": [
+   "isla",
+   "plataforma",
+   "escenario"
+  ],
+  "tamano_px": [
+   277,
+   274
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (plataformas)"
+ },
+ {
+  "ruta": "assets/environment/platforms/islands/isla_106.png",
+  "grupo": "Escenario · islas flotantes",
+  "nombre": "Isla 106",
+  "descripcion": "Isla flotante pintada (hoja 1).",
+  "uso": "Plataforma del aire. La fila de la superficie está en islas/islas.js (campo \"s\").",
+  "etiquetas": [
+   "isla",
+   "plataforma",
+   "escenario"
+  ],
+  "tamano_px": [
+   304,
+   310
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (plataformas)"
+ },
+ {
+  "ruta": "assets/environment/platforms/islands/isla_206.png",
+  "grupo": "Escenario · islas flotantes",
+  "nombre": "Isla 206",
+  "descripcion": "Isla flotante pintada (hoja 2).",
+  "uso": "Plataforma del aire. La fila de la superficie está en islas/islas.js (campo \"s\").",
+  "etiquetas": [
+   "isla",
+   "plataforma",
+   "escenario"
+  ],
+  "tamano_px": [
+   273,
+   232
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (plataformas)"
+ },
+ {
+  "ruta": "assets/environment/platforms/islands/isla_107.png",
+  "grupo": "Escenario · islas flotantes",
+  "nombre": "Isla 107",
+  "descripcion": "Isla flotante pintada (hoja 1).",
+  "uso": "Plataforma del aire. La fila de la superficie está en islas/islas.js (campo \"s\").",
+  "etiquetas": [
+   "isla",
+   "plataforma",
+   "escenario"
+  ],
+  "tamano_px": [
+   288,
+   252
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (plataformas)"
+ },
+ {
+  "ruta": "assets/environment/platforms/islands/isla_207.png",
+  "grupo": "Escenario · islas flotantes",
+  "nombre": "Isla 207",
+  "descripcion": "Isla flotante pintada (hoja 2).",
+  "uso": "Plataforma del aire. La fila de la superficie está en islas/islas.js (campo \"s\").",
+  "etiquetas": [
+   "isla",
+   "plataforma",
+   "escenario"
+  ],
+  "tamano_px": [
+   300,
+   206
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (plataformas)"
+ },
+ {
+  "ruta": "assets/environment/platforms/islands/isla_108.png",
+  "grupo": "Escenario · islas flotantes",
+  "nombre": "Isla 108",
+  "descripcion": "Isla flotante pintada (hoja 1).",
+  "uso": "Plataforma del aire. La fila de la superficie está en islas/islas.js (campo \"s\").",
+  "etiquetas": [
+   "isla",
+   "plataforma",
+   "escenario"
+  ],
+  "tamano_px": [
+   282,
+   238
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (plataformas)"
+ },
+ {
+  "ruta": "assets/environment/platforms/islands/isla_208.png",
+  "grupo": "Escenario · islas flotantes",
+  "nombre": "Isla 208",
+  "descripcion": "Isla flotante pintada (hoja 2).",
+  "uso": "Plataforma del aire. La fila de la superficie está en islas/islas.js (campo \"s\").",
+  "etiquetas": [
+   "isla",
+   "plataforma",
+   "escenario"
+  ],
+  "tamano_px": [
+   285,
+   237
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (plataformas)"
+ },
+ {
+  "ruta": "assets/environment/platforms/islands/isla_109.png",
+  "grupo": "Escenario · islas flotantes",
+  "nombre": "Isla 109",
+  "descripcion": "Isla flotante pintada (hoja 1).",
+  "uso": "Plataforma del aire. La fila de la superficie está en islas/islas.js (campo \"s\").",
+  "etiquetas": [
+   "isla",
+   "plataforma",
+   "escenario"
+  ],
+  "tamano_px": [
+   272,
+   310
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (plataformas)"
+ },
+ {
+  "ruta": "assets/environment/platforms/islands/isla_209.png",
+  "grupo": "Escenario · islas flotantes",
+  "nombre": "Isla 209",
+  "descripcion": "Isla flotante pintada (hoja 2).",
+  "uso": "Plataforma del aire. La fila de la superficie está en islas/islas.js (campo \"s\").",
+  "etiquetas": [
+   "isla",
+   "plataforma",
+   "escenario"
+  ],
+  "tamano_px": [
+   311,
+   258
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (plataformas)"
+ },
+ {
+  "ruta": "assets/environment/platforms/islands/isla_110.png",
+  "grupo": "Escenario · islas flotantes",
+  "nombre": "Isla 110",
+  "descripcion": "Isla flotante pintada (hoja 1).",
+  "uso": "Plataforma del aire. La fila de la superficie está en islas/islas.js (campo \"s\").",
+  "etiquetas": [
+   "isla",
+   "plataforma",
+   "escenario"
+  ],
+  "tamano_px": [
+   329,
+   274
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (plataformas)"
+ },
+ {
+  "ruta": "assets/environment/platforms/islands/isla_210.png",
+  "grupo": "Escenario · islas flotantes",
+  "nombre": "Isla 210",
+  "descripcion": "Isla flotante pintada (hoja 2).",
+  "uso": "Plataforma del aire. La fila de la superficie está en islas/islas.js (campo \"s\").",
+  "etiquetas": [
+   "isla",
+   "plataforma",
+   "escenario"
+  ],
+  "tamano_px": [
+   275,
+   198
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (plataformas)"
+ },
+ {
+  "ruta": "assets/environment/platforms/islands/isla_111.png",
+  "grupo": "Escenario · islas flotantes",
+  "nombre": "Isla 111",
+  "descripcion": "Isla flotante pintada (hoja 1).",
+  "uso": "Plataforma del aire. La fila de la superficie está en islas/islas.js (campo \"s\").",
+  "etiquetas": [
+   "isla",
+   "plataforma",
+   "escenario"
+  ],
+  "tamano_px": [
+   212,
+   352
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (plataformas)"
+ },
+ {
+  "ruta": "assets/environment/platforms/islands/isla_211.png",
+  "grupo": "Escenario · islas flotantes",
+  "nombre": "Isla 211",
+  "descripcion": "Isla flotante pintada (hoja 2).",
+  "uso": "Plataforma del aire. La fila de la superficie está en islas/islas.js (campo \"s\").",
+  "etiquetas": [
+   "isla",
+   "plataforma",
+   "escenario"
+  ],
+  "tamano_px": [
+   282,
+   311
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (plataformas)"
+ },
+ {
+  "ruta": "assets/environment/platforms/islands/isla_112.png",
+  "grupo": "Escenario · islas flotantes",
+  "nombre": "Isla 112",
+  "descripcion": "Isla flotante pintada (hoja 1).",
+  "uso": "Plataforma del aire. La fila de la superficie está en islas/islas.js (campo \"s\").",
+  "etiquetas": [
+   "isla",
+   "plataforma",
+   "escenario"
+  ],
+  "tamano_px": [
+   340,
+   287
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (plataformas)"
+ },
+ {
+  "ruta": "assets/environment/platforms/islands/isla_212.png",
+  "grupo": "Escenario · islas flotantes",
+  "nombre": "Isla 212",
+  "descripcion": "Isla flotante pintada (hoja 2).",
+  "uso": "Plataforma del aire. La fila de la superficie está en islas/islas.js (campo \"s\").",
+  "etiquetas": [
+   "isla",
+   "plataforma",
+   "escenario"
+  ],
+  "tamano_px": [
+   296,
+   274
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (plataformas)"
+ },
+ {
+  "ruta": "assets/environment/platforms/islands/isla_113.png",
+  "grupo": "Escenario · islas flotantes",
+  "nombre": "Isla 113",
+  "descripcion": "Isla flotante pintada (hoja 1).",
+  "uso": "Plataforma del aire. La fila de la superficie está en islas/islas.js (campo \"s\").",
+  "etiquetas": [
+   "isla",
+   "plataforma",
+   "escenario"
+  ],
+  "tamano_px": [
+   320,
+   305
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (plataformas)"
+ },
+ {
+  "ruta": "assets/environment/platforms/islands/isla_213.png",
+  "grupo": "Escenario · islas flotantes",
+  "nombre": "Isla 213",
+  "descripcion": "Isla flotante pintada (hoja 2).",
+  "uso": "Plataforma del aire. La fila de la superficie está en islas/islas.js (campo \"s\").",
+  "etiquetas": [
+   "isla",
+   "plataforma",
+   "escenario"
+  ],
+  "tamano_px": [
+   287,
+   232
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (plataformas)"
+ },
+ {
+  "ruta": "assets/environment/platforms/islands/isla_114.png",
+  "grupo": "Escenario · islas flotantes",
+  "nombre": "Isla 114",
+  "descripcion": "Isla flotante pintada (hoja 1).",
+  "uso": "Plataforma del aire. La fila de la superficie está en islas/islas.js (campo \"s\").",
+  "etiquetas": [
+   "isla",
+   "plataforma",
+   "escenario"
+  ],
+  "tamano_px": [
+   276,
+   360
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (plataformas)"
+ },
+ {
+  "ruta": "assets/environment/platforms/islands/isla_214.png",
+  "grupo": "Escenario · islas flotantes",
+  "nombre": "Isla 214",
+  "descripcion": "Isla flotante pintada (hoja 2).",
+  "uso": "Plataforma del aire. La fila de la superficie está en islas/islas.js (campo \"s\").",
+  "etiquetas": [
+   "isla",
+   "plataforma",
+   "escenario"
+  ],
+  "tamano_px": [
+   288,
+   224
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (plataformas)"
+ },
+ {
+  "ruta": "assets/environment/platforms/islands/isla_115.png",
+  "grupo": "Escenario · islas flotantes",
+  "nombre": "Isla 115",
+  "descripcion": "Isla flotante pintada (hoja 1).",
+  "uso": "Plataforma del aire. La fila de la superficie está en islas/islas.js (campo \"s\").",
+  "etiquetas": [
+   "isla",
+   "plataforma",
+   "escenario"
+  ],
+  "tamano_px": [
+   286,
+   357
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (plataformas)"
+ },
+ {
+  "ruta": "assets/environment/platforms/islands/isla_215.png",
+  "grupo": "Escenario · islas flotantes",
+  "nombre": "Isla 215",
+  "descripcion": "Isla flotante pintada (hoja 2).",
+  "uso": "Plataforma del aire. La fila de la superficie está en islas/islas.js (campo \"s\").",
+  "etiquetas": [
+   "isla",
+   "plataforma",
+   "escenario"
+  ],
+  "tamano_px": [
+   277,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (plataformas)"
+ },
+ {
+  "ruta": "assets/environment/levels/nivel1/n1_bg_montanas_lejos.png",
+  "grupo": "Escenario · Nivel 1",
+  "nombre": "Montañas azules con niebla",
+  "descripcion": "Cordillera azul y lila con pinos verdes y niebla; repetible sin costura; base difuminada.",
+  "uso": "Fondo con parallax del Nivel 1 (dos capas).",
+  "etiquetas": [
+   "montañas",
+   "fondo",
+   "parallax",
+   "nivel 1"
+  ],
+  "tamano_px": [
+   2141,
+   401
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (Nivel 1)"
+ },
+ {
+  "ruta": "assets/environment/levels/nivel1/nubes/nube_01.png",
+  "grupo": "Escenario · Nivel 1",
+  "nombre": "Nube de atardecer",
+  "descripcion": "Gran nube rosa, amarilla y morada con contorno fino.",
+  "uso": "Nubes con movimiento independiente (se añaden más en nubes.js).",
+  "etiquetas": [
+   "nube",
+   "cielo",
+   "nivel 1"
+  ],
+  "tamano_px": [
+   1100,
+   378
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "Juego (Nivel 1)"
+ },
+ {
+  "ruta": "assets/environment/backgrounds/themes/montanas_desert.png",
+  "grupo": "Escenario · fondos por tema",
+  "nombre": "Montañas — Desierto",
+  "descripcion": "Cordillera repetible sin costura (misma silueta del Nivel 1) recoloreada: dunas y picos en naranja, arena y crema. Fondo transparente, base difuminada en niebla.",
+  "uso": "Capa de montañas con parallax (dos capas a distinta velocidad) del tema desierto. Se tiñe por mapeo de luminosidad a una paleta de 3 colores.",
+  "etiquetas": [
+   "montañas",
+   "fondo",
+   "parallax",
+   "tema",
+   "desert",
+   "repetible"
+  ],
+  "tamano_px": [
+   2141,
+   401
+  ],
+  "origen": "Derivado de n1_bg_montanas_lejos.png por código",
+  "usado_en": "Juego (fondos por tema: engine/escenario/fondos-tema.js)"
+ },
+ {
+  "ruta": "assets/environment/backgrounds/themes/montanas_night.png",
+  "grupo": "Escenario · fondos por tema",
+  "nombre": "Montañas — Noche",
+  "descripcion": "Cordillera repetible sin costura (misma silueta del Nivel 1) recoloreada: siluetas azul marino y violeta con niebla clara. Fondo transparente, base difuminada en niebla.",
+  "uso": "Capa de montañas con parallax (dos capas a distinta velocidad) del tema noche. Se tiñe por mapeo de luminosidad a una paleta de 3 colores.",
+  "etiquetas": [
+   "montañas",
+   "fondo",
+   "parallax",
+   "tema",
+   "night",
+   "repetible"
+  ],
+  "tamano_px": [
+   2141,
+   401
+  ],
+  "origen": "Derivado de n1_bg_montanas_lejos.png por código",
+  "usado_en": "Juego (fondos por tema: engine/escenario/fondos-tema.js)"
+ },
+ {
+  "ruta": "assets/environment/backgrounds/themes/montanas_jungle.png",
+  "grupo": "Escenario · fondos por tema",
+  "nombre": "Montañas — Selva",
+  "descripcion": "Cordillera repetible sin costura (misma silueta del Nivel 1) recoloreada: cerros verdes con neblina verde claro. Fondo transparente, base difuminada en niebla.",
+  "uso": "Capa de montañas con parallax (dos capas a distinta velocidad) del tema selva. Se tiñe por mapeo de luminosidad a una paleta de 3 colores.",
+  "etiquetas": [
+   "montañas",
+   "fondo",
+   "parallax",
+   "tema",
+   "jungle",
+   "repetible"
+  ],
+  "tamano_px": [
+   2141,
+   401
+  ],
+  "origen": "Derivado de n1_bg_montanas_lejos.png por código",
+  "usado_en": "Juego (fondos por tema: engine/escenario/fondos-tema.js)"
+ },
+ {
+  "ruta": "assets/environment/backgrounds/themes/montanas_water.png",
+  "grupo": "Escenario · fondos por tema",
+  "nombre": "Montañas — Agua",
+  "descripcion": "Cordillera repetible sin costura (misma silueta del Nivel 1) recoloreada: picos azul profundo y turquesa con bruma celeste. Fondo transparente, base difuminada en niebla.",
+  "uso": "Capa de montañas con parallax (dos capas a distinta velocidad) del tema agua. Se tiñe por mapeo de luminosidad a una paleta de 3 colores.",
+  "etiquetas": [
+   "montañas",
+   "fondo",
+   "parallax",
+   "tema",
+   "water",
+   "repetible"
+  ],
+  "tamano_px": [
+   2141,
+   401
+  ],
+  "origen": "Derivado de n1_bg_montanas_lejos.png por código",
+  "usado_en": "Juego (fondos por tema: engine/escenario/fondos-tema.js)"
+ },
+ {
+  "ruta": "assets/environment/backgrounds/themes/montanas_lava.png",
+  "grupo": "Escenario · fondos por tema",
+  "nombre": "Montañas — Lava / infierno",
+  "descripcion": "Cordillera repetible sin costura (misma silueta del Nivel 1) recoloreada: roca casi negra con vetas rojas y cumbres naranjas. Fondo transparente, base difuminada en niebla.",
+  "uso": "Capa de montañas con parallax (dos capas a distinta velocidad) del tema lava / infierno. Se tiñe por mapeo de luminosidad a una paleta de 3 colores.",
+  "etiquetas": [
+   "montañas",
+   "fondo",
+   "parallax",
+   "tema",
+   "lava",
+   "repetible"
+  ],
+  "tamano_px": [
+   2141,
+   401
+  ],
+  "origen": "Derivado de n1_bg_montanas_lejos.png por código",
+  "usado_en": "Juego (fondos por tema: engine/escenario/fondos-tema.js)"
+ },
+ {
+  "ruta": "assets/environment/backgrounds/themes/montanas_storm.png",
+  "grupo": "Escenario · fondos por tema",
+  "nombre": "Montañas — Tormenta",
+  "descripcion": "Cordillera repetible sin costura (misma silueta del Nivel 1) recoloreada: gris azulado oscuro, picos grises claros. Fondo transparente, base difuminada en niebla.",
+  "uso": "Capa de montañas con parallax (dos capas a distinta velocidad) del tema tormenta. Se tiñe por mapeo de luminosidad a una paleta de 3 colores.",
+  "etiquetas": [
+   "montañas",
+   "fondo",
+   "parallax",
+   "tema",
+   "storm",
+   "repetible"
+  ],
+  "tamano_px": [
+   2141,
+   401
+  ],
+  "origen": "Derivado de n1_bg_montanas_lejos.png por código",
+  "usado_en": "Juego (fondos por tema: engine/escenario/fondos-tema.js)"
+ },
+ {
+  "ruta": "assets/environment/backgrounds/themes/montanas_ice.png",
+  "grupo": "Escenario · fondos por tema",
+  "nombre": "Montañas — Hielo",
+  "descripcion": "Cordillera repetible sin costura (misma silueta del Nivel 1) recoloreada: azul real y celeste con cumbres blancas. Fondo transparente, base difuminada en niebla.",
+  "uso": "Capa de montañas con parallax (dos capas a distinta velocidad) del tema hielo. Se tiñe por mapeo de luminosidad a una paleta de 3 colores.",
+  "etiquetas": [
+   "montañas",
+   "fondo",
+   "parallax",
+   "tema",
+   "ice",
+   "repetible"
+  ],
+  "tamano_px": [
+   2141,
+   401
+  ],
+  "origen": "Derivado de n1_bg_montanas_lejos.png por código",
+  "usado_en": "Juego (fondos por tema: engine/escenario/fondos-tema.js)"
+ },
+ {
+  "ruta": "assets/characters/sakura/",
+  "grupo": "Personajes · sprites",
+  "nombre": "Sakura (fotogramas)",
+  "descripcion": "Carpeta con las animaciones de Sakura: idle (6), run (14), run2 (8), sprint (5), jump (4), atk (7), hurt (5), death (6), crouch, extra. manifest.js trae anclas y escalas.",
+  "uso": "Animación del héroe en el juego.",
+  "etiquetas": [
+   "sakura",
+   "héroe",
+   "sprites",
+   "animación"
+  ],
+  "tamano_px": null,
+  "origen": "Entregado por el proyecto",
+  "usado_en": "Juego (hero-pro.js)"
+ },
+ {
+  "ruta": "assets/characters/kage/",
+  "grupo": "Personajes · sprites",
+  "nombre": "Kage (fotogramas)",
+  "descripcion": "Carpeta con las animaciones de Kage: idle (6), run (15), atk (6), hurt (6), death (6). manifest.js trae anclas y escalas.",
+  "uso": "Animación del héroe en el juego.",
+  "etiquetas": [
+   "kage",
+   "héroe",
+   "sprites",
+   "animación"
+  ],
+  "tamano_px": null,
+  "origen": "Entregado por el proyecto",
+  "usado_en": "Juego (hero-pro.js)"
+ },
+ {
+  "ruta": "assets/characters/villain/",
+  "grupo": "Personajes · sprites",
+  "nombre": "Mago del Caos (25 cuadros de caminar)",
+  "descripcion": "Jefe final: ciclo de caminar de 25 cuadros con manifest.js.",
+  "uso": "Jefe del juego.",
+  "etiquetas": [
+   "jefe",
+   "villano",
+   "sprites"
+  ],
+  "tamano_px": null,
+  "origen": "Entregado por el proyecto",
+  "usado_en": "Juego (jefe final)"
+ },
+ {
+  "ruta": "assets/ui/select/sakura_3.png",
+  "grupo": "Personajes · ilustraciones",
+  "nombre": "Ilustración de selección (3 opciones por héroe)",
+  "descripcion": "Ilustración de cuerpo completo en pose de combate: select/sakura_1-3.png y select/kage_1-3.png.",
+  "uso": "Pantalla de elegir personaje (se elige con ?sel=1|2|3).",
+  "etiquetas": [
+   "sakura",
+   "kage",
+   "ilustración",
+   "selección"
+  ],
+  "tamano_px": [
+   398,
+   560
+  ],
+  "origen": "Entregado por el proyecto",
+  "usado_en": "Juego (selección de personaje)"
+ },
+ {
+  "ruta": "assets/ui/intro/villain.png",
+  "grupo": "Personajes · ilustraciones",
+  "nombre": "Mago del Caos (intro)",
+  "descripcion": "Ilustración del villano para la introducción (acto 2).",
+  "uso": "Introducción del juego.",
+  "etiquetas": [
+   "villano",
+   "intro",
+   "ilustración"
+  ],
+  "tamano_px": null,
+  "origen": "Entregado por el proyecto",
+  "usado_en": "Juego (intro)"
+ },
+ {
+  "ruta": "assets/icons/icon-512.png",
+  "grupo": "App",
+  "nombre": "Icono de la app (192 y 512)",
+  "descripcion": "Busto de Sakura sobre fondo morado oscuro, para instalar el juego en el teléfono.",
+  "uso": "manifest.json (instalar en pantalla de inicio).",
+  "etiquetas": [
+   "icono",
+   "app",
+   "manifest"
+  ],
+  "tamano_px": [
+   512,
+   512
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "manifest.json"
+ },
+ {
+  "ruta": "assets/nivel2/obstaculos/cactus_saguaro.png",
+  "grupo": "Nivel 2 · obstáculos",
+  "nombre": "Cactus saguaro",
+  "descripcion": "Cactus verde alto de dos brazos con espinas crema, sobre un montículo de arena.",
+  "uso": "Obstáculo alto (hay que saltarlo o cambiar de carril).",
+  "etiquetas": [
+   "obstáculo",
+   "cactus",
+   "desierto"
+  ],
+  "tamano_px": [
+   183,
+   260
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/obstaculos/cactus_barril.png",
+  "grupo": "Nivel 2 · obstáculos",
+  "nombre": "Cactus barril con flor",
+  "descripcion": "Cactus redondo y bajo con una flor rosada en la cima.",
+  "uso": "Obstáculo bajo, variante visual del cactus.",
+  "etiquetas": [
+   "obstáculo",
+   "cactus",
+   "flor"
+  ],
+  "tamano_px": [
+   202,
+   209
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/obstaculos/roca_grande.png",
+  "grupo": "Nivel 2 · obstáculos",
+  "nombre": "Roca grande",
+  "descripcion": "Roca violeta de caras planas con arena y pasto seco en la base.",
+  "uso": "Obstáculo medio-alto del carril.",
+  "etiquetas": [
+   "obstáculo",
+   "roca",
+   "violeta"
+  ],
+  "tamano_px": [
+   279,
+   199
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/obstaculos/rocas_pequenas.png",
+  "grupo": "Nivel 2 · obstáculos",
+  "nombre": "Rocas pequeñas",
+  "descripcion": "Grupo de tres piedras violetas con pasto seco.",
+  "uso": "Obstáculo bajo.",
+  "etiquetas": [
+   "obstáculo",
+   "roca"
+  ],
+  "tamano_px": [
+   244,
+   131
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/obstaculos/rueda_carreta.png",
+  "grupo": "Nivel 2 · obstáculos",
+  "nombre": "Rueda de carreta rota",
+  "descripcion": "Rueda de madera con aro de hierro, medio enterrada en la arena.",
+  "uso": "Obstáculo decorativo/medio; ambientación de caravana.",
+  "etiquetas": [
+   "obstáculo",
+   "madera",
+   "caravana"
+  ],
+  "tamano_px": [
+   280,
+   198
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/enemigos/escorpion_walk_*.png",
+  "grupo": "Nivel 2 · enemigos",
+  "nombre": "Escorpión rojo (caminar)",
+  "descripcion": "Escorpión rojo carmesí con cola en alto y pinzas abiertas; ciclo de 4 cuadros.",
+  "uso": "Enemigo pequeño del carril (se salta).",
+  "etiquetas": [
+   "enemigo",
+   "escorpión",
+   "animación"
+  ],
+  "tamano_px": [
+   232,
+   202
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js",
+  "cuadros": 4
+ },
+ {
+  "ruta": "assets/nivel2/enemigos/escorpion_golpe.png",
+  "grupo": "Nivel 2 · enemigos",
+  "nombre": "Escorpión golpeando",
+  "descripcion": "Pose de picadura con marca de impacto amarilla.",
+  "uso": "Reacción cuando choca con el héroe o aviso de ataque.",
+  "etiquetas": [
+   "enemigo",
+   "escorpión"
+  ],
+  "tamano_px": [
+   221,
+   210
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "pendiente de integrar"
+ },
+ {
+  "ruta": "assets/nivel2/enemigos/serpiente_slither_*.png",
+  "grupo": "Nivel 2 · enemigos",
+  "nombre": "Serpiente (deslizarse)",
+  "descripcion": "Serpiente verde lima con rombos y lengua roja; ciclo de 4 cuadros en forma de S.",
+  "uso": "Enemigo que cambia de carril.",
+  "etiquetas": [
+   "enemigo",
+   "serpiente",
+   "animación"
+  ],
+  "tamano_px": [
+   277,
+   106
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js",
+  "cuadros": 4
+ },
+ {
+  "ruta": "assets/nivel2/enemigos/serpiente_alerta.png",
+  "grupo": "Nivel 2 · enemigos",
+  "nombre": "Serpiente enroscada",
+  "descripcion": "Serpiente en espiral con la cabeza erguida y lengua afuera.",
+  "uso": "Pose de aviso antes de cambiar de carril.",
+  "etiquetas": [
+   "enemigo",
+   "serpiente"
+  ],
+  "tamano_px": [
+   227,
+   203
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/enemigos/buitre_vuelo_*.png",
+  "grupo": "Nivel 2 · enemigos",
+  "nombre": "Buitre ladrón (vuelo)",
+  "descripcion": "Buitre de plumas moradas oscuras, cuello rosado y pico dorado; 3 cuadros de aleteo.",
+  "uso": "Evento del buitre ladrón que sobrevuela.",
+  "etiquetas": [
+   "enemigo",
+   "buitre",
+   "animación"
+  ],
+  "tamano_px": [
+   280,
+   241
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js",
+  "cuadros": 3
+ },
+ {
+  "ruta": "assets/nivel2/enemigos/buitre_picada.png",
+  "grupo": "Nivel 2 · enemigos",
+  "nombre": "Buitre en picada",
+  "descripcion": "Buitre con alas atrás y garras al frente, lanzándose hacia abajo.",
+  "uso": "Ataque en picada sobre un carril.",
+  "etiquetas": [
+   "enemigo",
+   "buitre"
+  ],
+  "tamano_px": [
+   254,
+   190
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/enemigos/buitre_huida.png",
+  "grupo": "Nivel 2 · enemigos",
+  "nombre": "Buitre huyendo con la bolsa",
+  "descripcion": "Buitre con una bolsita dorada con gema azul entre las garras.",
+  "uso": "Final del evento: se escapa con lo robado.",
+  "etiquetas": [
+   "enemigo",
+   "buitre",
+   "bolsa"
+  ],
+  "tamano_px": [
+   250,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/jefes/jefe_escorpion_*.png",
+  "grupo": "Nivel 2 · jefes",
+  "nombre": "Escorpión Colosal",
+  "descripcion": "Escorpión gigante carmesí con aguijón dorado; poses: idle, aviso (brillo rojo), ataque (cola clavada), golpe (mareado) y derrota (bandera blanca).",
+  "uso": "Jefe perseguidor del final del recorrido.",
+  "etiquetas": [
+   "jefe",
+   "escorpión"
+  ],
+  "tamano_px": [
+   301,
+   179
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js",
+  "cuadros": 5
+ },
+ {
+  "ruta": "assets/nivel2/jefes/jefe_gusano_*.png",
+  "grupo": "Nivel 2 · jefes",
+  "nombre": "Gusano de arena gigante",
+  "descripcion": "Gusano violeta con vientre arena y boca circular con dientes redondeados; poses: idle, aviso (asomando), ataque, golpe y derrota (inflado y mareado).",
+  "uso": "Jefe que emerge por un carril.",
+  "etiquetas": [
+   "jefe",
+   "gusano"
+  ],
+  "tamano_px": [
+   305,
+   216
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js",
+  "cuadros": 5
+ },
+ {
+  "ruta": "assets/nivel2/jefes/jefe_esfinge_*.png",
+  "grupo": "Nivel 2 · jefes",
+  "nombre": "Esfinge guardiana",
+  "descripcion": "Esfinge de arenisca con tocado dorado y azul y ojos cian; poses: idle, aviso (runas flotando), ataque (rayo con anillos), golpe (grietas) y derrota (pila de rocas).",
+  "uso": "Jefe de adivinanzas con rayo por el carril.",
+  "etiquetas": [
+   "jefe",
+   "esfinge"
+  ],
+  "tamano_px": [
+   348,
+   220
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js",
+  "cuadros": 5
+ },
+ {
+  "ruta": "assets/nivel2/jefes/jefe_faraon_*.png",
+  "grupo": "Nivel 2 · jefes",
+  "nombre": "Faraón momia",
+  "descripcion": "Momia con máscara dorada y azul, ojos cian, cayado y mayal; poses: idle, aviso (vendas flotando), ataque (látigo de venda), golpe y derrota (montón de vendas).",
+  "uso": "Jefe que lanza vendas por el carril.",
+  "etiquetas": [
+   "jefe",
+   "momia"
+  ],
+  "tamano_px": [
+   353,
+   239
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js",
+  "cuadros": 5
+ },
+ {
+  "ruta": "assets/nivel2/companero/zorro_idle.png",
+  "grupo": "Nivel 2 · compañero",
+  "nombre": "Zorro fénec (reposo)",
+  "descripcion": "Zorro fénec naranja de orejas enormes con pañuelo cian, sentado.",
+  "uso": "Compañero del héroe; pantalla de inicio.",
+  "etiquetas": [
+   "compañero",
+   "zorro"
+  ],
+  "tamano_px": [
+   218,
+   213
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/companero/zorro_run_*.png",
+  "grupo": "Nivel 2 · compañero",
+  "nombre": "Zorro fénec (correr)",
+  "descripcion": "Ciclo de carrera de 3 cuadros hacia la derecha.",
+  "uso": "Compañero que corre junto al héroe.",
+  "etiquetas": [
+   "compañero",
+   "zorro",
+   "animación"
+  ],
+  "tamano_px": [
+   263,
+   192
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js",
+  "cuadros": 3
+ },
+ {
+  "ruta": "assets/nivel2/companero/zorro_alerta.png",
+  "grupo": "Nivel 2 · compañero",
+  "nombre": "Zorro fénec alerta",
+  "descripcion": "Erguido sobre las patas traseras con signo de exclamación dorado.",
+  "uso": "Aviso de peligro cercano.",
+  "etiquetas": [
+   "compañero",
+   "zorro",
+   "aviso"
+  ],
+  "tamano_px": [
+   234,
+   237
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/companero/zorro_celebra.png",
+  "grupo": "Nivel 2 · compañero",
+  "nombre": "Zorro fénec celebrando",
+  "descripcion": "Salta con los brazos arriba y ojos cerrados de alegría.",
+  "uso": "Reacción a un acierto o a la victoria.",
+  "etiquetas": [
+   "compañero",
+   "zorro",
+   "celebración"
+  ],
+  "tamano_px": [
+   259,
+   233
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/vehiculos/alfombra_sakura_planeo_*.png",
+  "grupo": "Nivel 2 · vehículos",
+  "nombre": "Sakura en alfombra (planeo)",
+  "descripcion": "Sakura agachada sobre una alfombra mágica violeta con flecos dorados; 2 cuadros.",
+  "uso": "Zona de cielo (alfombra voladora).",
+  "etiquetas": [
+   "héroe",
+   "sakura",
+   "alfombra",
+   "animación"
+  ],
+  "tamano_px": [
+   289,
+   219
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js",
+  "cuadros": 2
+ },
+ {
+  "ruta": "assets/nivel2/vehiculos/alfombra_sakura_sube.png",
+  "grupo": "Nivel 2 · vehículos",
+  "nombre": "Sakura en alfombra (subiendo)",
+  "descripcion": "Alfombra inclinada hacia arriba.",
+  "uso": "Subir de carril en la zona de cielo.",
+  "etiquetas": [
+   "héroe",
+   "sakura",
+   "alfombra"
+  ],
+  "tamano_px": [
+   274,
+   222
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/vehiculos/alfombra_sakura_baja.png",
+  "grupo": "Nivel 2 · vehículos",
+  "nombre": "Sakura en alfombra (bajando)",
+  "descripcion": "Alfombra inclinada hacia abajo.",
+  "uso": "Bajar de carril en la zona de cielo.",
+  "etiquetas": [
+   "héroe",
+   "sakura",
+   "alfombra"
+  ],
+  "tamano_px": [
+   278,
+   220
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/vehiculos/alfombra_kage_planeo_*.png",
+  "grupo": "Nivel 2 · vehículos",
+  "nombre": "Kage en alfombra (planeo)",
+  "descripcion": "Kage sobre una alfombra azul con flecos dorados; 2 cuadros.",
+  "uso": "Zona de cielo (alfombra voladora).",
+  "etiquetas": [
+   "héroe",
+   "kage",
+   "alfombra",
+   "animación"
+  ],
+  "tamano_px": [
+   276,
+   213
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js",
+  "cuadros": 2
+ },
+ {
+  "ruta": "assets/nivel2/vehiculos/alfombra_kage_sube.png",
+  "grupo": "Nivel 2 · vehículos",
+  "nombre": "Kage en alfombra (subiendo)",
+  "descripcion": "Alfombra azul inclinada hacia arriba.",
+  "uso": "Subir de carril en la zona de cielo.",
+  "etiquetas": [
+   "héroe",
+   "kage",
+   "alfombra"
+  ],
+  "tamano_px": [
+   267,
+   214
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/vehiculos/alfombra_kage_baja.png",
+  "grupo": "Nivel 2 · vehículos",
+  "nombre": "Kage en alfombra (bajando)",
+  "descripcion": "Alfombra azul inclinada hacia abajo.",
+  "uso": "Bajar de carril en la zona de cielo.",
+  "etiquetas": [
+   "héroe",
+   "kage",
+   "alfombra"
+  ],
+  "tamano_px": [
+   271,
+   210
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/vehiculos/vagoneta_sakura_rueda_*.png",
+  "grupo": "Nivel 2 · vehículos",
+  "nombre": "Sakura en vagoneta (rodar)",
+  "descripcion": "Vagoneta minera de madera con chispas en las ruedas; 2 cuadros.",
+  "uso": "Zona del cañón minero.",
+  "etiquetas": [
+   "héroe",
+   "sakura",
+   "vagoneta",
+   "animación"
+  ],
+  "tamano_px": [
+   238,
+   222
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js",
+  "cuadros": 2
+ },
+ {
+  "ruta": "assets/nivel2/vehiculos/vagoneta_sakura_salto.png",
+  "grupo": "Nivel 2 · vehículos",
+  "nombre": "Sakura en vagoneta (salto)",
+  "descripcion": "Vagoneta en el aire con Sakura agarrada.",
+  "uso": "Salto en la zona del cañón minero.",
+  "etiquetas": [
+   "héroe",
+   "sakura",
+   "vagoneta"
+  ],
+  "tamano_px": [
+   235,
+   245
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/vehiculos/vagoneta_kage_rueda_*.png",
+  "grupo": "Nivel 2 · vehículos",
+  "nombre": "Kage en vagoneta (rodar)",
+  "descripcion": "Vagoneta minera con Kage y chispas; 2 cuadros.",
+  "uso": "Zona del cañón minero.",
+  "etiquetas": [
+   "héroe",
+   "kage",
+   "vagoneta",
+   "animación"
+  ],
+  "tamano_px": [
+   238,
+   258
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js",
+  "cuadros": 2
+ },
+ {
+  "ruta": "assets/nivel2/vehiculos/vagoneta_kage_salto.png",
+  "grupo": "Nivel 2 · vehículos",
+  "nombre": "Kage en vagoneta (salto)",
+  "descripcion": "Vagoneta en el aire con Kage.",
+  "uso": "Salto en la zona del cañón minero.",
+  "etiquetas": [
+   "héroe",
+   "kage",
+   "vagoneta"
+  ],
+  "tamano_px": [
+   235,
+   207
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/poderes/poder_escarabajo.png",
+  "grupo": "Nivel 2 · poderes",
+  "nombre": "Escarabajo escudo",
+  "descripcion": "Escarabajo egipcio dorado con alas abiertas y gema cian.",
+  "uso": "Poder: absorbe un golpe.",
+  "etiquetas": [
+   "poder",
+   "escudo",
+   "ícono"
+  ],
+  "tamano_px": [
+   305,
+   243
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/poderes/poder_reloj.png",
+  "grupo": "Nivel 2 · poderes",
+  "nombre": "Reloj de arena",
+  "descripcion": "Reloj de arena con marco dorado y arena cayendo.",
+  "uso": "Poder: ralentiza el tiempo.",
+  "etiquetas": [
+   "poder",
+   "tiempo",
+   "ícono"
+  ],
+  "tamano_px": [
+   181,
+   251
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/poderes/poder_iman.png",
+  "grupo": "Nivel 2 · poderes",
+  "nombre": "Imán de gotas",
+  "descripcion": "Imán de herradura rojo con tres gotas cian atraídas.",
+  "uso": "Poder: atrae las gotas de agua.",
+  "etiquetas": [
+   "poder",
+   "imán",
+   "ícono"
+  ],
+  "tamano_px": [
+   231,
+   250
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/poderes/poder_comodin.png",
+  "grupo": "Nivel 2 · poderes",
+  "nombre": "Comodín 50/50",
+  "descripcion": "Medallón dorado partido en dos mitades, sin números.",
+  "uso": "Poder: elimina una respuesta incorrecta.",
+  "etiquetas": [
+   "poder",
+   "comodín",
+   "ícono"
+  ],
+  "tamano_px": [
+   254,
+   251
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/objetos/gota_agua.png",
+  "grupo": "Nivel 2 · objetos",
+  "nombre": "Gota de agua",
+  "descripcion": "Gota cian brillante con contorno oscuro.",
+  "uso": "Coleccionable (impulso y puntos).",
+  "etiquetas": [
+   "coleccionable",
+   "agua"
+  ],
+  "tamano_px": [
+   169,
+   245
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/objetos/corazon_desierto.png",
+  "grupo": "Nivel 2 · objetos",
+  "nombre": "Corazón del desierto",
+  "descripcion": "Corazón rojo facetado con gema dorada al centro.",
+  "uso": "Vidas en el HUD o recompensa de vida.",
+  "etiquetas": [
+   "vida",
+   "hud",
+   "corazón"
+  ],
+  "tamano_px": [
+   272,
+   231
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/objetos/cofre_cerrado.png",
+  "grupo": "Nivel 2 · objetos",
+  "nombre": "Cofre cerrado",
+  "descripcion": "Cofre de madera con bandas doradas y gema cian.",
+  "uso": "Premio misterioso.",
+  "etiquetas": [
+   "cofre",
+   "premio"
+  ],
+  "tamano_px": [
+   270,
+   218
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/objetos/cofre_entreabierto.png",
+  "grupo": "Nivel 2 · objetos",
+  "nombre": "Cofre entreabierto",
+  "descripcion": "Cofre con la tapa a medias y una moneda saltando.",
+  "uso": "Animación de apertura.",
+  "etiquetas": [
+   "cofre",
+   "premio"
+  ],
+  "tamano_px": [
+   248,
+   233
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/objetos/cofre_abierto.png",
+  "grupo": "Nivel 2 · objetos",
+  "nombre": "Cofre abierto",
+  "descripcion": "Cofre con monedas, gemas y una estrella dorada.",
+  "uso": "Pantalla de recompensa.",
+  "etiquetas": [
+   "cofre",
+   "premio"
+  ],
+  "tamano_px": [
+   272,
+   262
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/objetos/trofeo_escorpion.png",
+  "grupo": "Nivel 2 · objetos",
+  "nombre": "Trofeo del escorpión",
+  "descripcion": "Copa dorada con asas en forma de pinzas de escorpión y gema cian.",
+  "uso": "Premio por vencer al jefe.",
+  "etiquetas": [
+   "trofeo",
+   "jefe",
+   "premio"
+  ],
+  "tamano_px": [
+   289,
+   280
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/tablas/tabla_clasica.png",
+  "grupo": "Nivel 2 · tablas de surf",
+  "nombre": "Tabla clásica",
+  "descripcion": "Tabla de madera con vetas y correa de cuero.",
+  "uso": "Skin inicial del héroe.",
+  "etiquetas": [
+   "tabla",
+   "skin"
+  ],
+  "tamano_px": [
+   294,
+   218
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/tablas/tabla_faraon.png",
+  "grupo": "Nivel 2 · tablas de surf",
+  "nombre": "Tabla del faraón",
+  "descripcion": "Tabla dorada con ojo egipcio y franjas azules.",
+  "uso": "Skin desbloqueable.",
+  "etiquetas": [
+   "tabla",
+   "skin"
+  ],
+  "tamano_px": [
+   289,
+   213
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/tablas/tabla_neon.png",
+  "grupo": "Nivel 2 · tablas de surf",
+  "nombre": "Tabla azul neón",
+  "descripcion": "Tabla azul con líneas cian brillantes.",
+  "uso": "Skin desbloqueable.",
+  "etiquetas": [
+   "tabla",
+   "skin"
+  ],
+  "tamano_px": [
+   286,
+   211
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/tablas/tabla_dragon.png",
+  "grupo": "Nivel 2 · tablas de surf",
+  "nombre": "Tabla dragón rojo",
+  "descripcion": "Tabla roja con un dragón dorado.",
+  "uso": "Skin desbloqueable.",
+  "etiquetas": [
+   "tabla",
+   "skin"
+  ],
+  "tamano_px": [
+   288,
+   208
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/tablas/tabla_cristal.png",
+  "grupo": "Nivel 2 · tablas de surf",
+  "nombre": "Tabla de cristal",
+  "descripcion": "Tabla translúcida de hielo con facetas.",
+  "uso": "Skin desbloqueable.",
+  "etiquetas": [
+   "tabla",
+   "skin"
+  ],
+  "tamano_px": [
+   280,
+   201
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/tablas/tabla_cactus.png",
+  "grupo": "Nivel 2 · tablas de surf",
+  "nombre": "Tabla cactus",
+  "descripcion": "Tabla verde con espinas y una flor rosada.",
+  "uso": "Skin desbloqueable.",
+  "etiquetas": [
+   "tabla",
+   "skin"
+  ],
+  "tamano_px": [
+   285,
+   207
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/compuertas/compuerta_neutral.png",
+  "grupo": "Nivel 2 · compuertas",
+  "nombre": "Compuerta neutral",
+  "descripcion": "Arco de piedra con bordes dorados y panel crema vacío (el número se escribe por código).",
+  "uso": "Compuerta de respuesta aún sin cruzar.",
+  "etiquetas": [
+   "compuerta",
+   "respuesta"
+  ],
+  "tamano_px": [
+   271,
+   286
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/compuertas/compuerta_correcta.png",
+  "grupo": "Nivel 2 · compuertas",
+  "nombre": "Compuerta correcta",
+  "descripcion": "Arco con panel verde y marca de visto.",
+  "uso": "Resultado de acierto.",
+  "etiquetas": [
+   "compuerta",
+   "acierto"
+  ],
+  "tamano_px": [
+   270,
+   286
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/compuertas/compuerta_incorrecta.png",
+  "grupo": "Nivel 2 · compuertas",
+  "nombre": "Compuerta incorrecta",
+  "descripcion": "Arco con panel rojo y cruz.",
+  "uso": "Resultado de error.",
+  "etiquetas": [
+   "compuerta",
+   "error"
+  ],
+  "tamano_px": [
+   270,
+   286
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/compuertas/compuerta_usada.png",
+  "grupo": "Nivel 2 · compuertas",
+  "nombre": "Compuerta usada",
+  "descripcion": "Arco apagado en gris violeta.",
+  "uso": "Compuertas no elegidas ya resueltas.",
+  "etiquetas": [
+   "compuerta"
+  ],
+  "tamano_px": [
+   269,
+   286
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/extras/isla_hierba.png",
+  "grupo": "Nivel 2 · extras generales",
+  "nombre": "Isla flotante de pasto",
+  "descripcion": "Isla de tierra con pasto y piedritas.",
+  "uso": "Plataforma flotante.",
+  "etiquetas": [
+   "plataforma",
+   "isla"
+  ],
+  "tamano_px": [
+   269,
+   206
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/extras/isla_desierto.png",
+  "grupo": "Nivel 2 · extras generales",
+  "nombre": "Isla flotante de desierto",
+  "descripcion": "Isla de arena con un cactus.",
+  "uso": "Plataforma flotante de tema desierto.",
+  "etiquetas": [
+   "plataforma",
+   "isla",
+   "desierto"
+  ],
+  "tamano_px": [
+   265,
+   218
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/extras/isla_hielo.png",
+  "grupo": "Nivel 2 · extras generales",
+  "nombre": "Isla flotante de hielo",
+  "descripcion": "Isla de hielo con carámbanos.",
+  "uso": "Plataforma flotante de tema hielo.",
+  "etiquetas": [
+   "plataforma",
+   "isla",
+   "hielo"
+  ],
+  "tamano_px": [
+   268,
+   168
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/extras/isla_lava.png",
+  "grupo": "Nivel 2 · extras generales",
+  "nombre": "Isla flotante de lava",
+  "descripcion": "Isla de roca oscura con grietas de lava.",
+  "uso": "Plataforma flotante de tema lava.",
+  "etiquetas": [
+   "plataforma",
+   "isla",
+   "lava"
+  ],
+  "tamano_px": [
+   267,
+   165
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/extras/isla_cristal.png",
+  "grupo": "Nivel 2 · extras generales",
+  "nombre": "Isla flotante de cristal",
+  "descripcion": "Isla morada con cristales violetas.",
+  "uso": "Plataforma flotante de tema cristal.",
+  "etiquetas": [
+   "plataforma",
+   "isla",
+   "cristal"
+  ],
+  "tamano_px": [
+   266,
+   221
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/extras/puente_colgante.png",
+  "grupo": "Nivel 2 · extras generales",
+  "nombre": "Puente colgante",
+  "descripcion": "Puente de tablas y cuerdas.",
+  "uso": "Pasarela.",
+  "etiquetas": [
+   "puente",
+   "madera"
+  ],
+  "tamano_px": [
+   288,
+   161
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/extras/puente_piedra.png",
+  "grupo": "Nivel 2 · extras generales",
+  "nombre": "Puente de piedra",
+  "descripcion": "Arco de piedra con musgo.",
+  "uso": "Pasarela.",
+  "etiquetas": [
+   "puente",
+   "piedra"
+  ],
+  "tamano_px": [
+   303,
+   168
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/extras/escalera_madera.png",
+  "grupo": "Nivel 2 · extras generales",
+  "nombre": "Escalera de madera",
+  "descripcion": "Escalera vertical con clavos metálicos.",
+  "uso": "Trepar.",
+  "etiquetas": [
+   "escalera"
+  ],
+  "tamano_px": [
+   140,
+   230
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "pendiente de integrar"
+ },
+ {
+  "ruta": "assets/nivel2/extras/enredadera.png",
+  "grupo": "Nivel 2 · extras generales",
+  "nombre": "Enredadera",
+  "descripcion": "Rama con hojas verdes colgante.",
+  "uso": "Agarre o decoración.",
+  "etiquetas": [
+   "enredadera",
+   "selva"
+  ],
+  "tamano_px": [
+   282,
+   205
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/extras/vagoneta_oro.png",
+  "grupo": "Nivel 2 · extras generales",
+  "nombre": "Vagoneta con oro",
+  "descripcion": "Vagoneta minera llena de pepitas doradas.",
+  "uso": "Decoración del cañón o premio.",
+  "etiquetas": [
+   "vagoneta",
+   "oro"
+  ],
+  "tamano_px": [
+   229,
+   202
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/extras/cristales_azules.png",
+  "grupo": "Nivel 2 · extras generales",
+  "nombre": "Cristales azules",
+  "descripcion": "Racimo de cristales cian con rocas y hojas.",
+  "uso": "Decoración.",
+  "etiquetas": [
+   "cristal",
+   "decoración"
+  ],
+  "tamano_px": [
+   218,
+   260
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/extras/bandera_checkpoint.png",
+  "grupo": "Nivel 2 · extras generales",
+  "nombre": "Bandera de punto de control",
+  "descripcion": "Bandera roja con aro dorado en el suelo.",
+  "uso": "Checkpoint.",
+  "etiquetas": [
+   "checkpoint",
+   "bandera"
+  ],
+  "tamano_px": [
+   268,
+   253
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/extras/portal_piedra.png",
+  "grupo": "Nivel 2 · extras generales",
+  "nombre": "Portal de piedra",
+  "descripcion": "Arco de piedra con un vórtice azul y cristales.",
+  "uso": "Cambio de zona.",
+  "etiquetas": [
+   "portal"
+  ],
+  "tamano_px": [
+   276,
+   246
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/extras/teletransporte.png",
+  "grupo": "Nivel 2 · extras generales",
+  "nombre": "Teletransportador",
+  "descripcion": "Plataforma con columna de luz azul y anillos.",
+  "uso": "Cambio de zona.",
+  "etiquetas": [
+   "portal",
+   "luz"
+  ],
+  "tamano_px": [
+   253,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/extras/trampolin.png",
+  "grupo": "Nivel 2 · extras generales",
+  "nombre": "Trampolín",
+  "descripcion": "Resorte con plataforma amarilla y negra y flecha arriba.",
+  "uso": "Rampa que impulsa el salto.",
+  "etiquetas": [
+   "trampolín",
+   "salto"
+  ],
+  "tamano_px": [
+   201,
+   230
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/extras/cinta_transportadora.png",
+  "grupo": "Nivel 2 · extras generales",
+  "nombre": "Cinta transportadora",
+  "descripcion": "Cinta con flechas amarillas.",
+  "uso": "Empuja al héroe.",
+  "etiquetas": [
+   "cinta"
+  ],
+  "tamano_px": [
+   288,
+   170
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/extras/pinchos.png",
+  "grupo": "Nivel 2 · extras generales",
+  "nombre": "Pinchos",
+  "descripcion": "Cuatro pinchos metálicos sobre una base de madera.",
+  "uso": "Obstáculo bajo.",
+  "etiquetas": [
+   "trampa",
+   "pinchos"
+  ],
+  "tamano_px": [
+   281,
+   194
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/extras/sierra.png",
+  "grupo": "Nivel 2 · extras generales",
+  "nombre": "Sierra circular",
+  "descripcion": "Sierra con centro rojo sobre base metálica.",
+  "uso": "Obstáculo peligroso.",
+  "etiquetas": [
+   "trampa",
+   "sierra"
+  ],
+  "tamano_px": [
+   261,
+   220
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/extras/canon.png",
+  "grupo": "Nivel 2 · extras generales",
+  "nombre": "Cañón",
+  "descripcion": "Cañón negro con mecha encendida.",
+  "uso": "Dispara proyectiles.",
+  "etiquetas": [
+   "trampa",
+   "cañón"
+  ],
+  "tamano_px": [
+   271,
+   209
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/extras/bandera_meta.png",
+  "grupo": "Nivel 2 · extras generales",
+  "nombre": "Bandera de meta",
+  "descripcion": "Bandera de cuadros blanca y negra.",
+  "uso": "Final del recorrido.",
+  "etiquetas": [
+   "meta",
+   "bandera"
+  ],
+  "tamano_px": [
+   242,
+   241
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/extras/pergamino.png",
+  "grupo": "Nivel 2 · extras ninja",
+  "nombre": "Pergamino",
+  "descripcion": "Pergamino con cuerda y borla rojas.",
+  "uso": "Objeto coleccionable.",
+  "etiquetas": [
+   "ninja",
+   "pergamino"
+  ],
+  "tamano_px": [
+   255,
+   297
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/extras/cofre_oscuro_cerrado.png",
+  "grupo": "Nivel 2 · extras ninja",
+  "nombre": "Cofre oscuro cerrado",
+  "descripcion": "Cofre de madera oscura con remaches dorados y gema roja.",
+  "uso": "Premio.",
+  "etiquetas": [
+   "cofre",
+   "ninja"
+  ],
+  "tamano_px": [
+   265,
+   236
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/extras/cofre_oscuro_abierto.png",
+  "grupo": "Nivel 2 · extras ninja",
+  "nombre": "Cofre oscuro abierto",
+  "descripcion": "Cofre con monedas y gemas.",
+  "uso": "Premio abierto.",
+  "etiquetas": [
+   "cofre",
+   "ninja"
+  ],
+  "tamano_px": [
+   251,
+   307
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/extras/onigiri.png",
+  "grupo": "Nivel 2 · extras ninja",
+  "nombre": "Onigiri sonriente",
+  "descripcion": "Triángulo de arroz con alga y carita feliz.",
+  "uso": "Recuperar energía.",
+  "etiquetas": [
+   "comida",
+   "ninja"
+  ],
+  "tamano_px": [
+   262,
+   237
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/extras/tambor_taiko.png",
+  "grupo": "Nivel 2 · extras ninja",
+  "nombre": "Tambor taiko",
+  "descripcion": "Tambor rojo con cuerdas doradas y baquetas.",
+  "uso": "Decoración o ritmo.",
+  "etiquetas": [
+   "tambor",
+   "ninja"
+  ],
+  "tamano_px": [
+   268,
+   335
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/extras/piedra_agrietada.png",
+  "grupo": "Nivel 2 · extras ninja",
+  "nombre": "Piedra agrietada",
+  "descripcion": "Bloque de piedra con grietas y musgo.",
+  "uso": "Obstáculo rompible.",
+  "etiquetas": [
+   "piedra",
+   "obstáculo"
+  ],
+  "tamano_px": [
+   276,
+   308
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/extras/dragon_origami.png",
+  "grupo": "Nivel 2 · extras ninja",
+  "nombre": "Dragón de origami",
+  "descripcion": "Dragón rojo y dorado estilo papel plegado.",
+  "uso": "Enemigo o decoración.",
+  "etiquetas": [
+   "dragón",
+   "origami"
+  ],
+  "tamano_px": [
+   305,
+   327
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/extras/oni_garrote_guardia.png",
+  "grupo": "Nivel 2 · extras ninja",
+  "nombre": "Oni con garrote (guardia)",
+  "descripcion": "Ogro azul con cuernos dorados y garrote con púas, en guardia.",
+  "uso": "Enemigo fuerte.",
+  "etiquetas": [
+   "oni",
+   "enemigo"
+  ],
+  "tamano_px": [
+   276,
+   406
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/extras/oni_garrote_ataque.png",
+  "grupo": "Nivel 2 · extras ninja",
+  "nombre": "Oni con garrote (ataque)",
+  "descripcion": "El mismo oni alzando el garrote para golpear.",
+  "uso": "Pose de ataque del oni.",
+  "etiquetas": [
+   "oni",
+   "enemigo"
+  ],
+  "tamano_px": [
+   297,
+   424
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/nivel2/extras/bola_fuego.png",
+  "grupo": "Nivel 2 · extras ninja",
+  "nombre": "Bola de fuego",
+  "descripcion": "Remolino de fuego naranja y amarillo.",
+  "uso": "Proyectil o efecto.",
+  "etiquetas": [
+   "fuego",
+   "efecto"
+  ],
+  "tamano_px": [
+   244,
+   260
+  ],
+  "origen": "Generado con ChatGPT a partir de prompts del proyecto (2026)",
+  "usado_en": "engine/nivel2/surf.js"
+ },
+ {
+  "ruta": "assets/items-comunes/burbuja_cristal_azul.png",
+  "grupo": "Ítems comunes · coleccionables y poderes",
+  "nombre": "Burbuja de cristal azul",
+  "descripcion": "Esfera de cristal azul brillante con reflejos.",
+  "uso": "Burbuja genérica azul para cualquier juego de burbujas, vidas o energía.",
+  "etiquetas": [
+   "burbuja",
+   "azul",
+   "cristal"
+  ],
+  "tamano_px": [
+   256,
+   246
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "— (listos para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/items-comunes/gema_verde_diamante.png",
+  "grupo": "Ítems comunes · coleccionables y poderes",
+  "nombre": "Gema verde (diamante)",
+  "descripcion": "Esmeralda tallada en forma de diamante con destello.",
+  "uso": "Coleccionable, gema de puntos, recompensa.",
+  "etiquetas": [
+   "gema",
+   "verde",
+   "diamante",
+   "coleccionable"
+  ],
+  "tamano_px": [
+   256,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "— (listos para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/items-comunes/estrella_dorada.png",
+  "grupo": "Ítems comunes · coleccionables y poderes",
+  "nombre": "Estrella dorada",
+  "descripcion": "Estrella gruesa dorada con borde anaranjado.",
+  "uso": "Estrellas de nivel, puntos, recompensas, logros.",
+  "etiquetas": [
+   "estrella",
+   "dorado",
+   "recompensa"
+  ],
+  "tamano_px": [
+   256,
+   245
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "— (listos para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/items-comunes/cubo_amatista.png",
+  "grupo": "Ítems comunes · coleccionables y poderes",
+  "nombre": "Cubo de amatista",
+  "descripcion": "Gema hexagonal morada en forma de cubo con destello.",
+  "uso": "Coleccionable raro, gema especial.",
+  "etiquetas": [
+   "gema",
+   "morado",
+   "cubo",
+   "coleccionable"
+  ],
+  "tamano_px": [
+   216,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "— (listos para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/items-comunes/corazon_rojo.png",
+  "grupo": "Ítems comunes · coleccionables y poderes",
+  "nombre": "Corazón rojo",
+  "descripcion": "Corazón rojo brillante con reflejos.",
+  "uso": "Vidas, salud, recuperar corazones.",
+  "etiquetas": [
+   "corazón",
+   "vida",
+   "rojo",
+   "salud"
+  ],
+  "tamano_px": [
+   256,
+   217
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "— (listos para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/items-comunes/rayo_dorado.png",
+  "grupo": "Ítems comunes · coleccionables y poderes",
+  "nombre": "Rayo dorado",
+  "descripcion": "Rayo amarillo con borde naranja.",
+  "uso": "Poder de velocidad o energía, turbo, relámpago.",
+  "etiquetas": [
+   "rayo",
+   "energía",
+   "poder",
+   "dorado"
+  ],
+  "tamano_px": [
+   202,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "— (listos para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/items-comunes/pocion_azul.png",
+  "grupo": "Ítems comunes · coleccionables y poderes",
+  "nombre": "Poción azul",
+  "descripcion": "Frasco redondo de vidrio con líquido azul, burbujas y corcho.",
+  "uso": "Poción de maná, pista, ayuda temporal.",
+  "etiquetas": [
+   "poción",
+   "azul",
+   "maná",
+   "objeto"
+  ],
+  "tamano_px": [
+   189,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "— (listos para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/items-comunes/iman_rojo.png",
+  "grupo": "Ítems comunes · coleccionables y poderes",
+  "nombre": "Imán rojo",
+  "descripcion": "Imán en forma de herradura rojo con puntas plateadas.",
+  "uso": "Poder para atraer monedas o gemas.",
+  "etiquetas": [
+   "imán",
+   "rojo",
+   "poder",
+   "objeto"
+  ],
+  "tamano_px": [
+   250,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "— (listos para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/elementales/burbuja_agua.png",
+  "grupo": "Nivel 8 · burbujas elementales",
+  "nombre": "Burbuja de agua",
+  "descripcion": "Esfera de cristal azul con una ola de agua con espuma y gotas.",
+  "uso": "Color 0 del Mundo 8 (equipo de Sakura). Sirve como burbuja, ícono de agua o poder de agua.",
+  "etiquetas": [
+   "burbuja",
+   "agua",
+   "ola",
+   "azul",
+   "elemento"
+  ],
+  "tamano_px": [
+   256,
+   235
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/elementales/burbuja_cerezo.png",
+  "grupo": "Nivel 8 · burbujas elementales",
+  "nombre": "Burbuja de cerezo",
+  "descripcion": "Esfera rosa-violeta con una flor de cerezo abierta y pétalos flotando.",
+  "uso": "Color 1 del Mundo 8 (equipo de Sakura). Ícono de sakura / primavera.",
+  "etiquetas": [
+   "burbuja",
+   "cerezo",
+   "sakura",
+   "rosa",
+   "elemento"
+  ],
+  "tamano_px": [
+   256,
+   245
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/elementales/burbuja_bambu.png",
+  "grupo": "Nivel 8 · burbujas elementales",
+  "nombre": "Burbuja de bambú",
+  "descripcion": "Esfera de cristal verde con tallos de bambú y hojas.",
+  "uso": "Color 2 del Mundo 8 (equipo de Sakura). Ícono de naturaleza / bosque.",
+  "etiquetas": [
+   "burbuja",
+   "bambú",
+   "verde",
+   "bosque",
+   "elemento"
+  ],
+  "tamano_px": [
+   256,
+   236
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/elementales/burbuja_farolillo.png",
+  "grupo": "Nivel 8 · burbujas elementales",
+  "nombre": "Burbuja de farolillo",
+  "descripcion": "Esfera ámbar con un farolillo de papel rojo con flor de cerezo y pétalos.",
+  "uso": "Color 3 del Mundo 8 (equipo de Antarez). Ícono de festival / luz.",
+  "etiquetas": [
+   "burbuja",
+   "farolillo",
+   "festival",
+   "naranja",
+   "elemento"
+  ],
+  "tamano_px": [
+   256,
+   246
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/elementales/burbuja_shuriken.png",
+  "grupo": "Nivel 8 · burbujas elementales",
+  "nombre": "Burbuja de shuriken",
+  "descripcion": "Esfera violeta con un shuriken de acero en un remolino morado.",
+  "uso": "Color 5 del Mundo 8 (equipo de Antarez). Ícono ninja.",
+  "etiquetas": [
+   "burbuja",
+   "shuriken",
+   "ninja",
+   "morado",
+   "elemento"
+  ],
+  "tamano_px": [
+   256,
+   242
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/elementales/burbuja_fuego.png",
+  "grupo": "Nivel 8 · burbujas elementales",
+  "nombre": "Burbuja de fuego",
+  "descripcion": "Esfera roja con una gran llama amarilla y naranja.",
+  "uso": "Color 4 del Mundo 8 (equipo de Antarez). Ícono de fuego / poder de fuego.",
+  "etiquetas": [
+   "burbuja",
+   "fuego",
+   "llama",
+   "rojo",
+   "elemento"
+  ],
+  "tamano_px": [
+   256,
+   235
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/elementales/burbuja_bomba.png",
+  "grupo": "Nivel 8 · burbujas elementales",
+  "nombre": "Burbuja bomba",
+  "descripcion": "Esfera oscura violeta con una bomba negra de mecha encendida, chispa y humo.",
+  "uso": "Burbuja bomba del Mundo 8: revienta ella y las 6 vecinas. Sirve como ícono de bomba.",
+  "etiquetas": [
+   "burbuja",
+   "bomba",
+   "explosión",
+   "especial"
+  ],
+  "tamano_px": [
+   256,
+   233
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/elementales/burbuja_arcoiris.png",
+  "grupo": "Nivel 8 · burbujas elementales",
+  "nombre": "Burbuja arcoíris",
+  "descripcion": "Esfera brillante con un arcoíris, nubes y destellos.",
+  "uso": "Burbuja comodín del Mundo 8 (premio del Pergamino y del capullo). Ícono de comodín / premio.",
+  "etiquetas": [
+   "burbuja",
+   "arcoíris",
+   "comodín",
+   "especial"
+  ],
+  "tamano_px": [
+   256,
+   247
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/especiales/burbuja_capullo.png",
+  "grupo": "Nivel 8 · burbujas especiales",
+  "nombre": "Burbuja Capullo",
+  "descripcion": "Esfera de cristal rosa con un capullo de flor de cerezo cerrado y pétalos flotando.",
+  "uso": "Mundo 8: capullo que florece a los 4 tiros; si lo revientas antes regala una arcoíris.",
+  "etiquetas": [
+   "burbuja",
+   "capullo",
+   "cerezo",
+   "rosa"
+  ],
+  "tamano_px": [
+   256,
+   253
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/especiales/burbuja_capullo_floreciendo.png",
+  "grupo": "Nivel 8 · burbujas especiales",
+  "nombre": "Capullo floreciendo",
+  "descripcion": "Esfera de cristal ámbar con la flor de cerezo ya abierta, centro dorado y pétalos al aire.",
+  "uso": "Mundo 8: aviso de que el capullo está a punto de florecer.",
+  "etiquetas": [
+   "burbuja",
+   "flor",
+   "cerezo",
+   "aviso"
+  ],
+  "tamano_px": [
+   256,
+   253
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/especiales/burbuja_sombra.png",
+  "grupo": "Nivel 8 · burbujas especiales",
+  "nombre": "Burbuja Sombra",
+  "descripcion": "Esfera morada oscura con humo violeta en remolino y una gema negra en el centro.",
+  "uso": "Mundo 8: color oculto hasta que revienta una vecina o la ilumina una linterna.",
+  "etiquetas": [
+   "burbuja",
+   "sombra",
+   "misterio",
+   "morado"
+  ],
+  "tamano_px": [
+   256,
+   253
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/especiales/burbuja_humo_oni.png",
+  "grupo": "Nivel 8 · burbujas especiales",
+  "nombre": "Burbuja Humo del Oni",
+  "descripcion": "Esfera gris carbón con humo y llamas rojas dentro y dos cuernos de oni arriba.",
+  "uso": "Mundo 8: obstáculo sin color; se disuelve al reventar una vecina. Parte del jefe Oni.",
+  "etiquetas": [
+   "burbuja",
+   "oni",
+   "humo",
+   "peligro"
+  ],
+  "tamano_px": [
+   256,
+   253
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/especiales/burbuja_linterna.png",
+  "grupo": "Nivel 8 · burbujas especiales",
+  "nombre": "Burbuja Linterna",
+  "descripcion": "Esfera naranja con un farolillo de papel rojo con flores de cerezo encendido.",
+  "uso": "Mundo 8: al romperla ilumina las burbujas sombra cercanas.",
+  "etiquetas": [
+   "burbuja",
+   "linterna",
+   "farolillo",
+   "luz"
+  ],
+  "tamano_px": [
+   256,
+   254
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/especiales/burbuja_nudo_soga.png",
+  "grupo": "Nivel 8 · burbujas especiales",
+  "nombre": "Burbuja Nudo de Soga",
+  "descripcion": "Esfera verde con un nudo grueso de soga de cáñamo y pétalos al viento.",
+  "uso": "Mundo 8: ancla; al romperla cae lo que cuelga de ella.",
+  "etiquetas": [
+   "burbuja",
+   "soga",
+   "nudo",
+   "ancla"
+  ],
+  "tamano_px": [
+   256,
+   254
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/especiales/burbuja_espejo_bronce.png",
+  "grupo": "Nivel 8 · burbujas especiales",
+  "nombre": "Burbuja Espejo de Bronce",
+  "descripcion": "Disco de bronce pulido con remaches y ondas grabadas; no es de cristal.",
+  "uso": "Mundo 8: rebotador, el tiro rebota en él.",
+  "etiquetas": [
+   "espejo",
+   "bronce",
+   "rebote",
+   "metal"
+  ],
+  "tamano_px": [
+   256,
+   254
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/burbujas/especiales/burbuja_kunai_extra.png",
+  "grupo": "Nivel 8 · burbujas especiales",
+  "nombre": "Burbuja Kunai Extra",
+  "descripcion": "Esfera azul con dos kunai dorados cruzados y un remolino de energía.",
+  "uso": "Mundo 8: al romperla regala +1 tiro.",
+  "etiquetas": [
+   "burbuja",
+   "kunai",
+   "bonus",
+   "tiro extra"
+  ],
+  "tamano_px": [
+   256,
+   254
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/escenario/techo_bosque.png",
+  "grupo": "Nivel 8 · escenario por zona",
+  "nombre": "Techo del Bosque",
+  "descripcion": "Tronco de cerezo con corteza, flores rosas y dos cuerdas trenzadas colgando.",
+  "uso": "Techo de la zona 1 (se repite 6 veces en el ancho). Sirve de viga o dintel en cualquier nivel de bosque.",
+  "etiquetas": [
+   "techo",
+   "bosque",
+   "cerezo",
+   "viga"
+  ],
+  "tamano_px": [
+   300,
+   198
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/escenario/techo_mina.png",
+  "grupo": "Nivel 8 · escenario por zona",
+  "nombre": "Techo de la Mina",
+  "descripcion": "Viga de madera con refuerzos de hierro, cristales azules y morados y un farol colgando.",
+  "uso": "Techo de la zona 2.",
+  "etiquetas": [
+   "techo",
+   "mina",
+   "cristal",
+   "viga"
+  ],
+  "tamano_px": [
+   300,
+   205
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/escenario/techo_cielo.png",
+  "grupo": "Nivel 8 · escenario por zona",
+  "nombre": "Techo del Cielo",
+  "descripcion": "Banco de nubes blancas sobre piedra azul con cuerdas y bolas doradas.",
+  "uso": "Techo de la zona 3.",
+  "etiquetas": [
+   "techo",
+   "cielo",
+   "nube",
+   "viga"
+  ],
+  "tamano_px": [
+   300,
+   192
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/escenario/techo_noche.png",
+  "grupo": "Nivel 8 · escenario por zona",
+  "nombre": "Techo de la Noche",
+  "descripcion": "Barra negra lacada con detalles dorados, farolillos rojos, borlas y luces.",
+  "uso": "Techo de la zona 4.",
+  "etiquetas": [
+   "techo",
+   "noche",
+   "farolillo",
+   "festival"
+  ],
+  "tamano_px": [
+   300,
+   189
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/escenario/pared_bosque.png",
+  "grupo": "Nivel 8 · escenario por zona",
+  "nombre": "Pared del Bosque",
+  "descripcion": "Columna de bambú verde con anillos dorados y hojas.",
+  "uso": "Pared de la zona 1 (se apila en vertical).",
+  "etiquetas": [
+   "pared",
+   "bambú",
+   "bosque"
+  ],
+  "tamano_px": [
+   143,
+   300
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/escenario/pared_mina.png",
+  "grupo": "Nivel 8 · escenario por zona",
+  "nombre": "Pared de la Mina",
+  "descripcion": "Roca oscura con cristales azules y morados y vigas de madera con remaches.",
+  "uso": "Pared de la zona 2.",
+  "etiquetas": [
+   "pared",
+   "mina",
+   "cristal",
+   "roca"
+  ],
+  "tamano_px": [
+   118,
+   300
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/escenario/pared_cielo.png",
+  "grupo": "Nivel 8 · escenario por zona",
+  "nombre": "Pared del Cielo",
+  "descripcion": "Piedra azul con nubes blancas y vetas doradas de viento.",
+  "uso": "Pared de la zona 3.",
+  "etiquetas": [
+   "pared",
+   "cielo",
+   "nube"
+  ],
+  "tamano_px": [
+   124,
+   300
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/escenario/pared_noche.png",
+  "grupo": "Nivel 8 · escenario por zona",
+  "nombre": "Pared de la Noche",
+  "descripcion": "Pilar rojo lacado con flores de cerezo, soga dorada y un farol, base y capitel negros.",
+  "uso": "Pared de la zona 4.",
+  "etiquetas": [
+   "pared",
+   "noche",
+   "pilar",
+   "torii"
+  ],
+  "tamano_px": [
+   120,
+   300
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/efectos/efecto_revelado_sombra.png",
+  "grupo": "Nivel 8 · efectos",
+  "nombre": "Revelado de sombra",
+  "descripcion": "Nube de humo púrpura con pétalos rosas y destellos de colores.",
+  "uso": "Revelar algo oculto, desaparición de humo mágico.",
+  "etiquetas": [
+   "efecto",
+   "humo",
+   "revelar",
+   "morado"
+  ],
+  "tamano_px": [
+   375,
+   384
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/efectos/efecto_aro_linterna.png",
+  "grupo": "Nivel 8 · efectos",
+  "nombre": "Aro de luz",
+  "descripcion": "Anillo dorado luminoso con rayos y chispas.",
+  "uso": "Encender una luz, activar un objeto, onda de energía.",
+  "etiquetas": [
+   "efecto",
+   "luz",
+   "aro",
+   "dorado"
+  ],
+  "tamano_px": [
+   384,
+   377
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/efectos/efecto_cerradura_rota.png",
+  "grupo": "Nivel 8 · efectos",
+  "nombre": "Cerradura rota",
+  "descripcion": "Cerradura dorada que se rompe con grietas de energía y esquirlas.",
+  "uso": "Abrir candado o sello, romper una barrera.",
+  "etiquetas": [
+   "efecto",
+   "cerradura",
+   "sello",
+   "romper"
+  ],
+  "tamano_px": [
+   358,
+   384
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/efectos/efecto_estela_tiro.png",
+  "grupo": "Nivel 8 · efectos",
+  "nombre": "Estela de tiro",
+  "descripcion": "Cola de cometa azul con estrellas ninja (shuriken).",
+  "uso": "Rastro de un proyectil o ataque rápido.",
+  "etiquetas": [
+   "efecto",
+   "estela",
+   "shuriken",
+   "velocidad"
+  ],
+  "tamano_px": [
+   250,
+   384
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/efectos/efecto_chispa_rebote.png",
+  "grupo": "Nivel 8 · efectos",
+  "nombre": "Chispa de rebote",
+  "descripcion": "Abanico de chispas y cristales con el lado plano a la izquierda.",
+  "uso": "Impacto contra una pared (rotar 180° para la pared derecha).",
+  "etiquetas": [
+   "efecto",
+   "rebote",
+   "impacto",
+   "chispas"
+  ],
+  "tamano_px": [
+   329,
+   384
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/efectos/efecto_remolino_portal.png",
+  "grupo": "Nivel 8 · efectos",
+  "nombre": "Remolino de portal",
+  "descripcion": "Espiral turquesa y dorada con pétalos.",
+  "uso": "Portales, teletransporte, florecer, transformación.",
+  "etiquetas": [
+   "efecto",
+   "portal",
+   "remolino",
+   "pétalos"
+  ],
+  "tamano_px": [
+   382,
+   384
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/efectos/efecto_humo_oni.png",
+  "grupo": "Nivel 8 · efectos",
+  "nombre": "Humo del Oni",
+  "descripcion": "Nube negra rojiza con llamas, cuernos y ojos amarillos brillantes.",
+  "uso": "Explosión de humo o aparición de un enemigo.",
+  "etiquetas": [
+   "efecto",
+   "humo",
+   "oni",
+   "enemigo"
+  ],
+  "tamano_px": [
+   359,
+   384
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/efectos/efecto_golpe_techo.png",
+  "grupo": "Nivel 8 · efectos",
+  "nombre": "Golpe del techo",
+  "descripcion": "Explosión con rocas, polvo y destellos dorados.",
+  "uso": "Impacto fuerte, derrumbe, golpe contra el suelo o el techo.",
+  "etiquetas": [
+   "efecto",
+   "impacto",
+   "rocas",
+   "explosión"
+  ],
+  "tamano_px": [
+   345,
+   384
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/efectos/alternativa/efecto_revelado_sombra.png",
+  "grupo": "Nivel 8 · efectos (versión alternativa)",
+  "nombre": "Revelado de sombra (alt.)",
+  "descripcion": "Nube de humo púrpura con pétalos rosas y destellos de colores.",
+  "uso": "Revelar algo oculto, desaparición de humo mágico.",
+  "etiquetas": [
+   "efecto",
+   "humo",
+   "revelar",
+   "morado"
+  ],
+  "tamano_px": [
+   359,
+   384
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/efectos/alternativa/efecto_aro_linterna.png",
+  "grupo": "Nivel 8 · efectos (versión alternativa)",
+  "nombre": "Aro de luz (alt.)",
+  "descripcion": "Anillo dorado luminoso con rayos y chispas.",
+  "uso": "Encender una luz, activar un objeto, onda de energía.",
+  "etiquetas": [
+   "efecto",
+   "luz",
+   "aro",
+   "dorado"
+  ],
+  "tamano_px": [
+   339,
+   384
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/efectos/alternativa/efecto_cerradura_rota.png",
+  "grupo": "Nivel 8 · efectos (versión alternativa)",
+  "nombre": "Cerradura rota (alt.)",
+  "descripcion": "Cerradura dorada que se rompe con grietas de energía y esquirlas.",
+  "uso": "Abrir candado o sello, romper una barrera.",
+  "etiquetas": [
+   "efecto",
+   "cerradura",
+   "sello",
+   "romper"
+  ],
+  "tamano_px": [
+   375,
+   384
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/efectos/alternativa/efecto_estela_tiro.png",
+  "grupo": "Nivel 8 · efectos (versión alternativa)",
+  "nombre": "Estela de tiro (alt.)",
+  "descripcion": "Cola de cometa azul con estrellas ninja (shuriken).",
+  "uso": "Rastro de un proyectil o ataque rápido.",
+  "etiquetas": [
+   "efecto",
+   "estela",
+   "shuriken",
+   "velocidad"
+  ],
+  "tamano_px": [
+   329,
+   384
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/efectos/alternativa/efecto_chispa_rebote.png",
+  "grupo": "Nivel 8 · efectos (versión alternativa)",
+  "nombre": "Chispa de rebote (alt.)",
+  "descripcion": "Abanico de chispas y cristales con el lado plano a la izquierda.",
+  "uso": "Impacto contra una pared (rotar 180° para la pared derecha).",
+  "etiquetas": [
+   "efecto",
+   "rebote",
+   "impacto",
+   "chispas"
+  ],
+  "tamano_px": [
+   322,
+   384
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/efectos/alternativa/efecto_remolino_portal.png",
+  "grupo": "Nivel 8 · efectos (versión alternativa)",
+  "nombre": "Remolino de portal (alt.)",
+  "descripcion": "Espiral turquesa y dorada con pétalos.",
+  "uso": "Portales, teletransporte, florecer, transformación.",
+  "etiquetas": [
+   "efecto",
+   "portal",
+   "remolino",
+   "pétalos"
+  ],
+  "tamano_px": [
+   340,
+   384
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/efectos/alternativa/efecto_humo_oni.png",
+  "grupo": "Nivel 8 · efectos (versión alternativa)",
+  "nombre": "Humo del Oni (alt.)",
+  "descripcion": "Nube negra rojiza con llamas, cuernos y ojos amarillos brillantes.",
+  "uso": "Explosión de humo o aparición de un enemigo.",
+  "etiquetas": [
+   "efecto",
+   "humo",
+   "oni",
+   "enemigo"
+  ],
+  "tamano_px": [
+   377,
+   384
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/efectos/alternativa/efecto_golpe_techo.png",
+  "grupo": "Nivel 8 · efectos (versión alternativa)",
+  "nombre": "Golpe del techo (alt.)",
+  "descripcion": "Explosión con rocas, polvo y destellos dorados.",
+  "uso": "Impacto fuerte, derrumbe, golpe contra el suelo o el techo.",
+  "etiquetas": [
+   "efecto",
+   "impacto",
+   "rocas",
+   "explosión"
+  ],
+  "tamano_px": [
+   374,
+   384
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/interactivos/toldo_morado_cerezo.png",
+  "grupo": "Nivel 8 · objetos interactivos",
+  "nombre": "Toldo morado de cerezo",
+  "descripcion": "Toldo o almohadón de tela morada con flores de cerezo, varas doradas y borlas rojas.",
+  "uso": "Rebotador, trampolín, refugio o plataforma de tela.",
+  "etiquetas": [
+   "toldo",
+   "tela",
+   "rebote",
+   "cerezo"
+  ],
+  "tamano_px": [
+   256,
+   226
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/interactivos/aro_viento_azul.png",
+  "grupo": "Nivel 8 · objetos interactivos",
+  "nombre": "Aro de viento",
+  "descripcion": "Anillo de viento azul con nubes y hojas verdes girando.",
+  "uso": "Mundo 8: portal. El tiro entra por un aro y sale por su pareja (por parejas del mismo carácter en el mapa). Portal de entrada o salida, corriente de aire.",
+  "etiquetas": [
+   "aro",
+   "viento",
+   "portal",
+   "azul"
+  ],
+  "tamano_px": [
+   210,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/interactivos/orbe_cristal_azul.png",
+  "grupo": "Nivel 8 · objetos interactivos",
+  "nombre": "Orbe de cristal",
+  "descripcion": "Esfera de cristal azul facetada con soportes dorados a los lados.",
+  "uso": "Objeto mágico, coleccionable raro, generador de energía.",
+  "etiquetas": [
+   "orbe",
+   "cristal",
+   "mágico",
+   "azul"
+  ],
+  "tamano_px": [
+   256,
+   228
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/interactivos/pergamino_soga.png",
+  "grupo": "Nivel 8 · objetos interactivos",
+  "nombre": "Pergamino colgante",
+  "descripcion": "Pergamino con flor de cerezo y sellos rojos colgando de una soga con nudo y borla.",
+  "uso": "Pergamino que hay que soltar; objetivo o coleccionable.",
+  "etiquetas": [
+   "pergamino",
+   "soga",
+   "colgante",
+   "objetivo"
+  ],
+  "tamano_px": [
+   188,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/interactivos/humo_morado.png",
+  "grupo": "Nivel 8 · objetos interactivos",
+  "nombre": "Humo morado",
+  "descripcion": "Nube de humo morado denso en remolino.",
+  "uso": "Obstáculo de humo, efecto de misterio.",
+  "etiquetas": [
+   "humo",
+   "morado",
+   "obstáculo"
+  ],
+  "tamano_px": [
+   209,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/interactivos/nube_blanca.png",
+  "grupo": "Nivel 8 · objetos interactivos",
+  "nombre": "Nube blanca",
+  "descripcion": "Nube blanca esponjosa con espirales y burbujas.",
+  "uso": "Decoración de cielo, plataforma de nube, ambiente.",
+  "etiquetas": [
+   "nube",
+   "cielo",
+   "ambiente"
+  ],
+  "tamano_px": [
+   252,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/interactivos/aro_shuriken.png",
+  "grupo": "Nivel 8 · objetos interactivos",
+  "nombre": "Aro de shuriken",
+  "descripcion": "Aro de cuerda con cuatro puntas de shuriken y borlas rojas.",
+  "uso": "Obstáculo giratorio, arma, marco de peligro.",
+  "etiquetas": [
+   "aro",
+   "shuriken",
+   "peligro",
+   "arma"
+  ],
+  "tamano_px": [
+   256,
+   250
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/interactivos/shuriken_cuerda_agua.png",
+  "grupo": "Nivel 8 · objetos interactivos",
+  "nombre": "Shuriken con cuerda y agua",
+  "descripcion": "Shuriken morado atado a una cuerda trenzada, envuelto en una ola de agua.",
+  "uso": "Gancho, látigo ninja o poder de agua.",
+  "etiquetas": [
+   "shuriken",
+   "cuerda",
+   "agua",
+   "gancho"
+  ],
+  "tamano_px": [
+   244,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/interactivos/corte_petalos_morado.png",
+  "grupo": "Nivel 8 · objetos interactivos",
+  "nombre": "Tajo de pétalos",
+  "descripcion": "Tajo morado con pétalos de cerezo.",
+  "uso": "Efecto de ataque cortante.",
+  "etiquetas": [
+   "tajo",
+   "pétalos",
+   "ataque",
+   "morado"
+  ],
+  "tamano_px": [
+   256,
+   250
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/interactivos/tornado_agua.png",
+  "grupo": "Nivel 8 · objetos interactivos",
+  "nombre": "Tornado de agua",
+  "descripcion": "Torbellino de agua azul con burbujas y espuma.",
+  "uso": "Poder de agua, obstáculo o evento de clima.",
+  "etiquetas": [
+   "tornado",
+   "agua",
+   "poder",
+   "azul"
+  ],
+  "tamano_px": [
+   211,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/obstaculos/sello_numerado_intacto.png",
+  "grupo": "Nivel 8 · obstáculos, portales y jefe",
+  "nombre": "Sello numerado (con 2×3)",
+  "descripcion": "Sello de piedra con musgo, cuerda trenzada, remaches, campanilla y moño rosa; la placa trae grabado 2×3.",
+  "uso": "Referencia/arte final del sello con el número 2×3. Para otros números usa la versión sin número.",
+  "etiquetas": [
+   "sello",
+   "piedra",
+   "multiplicación",
+   "2x3"
+  ],
+  "tamano_px": [
+   245,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/obstaculos/sello_numerado_intacto_sin_numero.png",
+  "grupo": "Nivel 8 · obstáculos, portales y jefe",
+  "nombre": "Sello numerado (placa en blanco)",
+  "descripcion": "El mismo sello con la placa limpia: el juego escribe encima el número (2×3, 2×4, 3×3, 2×5…).",
+  "uso": "Mundo 8: sello numerado; solo se rompe con un combo del tamaño exacto.",
+  "etiquetas": [
+   "sello",
+   "piedra",
+   "placa",
+   "multiplicación"
+  ],
+  "tamano_px": [
+   245,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/obstaculos/sello_numerado_agrietado.png",
+  "grupo": "Nivel 8 · obstáculos, portales y jefe",
+  "nombre": "Sello numerado agrietado (con 2×3)",
+  "descripcion": "Sello con grietas doradas brillantes y esquirlas, número 2×3 partido.",
+  "uso": "Referencia del estado dañado.",
+  "etiquetas": [
+   "sello",
+   "grietas",
+   "daño"
+  ],
+  "tamano_px": [
+   243,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/obstaculos/sello_numerado_agrietado_sin_numero.png",
+  "grupo": "Nivel 8 · obstáculos, portales y jefe",
+  "nombre": "Sello agrietado (sin número)",
+  "descripcion": "Sello con grietas doradas, sin número grabado.",
+  "uso": "Mundo 8: destello cuando un combo no tiene el tamaño pedido. También sirve de estado dañado en cualquier nivel.",
+  "etiquetas": [
+   "sello",
+   "grietas",
+   "error",
+   "daño"
+  ],
+  "tamano_px": [
+   243,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/obstaculos/sello_numerado_liberado.png",
+  "grupo": "Nivel 8 · obstáculos, portales y jefe",
+  "nombre": "Sello liberado (con 2×3)",
+  "descripcion": "Sello estallando en pedazos con remolinos de energía dorada; se lee 2× partido.",
+  "uso": "Referencia de la rotura.",
+  "etiquetas": [
+   "sello",
+   "romper",
+   "explosión"
+  ],
+  "tamano_px": [
+   310,
+   320
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/obstaculos/sello_numerado_liberado_sin_numero.png",
+  "grupo": "Nivel 8 · obstáculos, portales y jefe",
+  "nombre": "Sello liberado (sin número)",
+  "descripcion": "Sello estallando en pedazos con remolinos de energía dorada.",
+  "uso": "Mundo 8: animación al romperse un sello numerado. Sirve para romper cualquier bloque de piedra.",
+  "etiquetas": [
+   "sello",
+   "romper",
+   "explosión",
+   "energía"
+  ],
+  "tamano_px": [
+   310,
+   320
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/obstaculos/aro_viento_dorado.png",
+  "grupo": "Nivel 8 · obstáculos, portales y jefe",
+  "nombre": "Aro de viento dorado",
+  "descripcion": "Anillo de energía dorada en espiral con nubes blancas de estilo japonés.",
+  "uso": "Mundo 8: portal (pareja `f`). Sirve de portal, aro de poder o marco.",
+  "etiquetas": [
+   "aro",
+   "portal",
+   "dorado",
+   "viento"
+  ],
+  "tamano_px": [
+   320,
+   316
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/obstaculos/aro_viento_azul_energia.png",
+  "grupo": "Nivel 8 · obstáculos, portales y jefe",
+  "nombre": "Aro de viento azul",
+  "descripcion": "Anillo de energía azul y dorada en espiral.",
+  "uso": "Mundo 8: portal (pareja `e`). Sirve de portal o aro de poder.",
+  "etiquetas": [
+   "aro",
+   "portal",
+   "azul",
+   "viento"
+  ],
+  "tamano_px": [
+   320,
+   309
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/obstaculos/mascara_oni_intacta.png",
+  "grupo": "Nivel 8 · obstáculos, portales y jefe",
+  "nombre": "Máscara del Oni",
+  "descripcion": "Máscara roja de oni con cuernos dorados, colmillos, ojos amarillos y borlas con campanillas.",
+  "uso": "Mundo 8 (8-9): jefe final. La máscara se dibuja detrás de las burbujas; sus gemas débiles son burbujas elementales. Sirve de jefe o enemigo en cualquier nivel.",
+  "etiquetas": [
+   "oni",
+   "máscara",
+   "jefe",
+   "enemigo"
+  ],
+  "tamano_px": [
+   180,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/obstaculos/mascara_oni_herida.png",
+  "grupo": "Nivel 8 · obstáculos, portales y jefe",
+  "nombre": "Máscara del Oni herida",
+  "descripcion": "La máscara con una grieta, un cuerno astillado y la mitad derecha dañada.",
+  "uso": "Mundo 8 (8-9): la máscara del jefe cuando ya recibió la mitad del daño.",
+  "etiquetas": [
+   "oni",
+   "máscara",
+   "jefe",
+   "herido"
+  ],
+  "tamano_px": [
+   174,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/interfaz/banda_tirachinas.png",
+  "grupo": "Nivel 8 · interfaz y móvil",
+  "nombre": "Tirachinas",
+  "descripcion": "Honda de madera con cintas rojas y banda elástica dorada brillante.",
+  "uso": "Mundo 8: ícono del tutorial de apuntar arrastrando hacia atrás.",
+  "etiquetas": [
+   "tirachinas",
+   "apuntar",
+   "tutorial",
+   "honda"
+  ],
+  "tamano_px": [
+   230,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/interfaz/mira_aterrizaje.png",
+  "grupo": "Nivel 8 · interfaz y móvil",
+  "nombre": "Mira de aterrizaje",
+  "descripcion": "Retícula rosa y dorada con anillo doble, cuatro puntas y centro brillante.",
+  "uso": "Mundo 8: marca dónde se pegará la burbuja. Sirve de mira en cualquier juego.",
+  "etiquetas": [
+   "mira",
+   "retícula",
+   "apuntar"
+  ],
+  "tamano_px": [
+   252,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/interfaz/boton_cambiar.png",
+  "grupo": "Nivel 8 · interfaz y móvil",
+  "nombre": "Botón cambiar",
+  "descripcion": "Botón redondo con borde dorado, vórtice morado, flechas azul y amarilla en círculo y flores de cerezo.",
+  "uso": "Mundo 8: intercambiar la burbuja actual con la siguiente. Sirve de botón de cambio/recarga.",
+  "etiquetas": [
+   "botón",
+   "cambiar",
+   "intercambiar",
+   "flechas"
+  ],
+  "tamano_px": [
+   255,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/interfaz/medalla_mision.png",
+  "grupo": "Nivel 8 · interfaz y móvil",
+  "nombre": "Medalla de misión",
+  "descripcion": "Medalla dorada con estrella central, laureles y listón rojo con flor de cerezo.",
+  "uso": "Mundo 8: marca una misión cumplida. Sirve de logro o premio.",
+  "etiquetas": [
+   "medalla",
+   "logro",
+   "misión",
+   "estrella"
+  ],
+  "tamano_px": [
+   203,
+   256
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/interfaz/barrera_peligro.png",
+  "grupo": "Nivel 8 · interfaz y móvil",
+  "nombre": "Barrera de peligro",
+  "descripcion": "Barrera con luces rojas, panel de energía roja y base de franjas amarillas y negras.",
+  "uso": "Mundo 8: aviso cuando las burbujas se acercan a la línea roja. Sirve de aviso de peligro.",
+  "etiquetas": [
+   "barrera",
+   "peligro",
+   "aviso",
+   "rojo"
+  ],
+  "tamano_px": [
+   256,
+   194
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/interfaz/brujula_viento.png",
+  "grupo": "Nivel 8 · interfaz y móvil",
+  "nombre": "Brújula de viento",
+  "descripcion": "Brújula de bronce con aguja azul y plata, rodeada de agua y hojas.",
+  "uso": "Para mostrar la dirección del viento que desvía el tiro (mecánica pendiente) o como objeto/coleccionable.",
+  "etiquetas": [
+   "brújula",
+   "viento",
+   "dirección"
+  ],
+  "tamano_px": [
+   256,
+   250
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/interfaz/marco_vida_oni.png",
+  "grupo": "Nivel 8 · interfaz y móvil",
+  "nombre": "Marco de vida del Oni",
+  "descripcion": "Cabeza de oni con flores de cerezo junto a una barra roja con marco dorado.",
+  "uso": "Mundo 8 (8-9): ícono de la meta «Derrota al Oni» con su barra de progreso. Sirve de barra de vida de cualquier jefe.",
+  "etiquetas": [
+   "barra de vida",
+   "jefe",
+   "oni",
+   "interfaz"
+  ],
+  "tamano_px": [
+   248,
+   150
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ },
+ {
+  "ruta": "assets/nivel8/interfaz/cartel_nivel.png",
+  "grupo": "Nivel 8 · interfaz y móvil",
+  "nombre": "Cartel de nivel (1-1)",
+  "descripcion": "Cartel de troncos con cuerdas, pergamino con «1-1», flores de cerezo y listón rojo.",
+  "uso": "Referencia del cartel con número.",
+  "etiquetas": [
+   "cartel",
+   "nivel",
+   "pergamino"
+  ],
+  "tamano_px": [
+   222,
+   253
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "sin usar todavía (listo para cualquier nivel)"
+ },
+ {
+  "ruta": "assets/nivel8/interfaz/cartel_nivel_sin_numero.png",
+  "grupo": "Nivel 8 · interfaz y móvil",
+  "nombre": "Cartel de nivel (en blanco)",
+  "descripcion": "El mismo cartel con el pergamino en blanco para escribir encima el nombre o número.",
+  "uso": "Mundo 8: encabezado de la ficha de cada subnivel. Sirve de cartel para cualquier título.",
+  "etiquetas": [
+   "cartel",
+   "nivel",
+   "pergamino",
+   "título"
+  ],
+  "tamano_px": [
+   222,
+   253
+  ],
+  "origen": "Generado con ChatGPT a partir de los prompts del proyecto (2026)",
+  "usado_en": "nivel8.html"
+ }
+]

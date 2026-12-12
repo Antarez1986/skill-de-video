@@ -1,0 +1,1066 @@
+{
+ "_leeme": "Metadatos de los 56 sprites del Mundo 10. \"ruta\" es relativa a la carpeta_base. usado_en se actualiza cuando un nivel los conecta.",
+ "sprites": [
+  {
+   "ruta": "gemas/gema_roja_rubi.png",
+   "grupo": "Mundo 10 · gemas",
+   "nombre": "Gema roja (rubí facetado)",
+   "descripcion": "Gema roja facetada con reflejos naranjas y contorno azul marino grueso, silueta hexagonal irregular.",
+   "uso": "Gema cortable con número encima en Corta y Gana; sirve como gema normal o ficha de color en cualquier nivel.",
+   "etiquetas": [
+    "gema",
+    "rojo",
+    "rubi",
+    "facetada"
+   ],
+   "tamano_px": [
+    406,
+    426
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 1 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "gemas/gema_cristal_azul.png",
+   "grupo": "Mundo 10 · gemas",
+   "nombre": "Racimo de cristal azul",
+   "descripcion": "Grupo de tres cristales de cuarzo azul claro en punta, con brillos blancos y base ancha.",
+   "uso": "Gema de zona fría (Monte Helado) o recompensa de hielo.",
+   "etiquetas": [
+    "gema",
+    "cristal",
+    "azul",
+    "hielo",
+    "cuarzo"
+   ],
+   "tamano_px": [
+    349,
+    411
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 1 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "gemas/gema_verde_esmeralda.png",
+   "grupo": "Mundo 10 · gemas",
+   "nombre": "Gema verde (esmeralda)",
+   "descripcion": "Esmeralda verde brillante de forma romboidal con facetas claras y oscuras.",
+   "uso": "Gema cortable normal; color verde para variar la oleada.",
+   "etiquetas": [
+    "gema",
+    "verde",
+    "esmeralda",
+    "facetada"
+   ],
+   "tamano_px": [
+    379,
+    392
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 1 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "gemas/gema_ambar_topacio.png",
+   "grupo": "Mundo 10 · gemas",
+   "nombre": "Gema ámbar (topacio)",
+   "descripcion": "Topacio amarillo-anaranjado con facetas simétricas y borde más oscuro.",
+   "uso": "Gema cortable normal; color cálido para zonas de fuego y festival.",
+   "etiquetas": [
+    "gema",
+    "ambar",
+    "topacio",
+    "amarilla",
+    "naranja"
+   ],
+   "tamano_px": [
+    367,
+    394
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 1 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "gemas/gema_morada_amatista.png",
+   "grupo": "Mundo 10 · gemas",
+   "nombre": "Gema morada (amatista)",
+   "descripcion": "Amatista alargada con facetas violetas y un gran brillo blanco en la cara superior.",
+   "uso": "Gema cortable normal; color morado para zonas nocturnas.",
+   "etiquetas": [
+    "gema",
+    "morada",
+    "amatista",
+    "violeta"
+   ],
+   "tamano_px": [
+    362,
+    430
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 1 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "gemas/orbe_misterioso.png",
+   "grupo": "Mundo 10 · gemas",
+   "nombre": "Orbe misterioso (?)",
+   "descripcion": "Esfera azul-violeta con destellos dorados y un signo de interrogación amarillo grande, marco dorado.",
+   "uso": "Gema sorpresa: al cortarla da un premio al azar (poder o puntos). Sirve también para retos de \"caja misteriosa\".",
+   "etiquetas": [
+    "orbe",
+    "misterio",
+    "sorpresa",
+    "interrogante",
+    "azar"
+   ],
+   "tamano_px": [
+    386,
+    381
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 1 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "gemas/gema_estrella_dorada.png",
+   "grupo": "Mundo 10 · gemas",
+   "nombre": "Gema estrella dorada",
+   "descripcion": "Estrella de cinco puntas dorada y anaranjada con facetas, contorno azul marino.",
+   "uso": "Gema de bonus, estrellas de nivel, recompensas de racha.",
+   "etiquetas": [
+    "gema",
+    "estrella",
+    "dorada",
+    "bonus"
+   ],
+   "tamano_px": [
+    385,
+    395
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 1 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "gemas/gema_arcoiris.png",
+   "grupo": "Mundo 10 · gemas",
+   "nombre": "Gema arcoíris",
+   "descripcion": "Gema facetada con degradado de rojo, amarillo, verde, azul y morado.",
+   "uso": "Gema especial o comodín; premio de combo alto.",
+   "etiquetas": [
+    "gema",
+    "arcoiris",
+    "comodin",
+    "prisma"
+   ],
+   "tamano_px": [
+    380,
+    426
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 1 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "obstaculos/bomba_calavera.png",
+   "grupo": "Mundo 10 · bombas",
+   "nombre": "Bomba con calavera",
+   "descripcion": "Bomba negra clásica con calavera blanca de ojos enojados y mecha encendida con chispa.",
+   "uso": "Bomba estándar de Corta y Gana (quita una vida). Peligro básico para cualquier nivel.",
+   "etiquetas": [
+    "bomba",
+    "calavera",
+    "mecha",
+    "peligro"
+   ],
+   "tamano_px": [
+    405,
+    477
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 2 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "obstaculos/bomba_humo.png",
+   "grupo": "Mundo 10 · bombas",
+   "nombre": "Bomba de humo",
+   "descripcion": "Bomba morada con espiral y nubes de humo violeta alrededor de la mecha.",
+   "uso": "Bomba de la zona nocturna: al cortarla suelta una nube que tapa parte de la pantalla.",
+   "etiquetas": [
+    "bomba",
+    "humo",
+    "morada",
+    "espiral"
+   ],
+   "tamano_px": [
+    422,
+    485
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 2 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "obstaculos/bomba_hielo.png",
+   "grupo": "Mundo 10 · bombas",
+   "nombre": "Bomba de hielo",
+   "descripcion": "Bomba azul con copo de nieve rodeada de cristales de hielo.",
+   "uso": "Bomba del Monte Helado: quita una vida y congela la pantalla un momento.",
+   "etiquetas": [
+    "bomba",
+    "hielo",
+    "copo",
+    "nieve",
+    "frio"
+   ],
+   "tamano_px": [
+    390,
+    476
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 2 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "obstaculos/bomba_lava.png",
+   "grupo": "Mundo 10 · bombas",
+   "nombre": "Bomba de lava",
+   "descripcion": "Bomba de roca volcánica agrietada con lava naranja y fragmentos de roca saliendo.",
+   "uso": "Bomba del Volcán de Fuego, más peligrosa.",
+   "etiquetas": [
+    "bomba",
+    "lava",
+    "volcan",
+    "roca",
+    "fuego"
+   ],
+   "tamano_px": [
+    380,
+    493
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 2 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "obstaculos/bomba_rayo.png",
+   "grupo": "Mundo 10 · bombas",
+   "nombre": "Bomba relámpago",
+   "descripcion": "Bomba oscura con rayo amarillo y chispas eléctricas azules alrededor.",
+   "uso": "Bomba de tormenta (Cielo de tormenta, jefe Raijin).",
+   "etiquetas": [
+    "bomba",
+    "rayo",
+    "electrica",
+    "tormenta"
+   ],
+   "tamano_px": [
+    406,
+    510
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 2 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "obstaculos/bomba_escudo.png",
+   "grupo": "Mundo 10 · bombas",
+   "nombre": "Bomba burbuja con escudo",
+   "descripcion": "Bomba azul dentro de una burbuja de cristal con un escudo azul en el centro.",
+   "uso": "Bomba protegida: idea de bomba que necesita dos cortes o un poder para romper la burbuja.",
+   "etiquetas": [
+    "bomba",
+    "escudo",
+    "burbuja",
+    "proteccion"
+   ],
+   "tamano_px": [
+    397,
+    412
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 2 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "obstaculos/bomba_reloj.png",
+   "grupo": "Mundo 10 · bombas",
+   "nombre": "Bomba de reloj",
+   "descripcion": "Bomba con reloj analógico dorado y anillos de movimiento alrededor.",
+   "uso": "Bomba con cuenta atrás: idea para retos contra el tiempo.",
+   "etiquetas": [
+    "bomba",
+    "reloj",
+    "tiempo",
+    "cuenta",
+    "atras"
+   ],
+   "tamano_px": [
+    394,
+    437
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 2 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "obstaculos/bomba_toxica.png",
+   "grupo": "Mundo 10 · bombas",
+   "nombre": "Bomba tóxica",
+   "descripcion": "Bomba negra con calavera-máscara verde y nubes de gas verde.",
+   "uso": "Bomba de veneno: idea de peligro que deja efecto persistente.",
+   "etiquetas": [
+    "bomba",
+    "toxica",
+    "verde",
+    "veneno",
+    "gas"
+   ],
+   "tamano_px": [
+    386,
+    456
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 2 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "jefes/jefe_cerezo_samurai.png",
+   "grupo": "Mundo 10 · jefes",
+   "nombre": "Guardián del cerezo (samurái)",
+   "descripcion": "Guerrero con sombrero cónico, máscara blanca de ojos rosados, kimono carmesí, katana y rama de cerezo en flor.",
+   "uso": "Jefe de la zona del Huerto del Dojo. Puede coincidir en personaje con el Cerezo Guardián de assets/nivel3: revisar antes de duplicar.",
+   "etiquetas": [
+    "jefe",
+    "cerezo",
+    "samurai",
+    "sakura",
+    "katana"
+   ],
+   "tamano_px": [
+    395,
+    488
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 3 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "jefes/jefe_farolillo_embrujado.png",
+   "grupo": "Mundo 10 · jefes",
+   "nombre": "Farolillo embrujado",
+   "descripcion": "Farol de papel con cara de calabaza enojada, sombrero de ladrillo y llamas moradas con manos de madera.",
+   "uso": "Jefe del Mercado Nocturno. Puede coincidir con el Farolillo Furioso de nivel3.",
+   "etiquetas": [
+    "jefe",
+    "farolillo",
+    "farol",
+    "fantasma",
+    "morado"
+   ],
+   "tamano_px": [
+    394,
+    498
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 3 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "jefes/jefe_golem_hielo.png",
+   "grupo": "Mundo 10 · jefes",
+   "nombre": "Gólem de hielo",
+   "descripcion": "Gigante de cristales de hielo azul con copo de nieve en el pecho y ojos celestes.",
+   "uso": "Jefe del Monte Helado. Puede coincidir con el Gólem de Hielo de nivel3.",
+   "etiquetas": [
+    "jefe",
+    "golem",
+    "hielo",
+    "cristal"
+   ],
+   "tamano_px": [
+    374,
+    491
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 3 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "jefes/jefe_dragon_fuego.png",
+   "grupo": "Mundo 10 · jefes",
+   "nombre": "Dragón de fuego",
+   "descripcion": "Dragón rojo y dorado enroscado, rodeado de llamas y echando fuego.",
+   "uso": "Jefe del Volcán de Fuego. Puede coincidir con el Dragón de Brasas de nivel3.",
+   "etiquetas": [
+    "jefe",
+    "dragon",
+    "fuego",
+    "llamas"
+   ],
+   "tamano_px": [
+    378,
+    499
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 3 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "jefes/jefe_raijin_trueno.png",
+   "grupo": "Mundo 10 · jefes",
+   "nombre": "Raijin (dios del trueno)",
+   "descripcion": "Ser azul con melena plateada, cuernos dorados y rayos eléctricos alrededor, puños cerrados.",
+   "uso": "Jefe final de tormenta. Puede coincidir con Raijin de nivel3.",
+   "etiquetas": [
+    "jefe",
+    "raijin",
+    "trueno",
+    "rayo",
+    "oni"
+   ],
+   "tamano_px": [
+    420,
+    488
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 3 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "jefes/jefe_ninja_sombra.png",
+   "grupo": "Mundo 10 · jefes",
+   "nombre": "Ninja de la sombra",
+   "descripcion": "Ninja con sombrero cónico dorado, ropa negra con detalles dorados, bufanda morada, ojos violeta y un shuriken grande.",
+   "uso": "Jefe o rival ninja oscuro. Nuevo: no estaba entre los guardianes anteriores.",
+   "etiquetas": [
+    "jefe",
+    "ninja",
+    "sombra",
+    "morado",
+    "shuriken",
+    "rival"
+   ],
+   "tamano_px": [
+    370,
+    502
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 3 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "jefes/jefe_kitsune_nueve_colas.png",
+   "grupo": "Mundo 10 · jefes",
+   "nombre": "Kitsune de nueve colas",
+   "descripcion": "Zorro blanco con marcas rojas, nueve colas, cascabel dorado y llamas espirituales azules y moradas.",
+   "uso": "Jefe o mascota espiritual. Nuevo.",
+   "etiquetas": [
+    "jefe",
+    "kitsune",
+    "zorro",
+    "nueve",
+    "colas",
+    "espiritu"
+   ],
+   "tamano_px": [
+    390,
+    486
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 3 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "jefes/jefe_golem_musgo.png",
+   "grupo": "Mundo 10 · jefes",
+   "nombre": "Gólem de piedra con musgo",
+   "descripcion": "Gigante de piedra tallada con espirales, cubierto de musgo y hojas, ojos verdes brillantes.",
+   "uso": "Jefe de bosque o bambuzal. Nuevo.",
+   "etiquetas": [
+    "jefe",
+    "golem",
+    "piedra",
+    "musgo",
+    "bosque"
+   ],
+   "tamano_px": [
+    391,
+    474
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 3 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "poderes/poder_reloj_arena_dorado.png",
+   "grupo": "Mundo 10 · poderes",
+   "nombre": "Poder: reloj de arena dorado",
+   "descripcion": "Reloj de arena de madera y oro con arena amarilla y anillos de luz dorada.",
+   "uso": "Poder de tiempo lento (ya usado en Corta y Gana).",
+   "etiquetas": [
+    "poder",
+    "reloj",
+    "arena",
+    "tiempo",
+    "lento"
+   ],
+   "tamano_px": [
+    377,
+    459
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 4 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "poderes/poder_estrella_2x.png",
+   "grupo": "Mundo 10 · poderes",
+   "nombre": "Poder: puntos dobles 2X",
+   "descripcion": "Estrella dorada con letras 2X y cintas azules.",
+   "uso": "Poder de puntos dobles (usado en Corta y Gana).",
+   "etiquetas": [
+    "poder",
+    "doble",
+    "puntos",
+    "2x",
+    "estrella"
+   ],
+   "tamano_px": [
+    415,
+    437
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 4 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "poderes/poder_escudo_shuriken.png",
+   "grupo": "Mundo 10 · poderes",
+   "nombre": "Poder: escudo con shuriken",
+   "descripcion": "Escudo azul y plata con shuriken gris y remolinos de aire azul.",
+   "uso": "Poder de escudo que absorbe un error o una bomba.",
+   "etiquetas": [
+    "poder",
+    "escudo",
+    "shuriken",
+    "proteccion"
+   ],
+   "tamano_px": [
+    392,
+    426
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 4 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "poderes/poder_corazon_vida.png",
+   "grupo": "Mundo 10 · poderes",
+   "nombre": "Poder: corazón de vida",
+   "descripcion": "Corazón rojo con cruz blanca y corazones rosados flotando.",
+   "uso": "Poder que devuelve una vida.",
+   "etiquetas": [
+    "poder",
+    "corazon",
+    "vida",
+    "curar"
+   ],
+   "tamano_px": [
+    340,
+    391
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 4 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "poderes/poder_rayo_azul.png",
+   "grupo": "Mundo 10 · poderes",
+   "nombre": "Poder: rayo de energía",
+   "descripcion": "Rayo amarillo con descargas eléctricas azules alrededor.",
+   "uso": "Poder de ráfaga o energía.",
+   "etiquetas": [
+    "poder",
+    "rayo",
+    "energia",
+    "electrico"
+   ],
+   "tamano_px": [
+    385,
+    438
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 4 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "poderes/poder_iman_rojo.png",
+   "grupo": "Mundo 10 · poderes",
+   "nombre": "Poder: imán",
+   "descripcion": "Imán rojo y plata en herradura con remolinos de viento azul.",
+   "uso": "Poder de imán: atrae la gema correcta (usado en Corta y Gana).",
+   "etiquetas": [
+    "poder",
+    "iman",
+    "atraer"
+   ],
+   "tamano_px": [
+    409,
+    415
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 4 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "poderes/poder_diamante_aura.png",
+   "grupo": "Mundo 10 · poderes",
+   "nombre": "Poder: diamante con aura",
+   "descripcion": "Diamante azul brillante con aura de remolinos y destellos celestes.",
+   "uso": "Poder de visión: resalta la respuesta o da gemas extra.",
+   "etiquetas": [
+    "poder",
+    "diamante",
+    "azul",
+    "aura",
+    "vision"
+   ],
+   "tamano_px": [
+    378,
+    394
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 4 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "poderes/poder_corona_dorada.png",
+   "grupo": "Mundo 10 · poderes",
+   "nombre": "Poder: corona dorada",
+   "descripcion": "Corona de oro con rubí rojo y brillos dorados girando.",
+   "uso": "Poder o premio de rey: racha máxima, invencibilidad corta.",
+   "etiquetas": [
+    "poder",
+    "corona",
+    "dorada",
+    "rey"
+   ],
+   "tamano_px": [
+    376,
+    431
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 4 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "poderes/poder_v2_escudo_dorado.png",
+   "grupo": "Mundo 10 · poderes",
+   "nombre": "Escudo dorado con shuriken (versión 2)",
+   "descripcion": "Escudo oscuro con marco dorado y un shuriken dorado en el centro, sin aura.",
+   "uso": "Versión sólida del escudo para HUD o inventario.",
+   "etiquetas": [
+    "escudo",
+    "dorado",
+    "shuriken",
+    "hud"
+   ],
+   "tamano_px": [
+    390,
+    423
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 5 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "poderes/poder_v2_corazon_nubes.png",
+   "grupo": "Mundo 10 · poderes",
+   "nombre": "Corazón rojo con nubes (versión 2)",
+   "descripcion": "Corazón rojo brillante con marco dorado y remolinos de nube tallados.",
+   "uso": "Icono de vida para HUD o inventario.",
+   "etiquetas": [
+    "corazon",
+    "vida",
+    "nubes",
+    "hud"
+   ],
+   "tamano_px": [
+    389,
+    348
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 5 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "poderes/poder_v2_reloj_arena_azul.png",
+   "grupo": "Mundo 10 · poderes",
+   "nombre": "Reloj de arena azul con borlas (versión 2)",
+   "descripcion": "Reloj de arena de madera con arena azul y borlas rojas.",
+   "uso": "Icono de tiempo lento para HUD.",
+   "etiquetas": [
+    "reloj",
+    "arena",
+    "azul",
+    "borlas",
+    "tiempo"
+   ],
+   "tamano_px": [
+    361,
+    448
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 5 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "poderes/poder_v2_iman_azul_rojo.png",
+   "grupo": "Mundo 10 · poderes",
+   "nombre": "Imán rojo y azul (versión 2)",
+   "descripcion": "Imán clásico rojo y azul con puntas plateadas y chispas eléctricas.",
+   "uso": "Icono de imán para HUD.",
+   "etiquetas": [
+    "iman",
+    "azul",
+    "rojo",
+    "electrico"
+   ],
+   "tamano_px": [
+    402,
+    451
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 5 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "items/item_moneda_shuriken.png",
+   "grupo": "Mundo 10 · ítems y recompensas",
+   "nombre": "Moneda dorada con shuriken",
+   "descripcion": "Moneda dorada con shuriken grabado y nubes decorativas.",
+   "uso": "Moneda de recompensa o tienda.",
+   "etiquetas": [
+    "moneda",
+    "dorada",
+    "shuriken",
+    "recompensa"
+   ],
+   "tamano_px": [
+    381,
+    398
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 5 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "items/item_cofre_gemas_azules.png",
+   "grupo": "Mundo 10 · ítems y recompensas",
+   "nombre": "Cofre con gemas azules",
+   "descripcion": "Cofre de madera y oro abierto con gemas azules brillantes y candado.",
+   "uso": "Recompensa al terminar un nivel o mundo.",
+   "etiquetas": [
+    "cofre",
+    "tesoro",
+    "gemas",
+    "azules",
+    "recompensa"
+   ],
+   "tamano_px": [
+    401,
+    435
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 5 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "items/item_pergamino_shuriken.png",
+   "grupo": "Mundo 10 · ítems y recompensas",
+   "nombre": "Pergamino con shuriken",
+   "descripcion": "Pergamino enrollado con borlas rojas y shuriken negro dibujado.",
+   "uso": "Pergamino de habilidad o misión.",
+   "etiquetas": [
+    "pergamino",
+    "shuriken",
+    "mision",
+    "habilidad"
+   ],
+   "tamano_px": [
+    426,
+    470
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 5 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "poderes/poder_v2_rayo_dorado.png",
+   "grupo": "Mundo 10 · poderes",
+   "nombre": "Rayo dorado (versión 2)",
+   "descripcion": "Rayo amarillo-dorado con chispas finas alrededor, sin contorno oscuro.",
+   "uso": "Efecto o poder de velocidad.",
+   "etiquetas": [
+    "rayo",
+    "dorado",
+    "energia",
+    "velocidad"
+   ],
+   "tamano_px": [
+    336,
+    511
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 5 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "interfaz/interfaz_estrella_brillo.png",
+   "grupo": "Mundo 10 · interfaz",
+   "nombre": "Estrella de logro con destellos",
+   "descripcion": "Estrella dorada grande con destellos a los lados.",
+   "uso": "Estrellas de nivel, logros, puntuación.",
+   "etiquetas": [
+    "interfaz",
+    "estrella",
+    "logro",
+    "puntuacion"
+   ],
+   "tamano_px": [
+    403,
+    401
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 6 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "interfaz/interfaz_escudo_xp.png",
+   "grupo": "Mundo 10 · interfaz",
+   "nombre": "Escudo XP",
+   "descripcion": "Escudo azul y dorado con las letras XP y remolinos azules.",
+   "uso": "Indicador de experiencia o nivel del jugador.",
+   "etiquetas": [
+    "interfaz",
+    "xp",
+    "experiencia",
+    "escudo",
+    "nivel"
+   ],
+   "tamano_px": [
+    399,
+    403
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 6 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "interfaz/interfaz_trofeo_dorado.png",
+   "grupo": "Mundo 10 · interfaz",
+   "nombre": "Trofeo dorado",
+   "descripcion": "Copa dorada con estrella y cintas rojas sobre base negra.",
+   "uso": "Premio de ranking, victoria o mundo completado.",
+   "etiquetas": [
+    "interfaz",
+    "trofeo",
+    "copa",
+    "ranking",
+    "victoria"
+   ],
+   "tamano_px": [
+    402,
+    424
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 6 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "interfaz/interfaz_cofre_cristales.png",
+   "grupo": "Mundo 10 · interfaz",
+   "nombre": "Cofre con cristales",
+   "descripcion": "Cofre abierto lleno de cristales azules con algunos fuera.",
+   "uso": "Recompensa diaria o botín.",
+   "etiquetas": [
+    "interfaz",
+    "cofre",
+    "cristales",
+    "botin",
+    "recompensa"
+   ],
+   "tamano_px": [
+    396,
+    425
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 6 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "interfaz/interfaz_pergamino_sello.png",
+   "grupo": "Mundo 10 · interfaz",
+   "nombre": "Pergamino con sello rojo",
+   "descripcion": "Pergamino con shuriken y un sello de cera rojo con cintas.",
+   "uso": "Diploma, certificado o misión completada.",
+   "etiquetas": [
+    "interfaz",
+    "pergamino",
+    "sello",
+    "diploma",
+    "mision"
+   ],
+   "tamano_px": [
+    388,
+    461
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 6 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "interfaz/interfaz_calendario_diario.png",
+   "grupo": "Mundo 10 · interfaz",
+   "nombre": "Calendario con marca",
+   "descripcion": "Calendario de anillas con un visto rojo en una casilla.",
+   "uso": "Reto diario o racha de días.",
+   "etiquetas": [
+    "interfaz",
+    "calendario",
+    "reto",
+    "diario",
+    "racha"
+   ],
+   "tamano_px": [
+    401,
+    397
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 6 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "interfaz/interfaz_medalla_diana.png",
+   "grupo": "Mundo 10 · interfaz",
+   "nombre": "Medalla con diana",
+   "descripcion": "Medalla dorada con diana roja y blanca, estrella al centro y cintas rojas.",
+   "uso": "Objetivo cumplido o puntería perfecta.",
+   "etiquetas": [
+    "interfaz",
+    "medalla",
+    "diana",
+    "objetivo",
+    "puntaria"
+   ],
+   "tamano_px": [
+    384,
+    409
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 6 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "interfaz/interfaz_caja_regalo.png",
+   "grupo": "Mundo 10 · interfaz",
+   "nombre": "Caja de regalo",
+   "descripcion": "Caja azul con estrellas, cintas y lazo dorado.",
+   "uso": "Premio sorpresa, regalo diario.",
+   "etiquetas": [
+    "interfaz",
+    "regalo",
+    "caja",
+    "premio",
+    "sorpresa"
+   ],
+   "tamano_px": [
+    376,
+    434
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 6 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "items/item_corona_gema_laurel.png",
+   "grupo": "Mundo 10 · ítems y recompensas",
+   "nombre": "Gema dorada con corona y laureles",
+   "descripcion": "Gema amarilla facetada con corona de oro y ramas de laurel doradas.",
+   "uso": "Insignia de campeón o rango máximo.",
+   "etiquetas": [
+    "item",
+    "corona",
+    "gema",
+    "laurel",
+    "campeon",
+    "rango"
+   ],
+   "tamano_px": [
+    428,
+    417
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 7 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "items/item_gato_maneki_neko.png",
+   "grupo": "Mundo 10 · ítems y recompensas",
+   "nombre": "Gato de la suerte (maneki-neko)",
+   "descripcion": "Gato blanco sentado en cojín rojo, con la pata levantada y una moneda dorada.",
+   "uso": "Amuleto de suerte, bonus o mascota.",
+   "etiquetas": [
+    "item",
+    "gato",
+    "suerte",
+    "maneki",
+    "neko",
+    "amuleto"
+   ],
+   "tamano_px": [
+    342,
+    425
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 7 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "items/item_pocion_morada.png",
+   "grupo": "Mundo 10 · ítems y recompensas",
+   "nombre": "Poción morada ninja",
+   "descripcion": "Frasco morado con corcho, humo violeta y etiqueta dorada con shuriken.",
+   "uso": "Poción de poder o invisibilidad.",
+   "etiquetas": [
+    "item",
+    "pocion",
+    "morada",
+    "humo",
+    "magia"
+   ],
+   "tamano_px": [
+    410,
+    418
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 7 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "items/item_corazon_aura_dorada.png",
+   "grupo": "Mundo 10 · ítems y recompensas",
+   "nombre": "Corazón con aura dorada",
+   "descripcion": "Corazón rojo brillante rodeado de anillos de luz dorada.",
+   "uso": "Vida extra o revivir.",
+   "etiquetas": [
+    "item",
+    "corazon",
+    "vida",
+    "aura",
+    "dorada"
+   ],
+   "tamano_px": [
+    392,
+    356
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 7 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "items/item_diamante_destellos.png",
+   "grupo": "Mundo 10 · ítems y recompensas",
+   "nombre": "Diamante con destellos",
+   "descripcion": "Diamante azul con cuatro destellos alrededor.",
+   "uso": "Moneda premium o recompensa.",
+   "etiquetas": [
+    "item",
+    "diamante",
+    "azul",
+    "destellos",
+    "premium"
+   ],
+   "tamano_px": [
+    364,
+    414
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 7 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  },
+  {
+   "ruta": "items/item_estrella_aura_dorada.png",
+   "grupo": "Mundo 10 · ítems y recompensas",
+   "nombre": "Estrella con aura dorada",
+   "descripcion": "Estrella dorada con anillos de luz dorada giratorios.",
+   "uso": "Bonus de estrellas.",
+   "etiquetas": [
+    "item",
+    "estrella",
+    "aura",
+    "dorada",
+    "bonus"
+   ],
+   "tamano_px": [
+    388,
+    381
+   ],
+   "origen": "Generado con ChatGPT Image a partir del Prompt Maestro Universal (hoja 7 de 7, diciembre 2026); recortado de la hoja original en assets/_originales/nivel10/",
+   "usado_en": "por definir"
+  }
+ ],
+ "carpeta_base": "assets/nivel10"
+}

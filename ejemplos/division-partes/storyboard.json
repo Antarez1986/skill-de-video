@@ -1,0 +1,1034 @@
+{
+ "titulo": "Las partes de la división (4.º primaria)",
+ "fps": 30,
+ "ancho": 1080,
+ "alto": 1920,
+ "subtitulos": {
+  "palabras_por_grupo": 3,
+  "y": 0.7
+ },
+ "musica": "public/musica_alegre.wav",
+ "volumen_musica": 0.22,
+ "carpeta_sfx": "public/sfx",
+ "look": {
+  "vineta": 0.4,
+  "grano": 0.03,
+  "brillo_bloom": 0.2,
+  "saturacion": 1.12
+ },
+ "anticipo": 0.06,
+ "cola": 0.9,
+ "barra_progreso": true,
+ "escenas": [
+  {
+   "texto": "¿Sabes cómo se llaman las partes de una división?",
+   "cielo": [
+    "#3a1b4a",
+    "#c2566b",
+    "#ffb36b"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/nivel3/arte/mundos/pano_aldea.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#ffb893"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "color": "#4a2c1a",
+     "color_borde": "#d9a15f",
+     "estilo": "tablones"
+    },
+    {
+     "tipo": "operacion",
+     "tokens": [
+      "17",
+      "÷",
+      "5",
+      "=",
+      "3"
+     ],
+     "x": 0.5,
+     "y": 0.25,
+     "tam": 112,
+     "ini": 0.4,
+     "paso": 0.45,
+     "resultado": 4,
+     "etiquetas": [],
+     "resaltar": null
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura_hd",
+     "anim": "frente",
+     "x": 0.5,
+     "y": 0.95,
+     "altura": 0.25,
+     "sombra": true
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "petalos",
+     "cantidad": 18,
+     "color": "#ffd0e8",
+     "semilla": 3
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.03
+    ],
+    "foco": [
+     0.5,
+     0.5
+    ]
+   },
+   "sfx": [
+    {
+     "t": 0.2,
+     "tipo": "riser",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "texto": "Sakura tenía 17 estrellas ninja para repartir entre 5 aprendices.",
+   "cielo": [
+    "#3a1b4a",
+    "#c2566b",
+    "#ffb36b"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/nivel3/arte/mundos/pano_aldea.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#ffb893"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "color": "#4a2c1a",
+     "color_borde": "#d9a15f",
+     "estilo": "tablones"
+    },
+    {
+     "tipo": "matriz",
+     "filas": 3,
+     "columnas": 6,
+     "total": 17,
+     "x": 0.5,
+     "y": 0.26,
+     "ancho": 0.7,
+     "alto": 0.2,
+     "forma": "estrella",
+     "ini": 0.3,
+     "paso": 0.07,
+     "colores": [
+      "#ffe14a",
+      "#ffb02e"
+     ],
+     "color_por": "suma"
+    },
+    {
+     "tipo": "matriz",
+     "filas": 1,
+     "columnas": 5,
+     "x": 0.5,
+     "y": 0.5,
+     "ancho": 0.62,
+     "alto": 0.1,
+     "forma": "circulo",
+     "ini": 1.8,
+     "paso": 0.18,
+     "colores": [
+      "#ff5a7a",
+      "#ffb02e",
+      "#5be37d",
+      "#3fc1ff",
+      "#9b7bff"
+     ],
+     "color_por": "columna"
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura_hd",
+     "anim": "3_4_frente_der",
+     "x": 0.5,
+     "y": 0.95,
+     "altura": 0.25,
+     "sombra": true
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "petalos",
+     "cantidad": 18,
+     "color": "#ffd0e8",
+     "semilla": 4
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.03
+    ],
+    "foco": [
+     0.5,
+     0.5
+    ]
+   },
+   "transicion": {
+    "tipo": "iris",
+    "dur": 0.45,
+    "sfx": true
+   }
+  },
+  {
+   "texto": "Ese 17 es el dividendo: lo que se reparte.",
+   "cielo": [
+    "#3a1b4a",
+    "#c2566b",
+    "#ffb36b"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/nivel3/arte/mundos/pano_aldea.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#ffb893"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "color": "#4a2c1a",
+     "color_borde": "#d9a15f",
+     "estilo": "tablones"
+    },
+    {
+     "tipo": "operacion",
+     "tokens": [
+      "17",
+      "÷",
+      "5",
+      "=",
+      "3"
+     ],
+     "x": 0.5,
+     "y": 0.25,
+     "tam": 112,
+     "ini": 0.1,
+     "paso": 0.06,
+     "resultado": 4,
+     "etiquetas": [
+      "DIVIDENDO"
+     ],
+     "resaltar": 0
+    },
+    {
+     "tipo": "tarjeta",
+     "titulo": null,
+     "lineas": [
+      "Lo que se reparte"
+     ],
+     "x": 0.5,
+     "y": 0.47,
+     "ancho": 0.82,
+     "tam": 70,
+     "ini": 0.2,
+     "paso": 0.7
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura_hd",
+     "anim": "frente",
+     "x": 0.5,
+     "y": 0.95,
+     "altura": 0.25,
+     "sombra": true
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "petalos",
+     "cantidad": 18,
+     "color": "#ffd0e8",
+     "semilla": 5
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.03
+    ],
+    "foco": [
+     0.5,
+     0.5
+    ]
+   },
+   "sfx": [
+    {
+     "t": 0.15,
+     "tipo": "ding",
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "texto": "El 5 es el divisor: entre cuántos se reparte.",
+   "cielo": [
+    "#3a1b4a",
+    "#c2566b",
+    "#ffb36b"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/nivel3/arte/mundos/pano_aldea.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#ffb893"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "color": "#4a2c1a",
+     "color_borde": "#d9a15f",
+     "estilo": "tablones"
+    },
+    {
+     "tipo": "operacion",
+     "tokens": [
+      "17",
+      "÷",
+      "5",
+      "=",
+      "3"
+     ],
+     "x": 0.5,
+     "y": 0.25,
+     "tam": 112,
+     "ini": 0.1,
+     "paso": 0.06,
+     "resultado": 4,
+     "etiquetas": [
+      "DIVIDENDO",
+      null,
+      "DIVISOR"
+     ],
+     "resaltar": 2
+    },
+    {
+     "tipo": "tarjeta",
+     "titulo": null,
+     "lineas": [
+      "Entre cuántos se reparte"
+     ],
+     "x": 0.5,
+     "y": 0.47,
+     "ancho": 0.82,
+     "tam": 70,
+     "ini": 0.2,
+     "paso": 0.7
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura_hd",
+     "anim": "3_4_frente_der",
+     "x": 0.5,
+     "y": 0.95,
+     "altura": 0.25,
+     "sombra": true
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "petalos",
+     "cantidad": 18,
+     "color": "#ffd0e8",
+     "semilla": 6
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.03
+    ],
+    "foco": [
+     0.5,
+     0.5
+    ]
+   },
+   "sfx": [
+    {
+     "t": 0.15,
+     "tipo": "ding",
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "texto": "Sakura dio una estrella a cada uno, y otra, y otra.",
+   "cielo": [
+    "#3a1b4a",
+    "#c2566b",
+    "#ffb36b"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/nivel3/arte/mundos/pano_aldea.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#ffb893"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "color": "#4a2c1a",
+     "color_borde": "#d9a15f",
+     "estilo": "tablones"
+    },
+    {
+     "tipo": "matriz",
+     "filas": 3,
+     "columnas": 5,
+     "x": 0.5,
+     "y": 0.3,
+     "ancho": 0.7,
+     "alto": 0.24,
+     "forma": "estrella",
+     "ini": 0.2,
+     "paso": 0.28,
+     "colores": [
+      "#ff5a7a",
+      "#ffb02e",
+      "#5be37d",
+      "#3fc1ff",
+      "#9b7bff"
+     ],
+     "color_por": "columna"
+    },
+    {
+     "tipo": "matriz",
+     "filas": 1,
+     "columnas": 5,
+     "x": 0.5,
+     "y": 0.52,
+     "ancho": 0.7,
+     "alto": 0.1,
+     "forma": "circulo",
+     "ini": 0.0,
+     "paso": 0.01,
+     "colores": [
+      "#ff5a7a",
+      "#ffb02e",
+      "#5be37d",
+      "#3fc1ff",
+      "#9b7bff"
+     ],
+     "color_por": "columna"
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura_hd",
+     "anim": "correr_lado",
+     "x": 0.5,
+     "y": 0.95,
+     "altura": 0.25,
+     "sombra": true
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "petalos",
+     "cantidad": 18,
+     "color": "#ffd0e8",
+     "semilla": 7
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.03
+    ],
+    "foco": [
+     0.5,
+     0.5
+    ]
+   },
+   "transicion": {
+    "tipo": "deslizar",
+    "dur": 0.45,
+    "sfx": true
+   }
+  },
+  {
+   "texto": "Cada aprendiz recibió 3. Ese 3 es el cociente: lo que le toca a cada uno.",
+   "cielo": [
+    "#3a1b4a",
+    "#c2566b",
+    "#ffb36b"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/nivel3/arte/mundos/pano_aldea.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#ffb893"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "color": "#4a2c1a",
+     "color_borde": "#d9a15f",
+     "estilo": "tablones"
+    },
+    {
+     "tipo": "operacion",
+     "tokens": [
+      "17",
+      "÷",
+      "5",
+      "=",
+      "3"
+     ],
+     "x": 0.5,
+     "y": 0.25,
+     "tam": 112,
+     "ini": 0.1,
+     "paso": 0.06,
+     "resultado": 4,
+     "etiquetas": [
+      "DIVIDENDO",
+      null,
+      "DIVISOR",
+      null,
+      "COCIENTE"
+     ],
+     "resaltar": 4
+    },
+    {
+     "tipo": "tarjeta",
+     "titulo": null,
+     "lineas": [
+      "Lo que le toca a cada uno"
+     ],
+     "x": 0.5,
+     "y": 0.47,
+     "ancho": 0.82,
+     "tam": 70,
+     "ini": 0.2,
+     "paso": 0.7
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura_hd",
+     "anim": "victoria",
+     "x": 0.5,
+     "y": 0.95,
+     "altura": 0.25,
+     "sombra": true,
+     "aura": "#ffe14a",
+     "aura_fuerza": 0.35
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "petalos",
+     "cantidad": 18,
+     "color": "#ffd0e8",
+     "semilla": 8
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.03
+    ],
+    "foco": [
+     0.5,
+     0.5
+    ]
+   },
+   "sfx": [
+    {
+     "t": 0.2,
+     "tipo": "ding",
+     "vol": 0.45
+    }
+   ]
+  },
+  {
+   "texto": "Pero sobraron 2 estrellas.",
+   "cielo": [
+    "#3a1b4a",
+    "#c2566b",
+    "#ffb36b"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/nivel3/arte/mundos/pano_aldea.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#ffb893"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "color": "#4a2c1a",
+     "color_borde": "#d9a15f",
+     "estilo": "tablones"
+    },
+    {
+     "tipo": "matriz",
+     "filas": 3,
+     "columnas": 5,
+     "x": 0.5,
+     "y": 0.26,
+     "ancho": 0.7,
+     "alto": 0.2,
+     "forma": "estrella",
+     "ini": 0,
+     "paso": 0.01,
+     "colores": [
+      "#ff5a7a",
+      "#ffb02e",
+      "#5be37d",
+      "#3fc1ff",
+      "#9b7bff"
+     ],
+     "color_por": "columna"
+    },
+    {
+     "tipo": "matriz",
+     "filas": 1,
+     "columnas": 2,
+     "x": 0.5,
+     "y": 0.47,
+     "ancho": 0.3,
+     "alto": 0.1,
+     "forma": "estrella",
+     "ini": 0.5,
+     "paso": 0.3,
+     "colores": [
+      "#ff3b3b"
+     ]
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura_hd",
+     "anim": "3_4_frente_der",
+     "x": 0.5,
+     "y": 0.95,
+     "altura": 0.25,
+     "sombra": true
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "petalos",
+     "cantidad": 18,
+     "color": "#ffd0e8",
+     "semilla": 9
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.03
+    ],
+    "foco": [
+     0.5,
+     0.5
+    ]
+   },
+   "transicion": {
+    "tipo": "persiana",
+    "dur": 0.45,
+    "sfx": true
+   },
+   "sfx": [
+    {
+     "t": 0.4,
+     "tipo": "pop",
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "texto": "Ese 2 es el residuo: lo que sobra y no alcanza para otra vuelta.",
+   "cielo": [
+    "#3a1b4a",
+    "#c2566b",
+    "#ffb36b"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/nivel3/arte/mundos/pano_aldea.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#ffb893"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "color": "#4a2c1a",
+     "color_borde": "#d9a15f",
+     "estilo": "tablones"
+    },
+    {
+     "tipo": "operacion",
+     "tokens": [
+      "17",
+      "÷",
+      "5",
+      "=",
+      "3",
+      "R",
+      "2"
+     ],
+     "x": 0.5,
+     "y": 0.25,
+     "tam": 112,
+     "ini": 0,
+     "paso": 0.05,
+     "resultado": 4,
+     "etiquetas": [
+      "DIVIDENDO",
+      null,
+      "DIVISOR",
+      null,
+      "COCIENTE",
+      null,
+      "RESIDUO"
+     ],
+     "resaltar": 6
+    },
+    {
+     "tipo": "tarjeta",
+     "titulo": null,
+     "lineas": [
+      "Lo que sobra"
+     ],
+     "x": 0.5,
+     "y": 0.47,
+     "ancho": 0.82,
+     "tam": 70,
+     "ini": 0.2,
+     "paso": 0.7
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura_hd",
+     "anim": "frente",
+     "x": 0.5,
+     "y": 0.95,
+     "altura": 0.25,
+     "sombra": true
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "petalos",
+     "cantidad": 18,
+     "color": "#ffd0e8",
+     "semilla": 10
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.03
+    ],
+    "foco": [
+     0.5,
+     0.5
+    ]
+   },
+   "sfx": [
+    {
+     "t": 0.2,
+     "tipo": "ding",
+     "vol": 0.45
+    }
+   ]
+  },
+  {
+   "texto": "Para comprobar, multiplica: 5 por 3 es 15, y 15 más 2 es 17. ¡Cuadra!",
+   "cielo": [
+    "#3a1b4a",
+    "#c2566b",
+    "#ffb36b"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/nivel3/arte/mundos/pano_aldea.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#ffb893"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "color": "#4a2c1a",
+     "color_borde": "#d9a15f",
+     "estilo": "tablones"
+    },
+    {
+     "tipo": "operacion",
+     "tokens": [
+      "5",
+      "×",
+      "3",
+      "+",
+      "2",
+      "=",
+      "17"
+     ],
+     "x": 0.5,
+     "y": 0.24,
+     "tam": 112,
+     "ini": 0.2,
+     "paso": 0.55,
+     "resultado": 6,
+     "etiquetas": [],
+     "resaltar": null
+    },
+    {
+     "tipo": "tarjeta",
+     "titulo": null,
+     "lineas": [
+      "5 × 3 = 15",
+      "15 + 2 = 17"
+     ],
+     "x": 0.5,
+     "y": 0.47,
+     "ancho": 0.82,
+     "tam": 70,
+     "ini": 0.2,
+     "paso": 0.7
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura_hd",
+     "anim": "victoria",
+     "x": 0.5,
+     "y": 0.95,
+     "altura": 0.25,
+     "sombra": true
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "petalos",
+     "cantidad": 18,
+     "color": "#ffd0e8",
+     "semilla": 11
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.03
+    ],
+    "foco": [
+     0.5,
+     0.5
+    ]
+   },
+   "transicion": {
+    "tipo": "pop",
+    "dur": 0.45,
+    "sfx": true
+   }
+  },
+  {
+   "texto": "Dividendo, divisor, cociente y residuo. ¡Ya conoces las cuatro partes!",
+   "cielo": [
+    "#3a1b4a",
+    "#c2566b",
+    "#ffb36b"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/nivel3/arte/mundos/pano_aldea.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#ffb893"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "color": "#4a2c1a",
+     "color_borde": "#d9a15f",
+     "estilo": "tablones"
+    },
+    {
+     "tipo": "tarjeta",
+     "titulo": "LAS 4 PARTES",
+     "lineas": [
+      "Dividendo",
+      "Divisor",
+      "Cociente",
+      "Residuo"
+     ],
+     "x": 0.5,
+     "y": 0.34,
+     "ancho": 0.8,
+     "tam": 78,
+     "ini": 0.2,
+     "paso": 0.55
+    },
+    {
+     "tipo": "confeti",
+     "cantidad": 70,
+     "ini": 1.8
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura_hd",
+     "anim": "victoria",
+     "x": 0.5,
+     "y": 0.95,
+     "altura": 0.25,
+     "sombra": true,
+     "aura": "#ffe14a",
+     "aura_fuerza": 0.35
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "petalos",
+     "cantidad": 18,
+     "color": "#ffd0e8",
+     "semilla": 12
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.03
+    ],
+    "foco": [
+     0.5,
+     0.5
+    ]
+   },
+   "transicion": {
+    "tipo": "iris",
+    "dur": 0.45,
+    "sfx": true
+   },
+   "sfx": [
+    {
+     "t": 3.0,
+     "tipo": "campana",
+     "vol": 0.4
+    }
+   ]
+  }
+ ]
+}
