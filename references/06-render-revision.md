@@ -15,6 +15,15 @@
 9. **Render final** (sin `--borrador`) → `salida/short.mp4`. Vuelve a pasar `revisar_short.py` sobre el final.
 Tiempo orientativo del final: 45 s de video ≈ 4-8 min en un portátil normal. Anuncia el progreso y no lances nada que pase de 5 min sin avisar.
 
+## Render por tramos (si tu entorno corta las órdenes largas o quieres repartir el trabajo)
+```bash
+python3 scripts/render_short.py --storyboard storyboard.json --tiempos tiempos.json --tramo 0 15  --salida salida/tramos/t1.mp4
+python3 scripts/render_short.py --storyboard storyboard.json --tiempos tiempos.json --tramo 15 30 --salida salida/tramos/t2.mp4
+python3 scripts/render_short.py --storyboard storyboard.json --tiempos tiempos.json --tramo 30 99 --salida salida/tramos/t3.mp4
+python3 scripts/render_short.py --storyboard storyboard.json --voz public/voz.wav --tiempos tiempos.json --unir-tramos salida/tramos/t1.mp4 salida/tramos/t2.mp4 salida/tramos/t3.mp4 --salida salida/short.mp4
+```
+Cada tramo va sin audio; `--unir-tramos` los junta y mezcla voz + música + sfx una sola vez (−14 LUFS). Tramos de ~15 s tardan ~2 min cada uno.
+
 ## Checklist de revisión visual (mirando las hojas y fotogramas)
 - [ ] Primer fotograma = póster potente (no fondo vacío).
 - [ ] Cada personaje con **los pies en el suelo** y sombra; ninguno flotando o hundido.

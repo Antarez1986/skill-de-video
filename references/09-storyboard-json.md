@@ -51,7 +51,12 @@ Easings: `lineal`, `suave`, `entra`, `sale`, `golpe`, `rebote`.
 
 **texto** — texto grande con rebote (año, cifra, palabra clave): `{"tipo":"texto","t":"1964","x":.5,"y":.28,"tam":150,"ini":0.5,"fin":3,"color":"#ffe14a","color_borde":"#1a0b2e","borde":12,"rebote":true,"mayus":true}`
 
+**pitagoras** — triángulo rectángulo con un cuadrado de cuadraditos sobre cada lado (lecciones de mates; también sirve para 5-12-13, 6-8-10…).
+`{"tipo":"pitagoras","catetos":[3,4],"x":.5,"y":.42,"u":.072,"progreso":{"de":0,"a":.75,"ini":0,"fin":2},"lados":{"a":1.0,"b":1.6,"c":3.0},"numeros":{"a":.5,"b":1.5,"c":3.0},"resaltar":[{"que":"c","ini":2,"fin":9}],"cuadricula":true}`
+`progreso`: 0-.2 dibuja el triángulo · .2-.5 cuadrados de los catetos · .5-.75 cuadrado de la hipotenusa. `lados`: segundos (de la escena) en que aparece el número de cada lado. `numeros`: segundos en que aparece el área en el centro de cada cuadrado. `resaltar`: pulsa `a`, `b`, `c` o `angulo` (la esquina recta). `u`: tamaño de un cuadradito (fracción del ancho; .07 deja el dibujo a ~75 % del ancho). Coloca el texto de ecuaciones arriba (`y` .15) y los subtítulos en y .70.
+
 ## Cámara
+Además de lo siguiente, `"preset"`, `mano`, `motion_blur`, `profundidad`, `vertigo`, `pulso`, `aberracion` y `foco` animado (ver `04-camara-planos.md`, sección «Efectos de cámara avanzados»). En capas: `desenfoque` (px) e `imagen`/`personaje`; en `texto`: `fijo:true`.
 `zoom` (>1 acerca), `x`/`y` desplazan las capas con parallax (fracción del lienzo), `rot` grados, `foco [fx,fy]` punto hacia el que se hace zoom, `shake` temblor continuo. `golpes`: pulsos de zoom+temblor en instantes concretos.
 
 ## Personajes disponibles

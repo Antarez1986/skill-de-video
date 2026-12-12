@@ -21,6 +21,27 @@
 - **Cambio de ángulo** del mismo personaje con `sakura_hd`: frente → 3/4 → espalda (da sensación de cámara 3D que gira).
 Regla: **siempre se mueve algo**, pero **un solo movimiento principal por plano**.
 
+## Efectos de cámara avanzados (v2)
+Todo va dentro de `"camara": {...}` de la escena. Con `"preset"` basta una palabra; cualquier clave que añadas la sobreescribe.
+| Preset | Qué hace | Úsalo para |
+|---|---|---|
+| `empuje` | acerca suave con desenfoque de movimiento | atención, tensión creciente |
+| `retirada` | se aleja | alivio, escala, cierre |
+| `revelacion` | arranca muy cerca y se abre mientras el foco baja | desvelar al personaje/objeto |
+| `mano` | cámara en mano: deriva suave y leve giro | realismo, urgencia, documental |
+| `vertigo` | **dolly zoom**: el sujeto mantiene su tamaño y el fondo se dispara | giro psicológico, «algo no encaja» |
+| `orbita` | giro leve + paneo con parallax | planos de presentación, poder |
+| `latido` | pulso de zoom rítmico | miedo, corazón, música |
+| `terremoto` | temblor + separación de color | explosiones, derrumbes |
+| `caida` | la cámara baja con zoom | caídas, descensos |
+| `suspenso` | zoom lento + mano + profundidad de campo | antes del giro |
+| `impacto` | arranca cerca y rebota + aberración | golpe, giro, dato clave |
+
+Claves sueltas (combinables): `mano` (.002-.006) · `motion_blur` (0-1; se nota en golpes, giros y zooms rápidos) · `profundidad` (0-1: desenfoca fondo lejano y primer plano según su `parallax`) · `vertigo: true` con `zoom` creciente · `pulso: {"amp":.025,"hz":2.2}` · `aberracion` (px de separación RGB) · `foco: {"de":[.3,.6],"a":[.8,.6],"ini":.2,"fin":3}` (travelling: el punto de interés se desplaza mientras hace zoom) · `golpes: [{"t":.3,"fuerza":.14,"shake":.018,"aberracion":12}]` (impactos puntuales).
+Por capa: `"desenfoque": 6` (px) para un primer plano o fondo fuera de foco; `"fijo": true` en una capa `texto` para que la cámara **no** la recorte (rótulos de pantalla).
+Transiciones nuevas/mejoradas: `latigazo` (estela direccional + aberración), `flash` (con separación de color), `zoom`, `fundido`.
+**Reglas:** un efecto principal por plano; no encadenes dos planos con el mismo preset; `vertigo`, `terremoto` e `impacto` máx. 1-2 veces por short; demo de todos en `plantillas/demo-camara.json`.
+
 ## Ritmo de planos (montaje)
 - **Cambio cada 2-4 s** (10-18 planos en 45 s). Frases cortas del guion = planos cortos.
 - **Ritmo con curva**: arranca rápido (hook), respira en el contexto (plano más largo, 3-4 s), acelera en la escalada (1,5-2,5 s), **un plano largo y quieto justo antes del giro** y el giro con golpe.

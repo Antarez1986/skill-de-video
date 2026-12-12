@@ -221,7 +221,12 @@ def main():
             dur_t = {'corte': 0.0, 'latigazo': .18, 'flash': .2, 'fundido': .45}.get(tr, .42)
             escena['transicion'] = dict(tipo=tr, dur=dur_t, sfx=tr in ('latigazo', 'flash', 'cortina', 'deslizar', 'iris', 'persiana', 'pop'))
         if primera_del_beat and b.get('sfx'): escena['sfx'] = [dict(t=.3, tipo=b['sfx'], vol=.45)]
-        if b['id'] == 'giro' and primera_del_beat: escena['golpes'] = [dict(t=.25, fuerza=.12, shake=.014, sfx='impacto', dur=.22)]
+        if b['id'] == 'giro' and primera_del_beat: escena['golpes'] = [dict(t=.25, fuerza=.12, shake=.014, aberracion=10, sfx='impacto', dur=.22)]
+        if not (mm or fr_m):   # efectos de cámara v2 (ver references/04): sutiles y sin tocar las escenas con capas de mates
+            cam = escena['camara']
+            if b['energia'] == 'alta': cam.setdefault('motion_blur', .3)      # golpes y giros con estela
+            else: cam.setdefault('mano', .002)                                # leve respiración de cámara en calma
+            if b['id'] in ('intento', 'prueba', 'leyenda'): cam.setdefault('profundidad', .35)   # fondo y primer plano ligeramente fuera de foco
         resultado.append(escena)
         plan.append((i + 1, e['beat'], pid, p['tamano'], round(e['n'] / 2.6, 1), t))
 

@@ -3,13 +3,15 @@
 ## 1) Requisitos (una vez)
 - **Python 3.9+**, **ffmpeg**, y `pip install pillow numpy`
   - Mac: `brew install ffmpeg` · Windows: `winget install ffmpeg` · Linux: `sudo apt install ffmpeg`
-- Opcional (tiempos de voz exactos): `pip install faster-whisper`
+- Opcional (**voz neural gratis** con tiempos por palabra): `pip install edge-tts` · otras voces: claves `GEMINI_API_KEY` / `ELEVENLABS_API_KEY` como variables de entorno
+- Opcional (tiempos de voz exactos para tu propia grabación): `pip install faster-whisper`
+- Comprobar que todo funciona: `python3 scripts/autotest.py`
 - Opcional (todo tu arte en calidad original): `gh auth login` (o variable `GITHUB_TOKEN`) y `python3 scripts/sincronizar_repo.py`
 
 > Si no instalas nada de lo opcional, funciona igual con las 830 imágenes incluidas y tiempos de voz estimados (±0,3 s).
 
 ## 2) Poner la skill donde Antigravity la lea
-Descomprime y elige UNA opción:
+Descomprime (o clona el repo: `git clone https://github.com/Antarez1986/skill-de-video.git`) y elige UNA opción:
 
 **A. Solo para un proyecto** (recomendado)
 ```

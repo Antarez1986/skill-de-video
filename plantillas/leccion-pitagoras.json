@@ -1,0 +1,1003 @@
+{
+ "titulo": "El teorema de Pitágoras para niños (3-4-5)",
+ "fps": 30,
+ "subtitulos": {
+  "palabras_por_grupo": 3,
+  "y": 0.7
+ },
+ "musica": "public/musica.wav",
+ "volumen_musica": 0.28,
+ "carpeta_sfx": "public/sfx",
+ "look": {
+  "vineta": 0.35,
+  "grano": 0.025,
+  "brillo_bloom": 0.18,
+  "saturacion": 1.1
+ },
+ "anticipo": 0.06,
+ "cola": 1.0,
+ "escenas": [
+  {
+   "texto": "¿Cómo sabe un ninja qué largo debe tener su escalera?",
+   "cielo": [
+    "#0b0626",
+    "#2a1560",
+    "#a2407f"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/sky/sun_moon/moon_full.png",
+     "ancho": 0.3,
+     "x": 0.74,
+     "y": 0.17,
+     "parallax": 0.03
+    },
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/backgrounds/themes/montanas_night.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#8a6fd0"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "parallax": 1.0
+    },
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/props/structures/watchtower_banner_b.png",
+     "ancho": 0.5,
+     "x": 0.74,
+     "y": 0.8,
+     "ancla": "abajo",
+     "parallax": 1.0
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura_hd",
+     "anim": "frente",
+     "x": 0.28,
+     "y": 0.82,
+     "altura": 0.4,
+     "aura": "#ff4fd8",
+     "aura_fuerza": 0.3
+    },
+    {
+     "tipo": "texto",
+     "t": "¿?",
+     "x": 0.5,
+     "y": 0.24,
+     "tam": 260,
+     "ini": 0.3,
+     "fin": 9
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "petalos",
+     "cantidad": 20
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.15
+    ],
+    "foco": [
+     0.5,
+     0.62
+    ]
+   },
+   "sfx": [
+    {
+     "t": 0.3,
+     "tipo": "pop",
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "texto": "Con un truco muy antiguo: el teorema de Pitágoras.",
+   "cielo": [
+    "#10224f",
+    "#2b2a7a",
+    "#8a3aa0"
+   ],
+   "capas": [
+    {
+     "tipo": "rayos",
+     "cantidad": 3,
+     "x": 0.2,
+     "opacidad": 0.07,
+     "color": "#8fd0ff"
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "polvo",
+     "cantidad": 30,
+     "color": "#bfe6ff",
+     "opacidad": 0.5
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura_hd",
+     "anim": "victoria",
+     "x": 0.5,
+     "y": 0.86,
+     "altura": 0.36,
+     "aura": "#4fd8ff",
+     "aura_fuerza": 0.35
+    },
+    {
+     "tipo": "texto",
+     "t": "TEOREMA DE PITÁGORAS",
+     "x": 0.5,
+     "y": 0.3,
+     "tam": 120,
+     "ini": 0.4,
+     "fin": 9,
+     "color": "#ffe14a"
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "foco": [
+     0.5,
+     0.5
+    ]
+   },
+   "transicion": {
+    "tipo": "latigazo",
+    "dur": 0.18
+   },
+   "sfx": [
+    {
+     "t": 0.4,
+     "tipo": "ding",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "texto": "Un triángulo con una esquina cuadrada, como la de una hoja.",
+   "cielo": [
+    "#10224f",
+    "#2b2a7a",
+    "#8a3aa0"
+   ],
+   "capas": [
+    {
+     "tipo": "rayos",
+     "cantidad": 3,
+     "x": 0.2,
+     "opacidad": 0.07,
+     "color": "#8fd0ff"
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "polvo",
+     "cantidad": 30,
+     "color": "#bfe6ff",
+     "opacidad": 0.5
+    },
+    {
+     "tipo": "pitagoras",
+     "y": 0.42,
+     "u": 0.072,
+     "progreso": {
+      "de": 0,
+      "a": 0.2,
+      "ease": "sale",
+      "ini": 0.0,
+      "fin": 0.9
+     },
+     "resaltar": [
+      {
+       "que": "angulo",
+       "ini": 1.4,
+       "fin": 9
+      }
+     ]
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura",
+     "anim": "idle",
+     "x": 0.84,
+     "y": 0.8,
+     "altura": 0.15,
+     "sombra": true
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "foco": [
+     0.5,
+     0.42
+    ]
+   },
+   "sfx": [
+    {
+     "t": 0.2,
+     "tipo": "whoosh",
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "texto": "Sus dos lados cortos miden tres y cuatro.",
+   "cielo": [
+    "#10224f",
+    "#2b2a7a",
+    "#8a3aa0"
+   ],
+   "capas": [
+    {
+     "tipo": "rayos",
+     "cantidad": 3,
+     "x": 0.2,
+     "opacidad": 0.07,
+     "color": "#8fd0ff"
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "polvo",
+     "cantidad": 30,
+     "color": "#bfe6ff",
+     "opacidad": 0.5
+    },
+    {
+     "tipo": "pitagoras",
+     "y": 0.42,
+     "u": 0.072,
+     "progreso": 0.2,
+     "lados": {
+      "a": 1.6,
+      "b": 2.4
+     }
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura",
+     "anim": "idle",
+     "x": 0.84,
+     "y": 0.8,
+     "altura": 0.15,
+     "sombra": true
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.04,
+     1.1
+    ],
+    "foco": [
+     0.5,
+     0.42
+    ]
+   },
+   "sfx": [
+    {
+     "t": 1.6,
+     "tipo": "pop",
+     "vol": 0.6
+    },
+    {
+     "t": 2.4,
+     "tipo": "pop",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "texto": "Dibuja un cuadrado sobre cada lado.",
+   "cielo": [
+    "#10224f",
+    "#2b2a7a",
+    "#8a3aa0"
+   ],
+   "capas": [
+    {
+     "tipo": "rayos",
+     "cantidad": 3,
+     "x": 0.2,
+     "opacidad": 0.07,
+     "color": "#8fd0ff"
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "polvo",
+     "cantidad": 30,
+     "color": "#bfe6ff",
+     "opacidad": 0.5
+    },
+    {
+     "tipo": "pitagoras",
+     "y": 0.42,
+     "u": 0.072,
+     "progreso": {
+      "de": 0.2,
+      "a": 0.75,
+      "ease": "suave",
+      "ini": 0.1,
+      "fin": 2.2
+     },
+     "lados": {
+      "a": 0,
+      "b": 0
+     }
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura",
+     "anim": "idle",
+     "x": 0.84,
+     "y": 0.8,
+     "altura": 0.15,
+     "sombra": true
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "chispas",
+     "cantidad": 20,
+     "color": "#ffe14a"
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.1,
+     1.0
+    ],
+    "foco": [
+     0.55,
+     0.42
+    ]
+   },
+   "transicion": {
+    "tipo": "zoom",
+    "dur": 0.2
+   },
+   "sfx": [
+    {
+     "t": 0.3,
+     "tipo": "whoosh",
+     "vol": 0.5
+    },
+    {
+     "t": 1.2,
+     "tipo": "whoosh",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "texto": "El de tres tiene nueve cuadraditos. El de cuatro, dieciséis.",
+   "cielo": [
+    "#10224f",
+    "#2b2a7a",
+    "#8a3aa0"
+   ],
+   "capas": [
+    {
+     "tipo": "rayos",
+     "cantidad": 3,
+     "x": 0.2,
+     "opacidad": 0.07,
+     "color": "#8fd0ff"
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "polvo",
+     "cantidad": 30,
+     "color": "#bfe6ff",
+     "opacidad": 0.5
+    },
+    {
+     "tipo": "pitagoras",
+     "y": 0.42,
+     "u": 0.072,
+     "progreso": 0.75,
+     "lados": {
+      "a": 0,
+      "b": 0
+     },
+     "numeros": {
+      "a": 0.6,
+      "b": 2.2
+     },
+     "resaltar": [
+      {
+       "que": "a",
+       "ini": 0.5,
+       "fin": 2.0
+      },
+      {
+       "que": "b",
+       "ini": 2.1,
+       "fin": 9
+      }
+     ]
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura",
+     "anim": "idle",
+     "x": 0.84,
+     "y": 0.8,
+     "altura": 0.15,
+     "sombra": true
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.1
+    ],
+    "foco": [
+     0.5,
+     0.45
+    ]
+   },
+   "sfx": [
+    {
+     "t": 0.6,
+     "tipo": "ding",
+     "vol": 0.5
+    },
+    {
+     "t": 2.2,
+     "tipo": "ding",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "texto": "Ahora súmalos: nueve más dieciséis son veinticinco.",
+   "cielo": [
+    "#10224f",
+    "#2b2a7a",
+    "#8a3aa0"
+   ],
+   "capas": [
+    {
+     "tipo": "rayos",
+     "cantidad": 3,
+     "x": 0.2,
+     "opacidad": 0.07,
+     "color": "#8fd0ff"
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "polvo",
+     "cantidad": 30,
+     "color": "#bfe6ff",
+     "opacidad": 0.5
+    },
+    {
+     "tipo": "pitagoras",
+     "y": 0.42,
+     "u": 0.072,
+     "progreso": 0.75,
+     "lados": {
+      "a": 0,
+      "b": 0
+     },
+     "numeros": {
+      "a": 0,
+      "b": 0,
+      "c": 2.6
+     }
+    },
+    {
+     "tipo": "texto",
+     "t": "9 + 16 = 25",
+     "x": 0.5,
+     "y": 0.15,
+     "tam": 120,
+     "ini": 1.2,
+     "fin": 9,
+     "color": "#ffe14a"
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura",
+     "anim": "idle",
+     "x": 0.84,
+     "y": 0.8,
+     "altura": 0.15,
+     "sombra": true
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "foco": [
+     0.5,
+     0.42
+    ]
+   },
+   "sfx": [
+    {
+     "t": 1.2,
+     "tipo": "pop",
+     "vol": 0.6
+    },
+    {
+     "t": 2.6,
+     "tipo": "ding",
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "texto": "¡Justo los cuadraditos del cuadrado del lado largo!",
+   "cielo": [
+    "#2a1560",
+    "#8a3a8a",
+    "#ffb06b"
+   ],
+   "capas": [
+    {
+     "tipo": "rayos",
+     "cantidad": 3,
+     "x": 0.2,
+     "opacidad": 0.07,
+     "color": "#8fd0ff"
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "polvo",
+     "cantidad": 30,
+     "color": "#bfe6ff",
+     "opacidad": 0.5
+    },
+    {
+     "tipo": "pitagoras",
+     "y": 0.42,
+     "u": 0.072,
+     "progreso": 0.75,
+     "lados": {
+      "a": 0,
+      "b": 0
+     },
+     "numeros": {
+      "a": 0,
+      "b": 0,
+      "c": 0
+     },
+     "resaltar": [
+      {
+       "que": "c",
+       "ini": 0.2,
+       "fin": 9
+      }
+     ]
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura",
+     "anim": "idle",
+     "x": 0.84,
+     "y": 0.8,
+     "altura": 0.15,
+     "sombra": true
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "chispas",
+     "cantidad": 40,
+     "color": "#ffe14a"
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.12,
+     1.0
+    ],
+    "foco": [
+     0.6,
+     0.35
+    ]
+   },
+   "golpes": [
+    {
+     "t": 0.2,
+     "fuerza": 0.1,
+     "shake": 0.012,
+     "sfx": "impacto"
+    }
+   ],
+   "transicion": {
+    "tipo": "flash",
+    "dur": 0.2
+   }
+  },
+  {
+   "texto": "Ese lado mide cinco, porque cinco por cinco es veinticinco.",
+   "cielo": [
+    "#10224f",
+    "#2b2a7a",
+    "#8a3aa0"
+   ],
+   "capas": [
+    {
+     "tipo": "rayos",
+     "cantidad": 3,
+     "x": 0.2,
+     "opacidad": 0.07,
+     "color": "#8fd0ff"
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "polvo",
+     "cantidad": 30,
+     "color": "#bfe6ff",
+     "opacidad": 0.5
+    },
+    {
+     "tipo": "pitagoras",
+     "y": 0.42,
+     "u": 0.072,
+     "progreso": 0.75,
+     "lados": {
+      "a": 0,
+      "b": 0,
+      "c": 0.5
+     },
+     "numeros": {
+      "a": 0,
+      "b": 0,
+      "c": 0
+     },
+     "resaltar": [
+      {
+       "que": "c",
+       "ini": 0,
+       "fin": 9
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "t": "5 × 5 = 25",
+     "x": 0.5,
+     "y": 0.15,
+     "tam": 120,
+     "ini": 1.6,
+     "fin": 9,
+     "color": "#ffe14a"
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura",
+     "anim": "idle",
+     "x": 0.84,
+     "y": 0.8,
+     "altura": 0.15,
+     "sombra": true
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.1
+    ],
+    "foco": [
+     0.6,
+     0.4
+    ]
+   },
+   "sfx": [
+    {
+     "t": 0.5,
+     "tipo": "pop",
+     "vol": 0.7
+    },
+    {
+     "t": 1.6,
+     "tipo": "pop",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "texto": "Así que la escalera de Sakura debe medir cinco metros.",
+   "cielo": [
+    "#0b0626",
+    "#2a1560",
+    "#a2407f"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/sky/sun_moon/moon_full.png",
+     "ancho": 0.3,
+     "x": 0.74,
+     "y": 0.17,
+     "parallax": 0.03
+    },
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/backgrounds/themes/montanas_night.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#8a6fd0"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "parallax": 1.0
+    },
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/props/structures/watchtower_banner_b.png",
+     "ancho": 0.46,
+     "x": 0.8,
+     "y": 0.8,
+     "ancla": "abajo",
+     "parallax": 1.0
+    },
+    {
+     "tipo": "imagen",
+     "ruta": "assets/nivel2/extras/escalera_madera.png",
+     "altura": 0.27,
+     "x": 0.545,
+     "y": 0.8,
+     "ancla": "abajo",
+     "rot": -17,
+     "parallax": 1.0
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura_hd",
+     "anim": "lado_der",
+     "x": 0.2,
+     "y": 0.82,
+     "altura": 0.36,
+     "aura": "#ff4fd8",
+     "aura_fuerza": 0.3
+    },
+    {
+     "tipo": "texto",
+     "t": "5 METROS",
+     "x": 0.5,
+     "y": 0.2,
+     "tam": 140,
+     "ini": 1.2,
+     "fin": 9,
+     "color": "#ffe14a"
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.12
+    ],
+    "x": [
+     0,
+     0.1
+    ],
+    "foco": [
+     0.55,
+     0.62
+    ]
+   },
+   "transicion": {
+    "tipo": "latigazo",
+    "dur": 0.18
+   },
+   "sfx": [
+    {
+     "t": 1.2,
+     "tipo": "golpe_madera",
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "texto": "Esa es la regla: los dos cuadrados pequeños llenan el grande.",
+   "cielo": [
+    "#10224f",
+    "#2b2a7a",
+    "#8a3aa0"
+   ],
+   "capas": [
+    {
+     "tipo": "rayos",
+     "cantidad": 3,
+     "x": 0.2,
+     "opacidad": 0.07,
+     "color": "#8fd0ff"
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "polvo",
+     "cantidad": 30,
+     "color": "#bfe6ff",
+     "opacidad": 0.5
+    },
+    {
+     "tipo": "pitagoras",
+     "y": 0.42,
+     "u": 0.072,
+     "progreso": 0.75,
+     "numeros": {
+      "a": 0,
+      "b": 0,
+      "c": 0
+     },
+     "lados": {
+      "a": 0,
+      "b": 0,
+      "c": 0
+     },
+     "resaltar": [
+      {
+       "que": "a",
+       "ini": 0,
+       "fin": 1.2
+      },
+      {
+       "que": "b",
+       "ini": 1.2,
+       "fin": 2.4
+      },
+      {
+       "que": "c",
+       "ini": 2.4,
+       "fin": 9
+      }
+     ]
+    },
+    {
+     "tipo": "texto",
+     "t": "a² + b² = c²",
+     "x": 0.5,
+     "y": 0.15,
+     "tam": 120,
+     "ini": 0.4,
+     "fin": 9,
+     "color": "#ffe14a"
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura",
+     "anim": "idle",
+     "x": 0.84,
+     "y": 0.8,
+     "altura": 0.15,
+     "sombra": true
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.1
+    ],
+    "foco": [
+     0.5,
+     0.42
+    ]
+   },
+   "transicion": {
+    "tipo": "fundido",
+    "dur": 0.3
+   }
+  },
+  {
+   "texto": "¡Ya eres un ninja matemático!",
+   "cielo": [
+    "#2a1560",
+    "#8a3a8a",
+    "#ffb06b"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/sky/sun_moon/moon_full.png",
+     "ancho": 0.3,
+     "x": 0.74,
+     "y": 0.17,
+     "parallax": 0.03
+    },
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/backgrounds/themes/montanas_night.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#8a6fd0"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "parallax": 1.0
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura_hd",
+     "anim": "victoria",
+     "x": 0.5,
+     "y": 0.84,
+     "altura": 0.44,
+     "aura": "#ffe14a",
+     "aura_fuerza": 0.5
+    },
+    {
+     "tipo": "texto",
+     "t": "NINJA MATEMÁTICO",
+     "x": 0.5,
+     "y": 0.22,
+     "tam": 130,
+     "ini": 0.4,
+     "fin": 9
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "petalos",
+     "cantidad": 40
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.05,
+     1.0
+    ]
+   },
+   "sfx": [
+    {
+     "t": 0.4,
+     "tipo": "ding",
+     "vol": 0.8
+    },
+    {
+     "t": 0.5,
+     "tipo": "chispa",
+     "vol": 0.6
+    }
+   ],
+   "transicion": {
+    "tipo": "flash",
+    "dur": 0.2
+   }
+  }
+ ]
+}

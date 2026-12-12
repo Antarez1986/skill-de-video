@@ -1,0 +1,12 @@
+¿Cómo sabe un ninja qué largo debe tener su escalera?
+Con un truco muy antiguo: el teorema de Pitágoras.
+Un triángulo con una esquina cuadrada, como la de una hoja.
+Sus dos lados cortos miden tres y cuatro.
+Dibuja un cuadrado sobre cada lado.
+El de tres tiene nueve cuadraditos. El de cuatro, dieciséis.
+Ahora súmalos: nueve más dieciséis son veinticinco.
+¡Justo los cuadraditos del cuadrado del lado largo!
+Ese lado mide cinco, porque cinco por cinco es veinticinco.
+Así que la escalera de Sakura debe medir cinco metros.
+Esa es la regla: los dos cuadrados pequeños llenan el grande.
+¡Ya eres un ninja matemático!

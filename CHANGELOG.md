@@ -1,0 +1,24 @@
+# Cambios
+
+## v2 — voz, cámara, lecciones y repo completo
+**Voz**
+- `generar_voz.py`: voz frase a frase (edge-tts, Gemini TTS, ElevenLabs, Piper, espeak) con pausas por puntuación y marcas `[pausa 0.6]`, `[lento]`, `[rapido]`; escribe `voz.wav`, `tiempos.json` (palabras y frases) y `guion_voz.txt`. Prioridad: línea de comandos > `voz.json` > valores por defecto.
+- `mejorar_voz.py`: perfiles locución / enérgico / cálido / grabada / neutro (filtro de graves, ruido, de-esser, EQ, compresión, ambiente, normalización); ritmo y recorte de pausas opcionales.
+- `texto_tts.py`: números, años, decimales, %, unidades, ², ×, +, =, siglos romanos, abreviaturas y `pronunciaciones.json`.
+- `alinear_voz.py`: estimación por energía y pausas reales (inicio de frase: error medio 0,00 s frente a 0,37 s del método anterior en la prueba sintética); `mapear_a_guion()` reutilizable.
+
+**Cámara** (`render_short.py`)
+- Presets: empuje, retirada, revelación, mano, vértigo, órbita, latido, terremoto, caída, suspenso, impacto.
+- `motion_blur`, `profundidad` (desenfoque por parallax) y `desenfoque` por capa, `aberracion` (en golpes, flash y latigazo), `foco` animado, `pulso`, `mano`, textos `fijo`.
+- Latigazo con estela direccional; render por tramos (`--tramo`, `--unir-tramos`).
+
+**Contenido**
+- Capa `pitagoras` y guía de shorts educativos (`11`); lección de ejemplo; demo de cámara.
+- `revisar_short.py`: modo `--leccion`, aviso de poca variedad de cámara.
+- `autotest.py`: comprobación de todo el entorno en ~1 min.
+
+**Repo**
+- `referencias/` completo (1.123 imágenes) y resolvedor que acepta `assets/…` y `assets/environment/…`; se retira el `assets/` parcial de la raíz y `__pycache__`.
+
+## v1
+Primera versión: 5 pasos, renderizador, sonidos propios, revisión y banco de arte.

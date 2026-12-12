@@ -24,6 +24,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--video', required=True); ap.add_argument('--storyboard'); ap.add_argument('--guion')
     ap.add_argument('--tiempos'); ap.add_argument('--salida', default='revision')
+    ap.add_argument('--leccion', action='store_true', help='short educativo (mates, ciencia): no avisa por muchas cifras ni por pocos fondos distintos')
     ap.add_argument('--palabras-min', type=int, default=100); ap.add_argument('--palabras-max', type=int, default=130)
     a = ap.parse_args()
     os.makedirs(a.salida, exist_ok=True)
@@ -69,7 +70,7 @@ def main():
         largas = [f for f in frases if len(f.split()) > 14]
         (avisos if largas else ok).append(f'{len(largas)} frases de más de 14 palabras: «{largas[0][:60]}…»' if largas else 'Frases cortas (≤14 palabras)')
         cifras = re.findall(r'\d[\d.,]*|\b(?:uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|cien|mil|millones?)\b', t.lower())
-        (ok if len(cifras) <= 3 else avisos).append(f'{len(cifras)} cifras/números en el guion (máx. 3, si no se olvidan)')
+        if not a.leccion: (ok if len(cifras) <= 3 else avisos).append(f'{len(cifras)} cifras/números en el guion (máx. 3, si no se olvidan)')
         if frases and len(frases[-1].split()) > 12: avisos.append('La última frase es larga: debe ser corta y citable')
         else: ok.append('Última frase corta')
         if frases and len(frases[0].split()) > 12: avisos.append('La primera frase (gancho) es larga: ≤ 12 palabras')
@@ -84,7 +85,18 @@ def main():
         sin_mov = [i + 1 for i, e in planos if not e.get('camara') and not any(c.get('x') is not None and isinstance(c.get('x'), list) for c in e.get('capas', [])) and not e.get('golpes')]
         (avisos if sin_mov else ok).append(('Escenas sin cámara ni movimiento: ' + ', '.join(map(str, sin_mov))) if sin_mov else 'Todas las escenas tienen cámara o movimiento')
         fondos = {tuple(c.get('ruta', '') for c in e.get('capas', []) if c.get('parallax', 1) < .5 and c.get('tipo', 'imagen') == 'imagen') for e in es}
-        (ok if len(fondos) >= max(2, len(es) // 3) else avisos).append(f'{len(fondos)} fondos distintos en {len(es)} escenas (varía para que no se vea repetido)')
+        if not a.leccion: (ok if len(fondos) >= max(2, len(es) // 3) else avisos).append(f'{len(fondos)} fondos distintos en {len(es)} escenas (varía para que no se vea repetido)')
+        def tipo_cam(e):
+            cm = e.get('camara', {}) or {}
+            if cm.get('preset'): return cm['preset']
+            z = cm.get('zoom')
+            if isinstance(z, list) and len(z) == 2 and all(isinstance(v, (int, float)) for v in z): return 'zoom_in' if z[1] > z[0] else 'zoom_out'
+            if cm.get('x') or cm.get('y'): return 'paneo'
+            return 'estatica'
+        tcs = [tipo_cam(e) for e in es]
+        if len(es) >= 5:
+            top = max(set(tcs), key=tcs.count)
+            (avisos if tcs.count(top) / len(es) > .6 else ok).append(f'Movimientos de cámara: {dict((k, tcs.count(k)) for k in sorted(set(tcs)))} — varía (empuje, retirada, paneo, mano, vértigo…)')
         trans = {e.get('transicion', {}).get('tipo', 'corte') for e in es[1:]}
         (ok if len(trans) >= 2 else avisos).append('Transiciones: ' + ', '.join(sorted(trans)))
         if len(es) < 5: avisos.append(f'Solo {len(es)} escenas: un short de 45 s suele tener 10-18 planos (cambia de plano cada 2-4 s)')

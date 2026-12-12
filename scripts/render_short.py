@@ -77,6 +77,44 @@ def img_escalada(ruta, w, h):
     return img(ruta).resize((max(1, w), max(1, h)), Image.LANCZOS)
 
 
+PRESETS_CAMARA = {  # "camara": {"preset": "empuje"} → se pueden sobreescribir claves a mano
+    'empuje':     {'zoom': [1.0, 1.22], 'motion_blur': .35},
+    'retirada':   {'zoom': [1.22, 1.0], 'motion_blur': .35},
+    'revelacion': {'zoom': [1.4, 1.0], 'foco': {'de': [.5, .33], 'a': [.5, .5]}, 'motion_blur': .4},
+    'mano':       {'mano': .004, 'zoom': 1.05},
+    'vertigo':    {'zoom': [1.0, 1.45], 'vertigo': True, 'motion_blur': .3},
+    'orbita':     {'rot': [-3, 3], 'x': [-.12, .12], 'zoom': 1.1, 'motion_blur': .3},
+    'latido':     {'pulso': {'amp': .025, 'hz': 2.2}, 'zoom': 1.04},
+    'terremoto':  {'shake': .012, 'aberracion': 8, 'zoom': 1.06},
+    'caida':      {'y': [0, -.18], 'zoom': [1.0, 1.1], 'motion_blur': .4},
+    'suspenso':   {'zoom': [1.0, 1.12], 'mano': .0025, 'profundidad': .6},
+    'impacto':    {'zoom': [1.12, 1.0], 'aberracion': 10, 'motion_blur': .5},
+}
+
+
+def foco_en(spec, t, dur):
+    """foco: [fx,fy] fijo · {"de":[x,y],"a":[x,y],"ease":"suave","ini":s,"fin":s} animado (travelling del punto de interés)."""
+    if not spec: return .5, .5
+    if isinstance(spec, dict):
+        ini = spec.get('ini', 0.0); fin = spec.get('fin', dur)
+        u = 0.0 if fin <= ini else min(1, max(0, (t - ini) / (fin - ini))); u = EASES.get(spec.get('ease', 'suave'), EASES['suave'])(u)
+        return lerp(spec['de'][0], spec['a'][0], u), lerp(spec['de'][1], spec['a'][1], u)
+    return spec[0], spec[1]
+
+
+@lru_cache(maxsize=500)
+def img_desenfocada(ruta, w, h, radio):
+    return img_escalada(ruta, w, h).filter(ImageFilter.GaussianBlur(radio))
+
+
+def desenfoque_direccional(im, k):
+    """Estela horizontal (latigazo): promedio de copias desplazadas."""
+    if k < 2: return im
+    a = np.asarray(im, dtype=np.float32); n = 6
+    acc = sum(np.roll(a, int(k * j / (n - 1)) - k // 2, axis=1) for j in range(n)) / n
+    return Image.fromarray(np.clip(acc, 0, 255).astype(np.uint8))
+
+
 class Personajes:
     """Lee data/personajes.json + manifest.js (anclas de los pies) y entrega el fotograma de cada animación."""
     def __init__(self):
@@ -188,9 +226,14 @@ class Render:
         else: w = W
         w *= valor(c.get('escala'), t, dur, 1.0)
         h = w * im0.height / im0.width
-        im = img_escalada(c['ruta'], int(round(w / 4) * 4), int(round(h / 4) * 4))
-        if c.get('espejo'): im = ImageOps_mirror(im)
+        wq, hq = int(round(w / 4) * 4), int(round(h / 4) * 4)
         par = c.get('parallax', 0.0)
+        rad = c.get('desenfoque')
+        if rad is None and getattr(self, 'prof', 0) > 0:   # profundidad de campo automática por parallax
+            rad = self.prof * 7 * (.3 - par) / .3 if par < .3 else (min(12, self.prof * 9 * (par - 1.1) / .4) if par > 1.1 else 0)
+        rad = round((rad or 0) * self.s * 2) / 2
+        im = img_desenfocada(c['ruta'], wq, hq, rad) if rad >= 0.5 else img_escalada(c['ruta'], wq, hq)
+        if c.get('espejo'): im = ImageOps_mirror(im)
         x = valor(c.get('x', 0.5), t, dur, 0.5) * W - cam[0] * par * W
         y = valor(c.get('y', 0.5), t, dur, 0.5) * H - cam[1] * par * H
         if 'flotar' in c:
@@ -218,8 +261,10 @@ class Render:
         ruta, ax, ay, href = self.pj.fotograma(c['personaje'], anim, t_anim + c.get('desfase', 0))
         im0 = img(ruta)
         k = (c.get('altura', 0.28) * H) / href * valor(c.get('escala'), t, dur, 1.0)
+        if getattr(self, 'zoom_ahora', None): k /= max(1.0, self.zoom_ahora)     # vértigo: el sujeto conserva su tamaño en pantalla
         w, h = int(im0.width * k), int(im0.height * k)
-        im = img_escalada(ruta, w, h)
+        rad = round(c.get('desenfoque', 0) * self.s * 2) / 2
+        im = img_desenfocada(ruta, w, h, rad) if rad >= 0.5 else img_escalada(ruta, w, h)
         espejo = c.get('espejo', False)
         mira = self.pj.cat[c['personaje']].get('mira', 'derecha')
         if mira == 'izquierda': espejo = not espejo
@@ -283,6 +328,87 @@ class Render:
         ov = Image.new('RGBA', (W, H), col + (0,)); ov.putalpha(Image.fromarray(np.repeat(a, W, 1).astype(np.uint8)))
         L.alpha_composite(ov)
 
+    def capa_pitagoras(self, L, c, t, dur):
+        """Triángulo rectángulo con un cuadrado (de cuadraditos) sobre cada lado: para explicar Pitágoras.
+        Parámetros: catetos [3,4], x,y (centro), u (lado de un cuadradito, fracción del ancho), progreso (0-1:
+        0-.2 triángulo, .2-.5 cuadrados de los catetos, .5-.75 cuadrado de la hipotenusa),
+        lados {"a":t,"b":t,"c":t} (segundos en que aparece el número del lado), numeros {"a":t,"b":t,"c":t} (área en el centro),
+        resaltar [{"que":"a|b|c|angulo","ini":s,"fin":s}], cuadricula true."""
+        W, H = self.W, self.H
+        a, b = c.get('catetos', [3, 4]); hip = math.hypot(a, b); entero = abs(hip - round(hip)) < 1e-9
+        u = c.get('u', .07) * W
+        prog = valor(c.get('progreso'), t, dur, 1.0)
+        P0, P1, P2 = (0.0, 0.0), (float(a), 0.0), (0.0, -float(b))
+        dx, dy = P2[0] - P1[0], P2[1] - P1[1]; n = (-dy, dx)
+        mx, my = (P1[0] + P2[0]) / 2, (P1[1] + P2[1]) / 2
+        if n[0] * (P0[0] - mx) + n[1] * (P0[1] - my) > 0: n = (-n[0], -n[1])
+        cuads = {  # base V0-V1, lado hacia fuera
+            'a': (P0, P1, (0, a), a, '#ff4fd8'),
+            'b': (P0, P2, (-b, 0), b, '#4fd8ff'),
+            'c': (P1, P2, n, hip, '#ffd24a')}
+        xs = [-b, a + n[0], 0, a]; ys = [-b, -b + n[1], a]
+        cx0, cy0 = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+        ox, oy = c.get('x', .5) * W, c.get('y', .43) * H
+        P = lambda p: (ox + (p[0] - cx0) * u, oy + (p[1] - cy0) * u)
+        ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
+        sw = max(2, int(5 * self.s))
+        res = c.get('resaltar', [])
+        def activo(que):
+            return any(r.get('que') == que and r.get('ini', 0) <= t <= r.get('fin', dur) for r in res)
+        pulso = 0.5 + 0.5 * math.sin(t * 9)
+        # triángulo
+        k0 = EASES['suave'](min(1, prog / .2))
+        if k0 > 0:
+            T = [P(P0), P((P1[0] * k0, 0)), P((0, P2[1] * k0))]
+            d.polygon(T, fill=(255, 255, 255, 70), outline=None)
+            d.line(T + [T[0]], fill=(255, 255, 255, 255), width=sw + 2, joint='curve')
+            m = .38; ang = [P((0, 0)), P((m, 0)), P((m, -m)), P((0, -m))]
+            if k0 >= 1: d.line(ang[1:] + [ang[1]] if False else [ang[1], ang[2], ang[3]], fill=(255, 255, 255, 255), width=sw)
+            if activo('angulo'):
+                r = (0.9 + 0.25 * pulso) * u; px, py = P((0.3, -0.3))
+                d.ellipse((px - r, py - r, px + r, py + r), outline=(255, 225, 74, 255), width=sw + 2)
+        # cuadrados
+        ventanas = {'a': (.20, .38), 'b': (.32, .50), 'c': (.50, .75)}
+        for key in ('a', 'b', 'c'):
+            v0, v1, ex, lado, col = cuads[key]
+            f0, f1 = ventanas[key]; k = EASES['golpe'](min(1, max(0, (prog - f0) / (f1 - f0))))
+            if k <= 0: continue
+            e = (ex[0] * k, ex[1] * k)
+            V = [v0, v1, (v1[0] + e[0], v1[1] + e[1]), (v0[0] + e[0], v0[1] + e[1])]
+            rgb = hex_rgb(col); hl = activo(key)
+            alfa = 125 + (90 * pulso if hl else 0)
+            pts = [P(p) for p in V]
+            d.polygon(pts, fill=rgb + (int(alfa),))
+            nlin = int(round(lado)) if (key != 'c' or entero) else 0
+            if c.get('cuadricula', True) and nlin >= 2:
+                ed1 = (v1[0] - v0[0], v1[1] - v0[1])
+                for i in range(1, nlin):
+                    f = i / nlin
+                    p1 = (v0[0] + ed1[0] * f, v0[1] + ed1[1] * f); p2 = (p1[0] + e[0], p1[1] + e[1])
+                    d.line([P(p1), P(p2)], fill=(255, 255, 255, 120), width=max(1, int(2 * self.s)))
+                    q1 = (v0[0] + e[0] * f, v0[1] + e[1] * f); q2 = (q1[0] + ed1[0], q1[1] + ed1[1])
+                    d.line([P(q1), P(q2)], fill=(255, 255, 255, 120), width=max(1, int(2 * self.s)))
+            d.line(pts + [pts[0]], fill=(255, 255, 255, 255) if hl else rgb + (255,), width=sw + (4 if hl else 0), joint='curve')
+        L.alpha_composite(ov)
+        # números (encima de todo, con borde)
+        d = ImageDraw.Draw(L)
+        fb = hex_rgb('#1a0b2e')
+        def poner(txt, p, px_, col=(255, 255, 255)):
+            f = self.fuente(px_)
+            d.text(p, txt, font=f, anchor='mm', fill=col, stroke_width=max(2, int(px_ / 7)), stroke_fill=fb)
+        lad = c.get('lados', {})
+        vals = {'a': a, 'b': b, 'c': (int(round(hip)) if entero else round(hip, 1))}
+        pos = {'a': (a / 2, -0.5), 'b': (0.5, -b / 2), 'c': (a / 2 - 0.55 * (a / hip) * 0 - 0.5 * (b / hip) * .0 + 0.45 * (b / hip), -b / 2 + 0.45 * (a / hip))}
+        for key, tt in lad.items():
+            if t >= tt:
+                u_ = min(1, (t - tt) / .2); poner(str(vals[key]), P(pos[key]), int(1.0 * u * (0.5 + 0.5 * EASES["rebote"](u_))), (255, 225, 74))
+        for key, tt in c.get('numeros', {}).items():
+            if t >= tt:
+                v0, v1, ex, lado, col = cuads[key]
+                cen = ((v0[0] + v1[0]) / 2 + ex[0] / 2, (v0[1] + v1[1]) / 2 + ex[1] / 2)
+                u_ = min(1, (t - tt) / .25); area = int(round(lado * lado)) if (key != 'c' or entero) else round(hip * hip)
+                poner(str(area), P(cen), int(1.5 * u * (0.4 + 0.6 * EASES['rebote'](u_))))
+
     def capa_particulas(self, L, c, t, dur):
         W, H = self.W, self.H
         n = c.get('cantidad', 40); tipo = c.get('estilo', 'polvo'); col = hex_rgb(c.get('color', '#ffd0e8' if tipo == 'petalos' else '#ffffff'))
@@ -314,10 +440,40 @@ class Render:
         L.alpha_composite(ov.filter(ImageFilter.GaussianBlur(22 * self.s)))
 
     # ----- composición de una escena -----
+    def cam_cfg(self, e):
+        cm = dict(e.get('camara', {}))
+        base = dict(PRESETS_CAMARA.get(cm.pop('preset', None), {}))
+        base.update(cm); return base
+
+    def params_camara(self, cm, e, t, dur, t_muestra):
+        """Todos los parámetros de cámara en el instante t (segundos de la escena)."""
+        zoom = valor(cm.get('zoom'), t, dur, 1.0)
+        if cm.get('pulso'): zoom *= 1 + cm['pulso'].get('amp', .02) * math.sin(2 * math.pi * cm['pulso'].get('hz', 2) * t)
+        ab = cm.get('aberracion', 0.0); sh = cm.get('shake', 0.0)
+        for g in e.get('golpes', []):
+            d = g.get('dur', .22)
+            if g['t'] <= t <= g['t'] + d: zoom *= 1 + g.get('fuerza', .08) * (1 - (t - g['t']) / d) ** 2
+            if g['t'] <= t <= g['t'] + .35:
+                u = (t - g['t']) / .35; sh = max(sh, g.get('shake', 0.012) * (1 - u)); ab = max(ab, g.get('aberracion', 9) * (1 - u))
+        rot = valor(cm.get('rot'), t, dur, 0.0)
+        fx, fy = foco_en(cm.get('foco'), t, dur)
+        ox = oy = 0.0
+        if sh:
+            r = random.Random(int(t_muestra * 1000)); ox = r.uniform(-1, 1) * sh * self.W; oy = r.uniform(-1, 1) * sh * self.H
+        m = cm.get('mano', 0.0)
+        if m:  # pulso de cámara en mano: ruido suave y continuo (no aleatorio por fotograma)
+            ox += m * self.W * (.6 * math.sin(1.7 * t + 1.1) + .4 * math.sin(3.9 * t + 2.3))
+            oy += m * self.H * (.6 * math.sin(1.3 * t + 0.4) + .4 * math.sin(3.1 * t + 4.1))
+            rot += m * 90 * math.sin(1.1 * t + 3.0)
+        return zoom, rot, fx, fy, ox, oy, ab
+
     def escena(self, i, t_abs):
         e = self.sb['escenas'][i]; t = t_abs - e['_ini']; dur = e['_fin'] - e['_ini']
-        cm = e.get('camara', {})
+        cm = self.cam_cfg(e)
         cam = (valor(cm.get('x'), t, dur, 0.0), valor(cm.get('y'), t, dur, 0.0))
+        p0 = self.params_camara(cm, e, t, dur, t_abs)
+        self.zoom_ahora = p0[0] if cm.get('vertigo') else None      # vértigo (dolly zoom): el sujeto no crece, el fondo sí
+        self.prof = cm.get('profundidad', 0.0)                       # profundidad de campo automática
         L = self.cielo(e.get('cielo', ['#140a35', '#3b1a6b', '#c0507a']))
         for c in e.get('capas', []):
             tp = c.get('tipo', 'imagen')
@@ -328,32 +484,40 @@ class Render:
                 elif tp == 'rayos': self.capa_rayos(L, c, t, dur)
                 elif tp == 'suelo': self.capa_suelo(L, c, t, dur, cam)
                 elif tp == 'niebla': self.capa_niebla(L, c, t, dur)
-                elif tp == 'texto': self.texto_pop(L, c, t, dur)
+                elif tp == 'pitagoras': self.capa_pitagoras(L, c, t, dur)
+                elif tp == 'texto' and not c.get('fijo'): self.texto_pop(L, c, t, dur)
                 elif tp in CAPAS_MATES: CAPAS_MATES[tp](self, L, c, t, dur)
             except FileNotFoundError as ex:
                 print('⚠', ex)
-        zoom = valor(cm.get('zoom'), t, dur, 1.0)
-        # golpe de zoom (punch) en momentos concretos
-        for g in e.get('golpes', []):
-            if g['t'] <= t <= g['t'] + g.get('dur', .22):
-                u = (t - g['t']) / g.get('dur', .22); zoom *= 1 + g.get('fuerza', .08) * (1 - u) ** 2
-        rot = valor(cm.get('rot'), t, dur, 0.0)
-        fx, fy = (cm.get('foco') or [.5, .5])
-        sh = cm.get('shake', 0.0)
-        for g in e.get('golpes', []):
-            if g['t'] <= t <= g['t'] + .35: sh = max(sh, g.get('shake', 0.012) * (1 - (t - g['t']) / .35))
-        ox = oy = 0
-        if sh:
-            r = random.Random(int(t_abs * self.fps)); ox = r.uniform(-1, 1) * sh * self.W; oy = r.uniform(-1, 1) * sh * self.H
-        return self.camara(L.convert('RGB'), zoom, fx, fy, rot, ox, oy), e
+        rgb = L.convert('RGB')
+        mb = cm.get('motion_blur', 0.0)
+        if mb > 0:   # desenfoque de movimiento: promedia la cámara en 4 instantes dentro del «obturador»
+            n = 4; obt = mb * 1.2 / self.fps; muestras = []
+            for k in range(n):
+                tt = t + (k - (n - 1) / 2) * obt / (n - 1)
+                p = self.params_camara(cm, e, tt, dur, t_abs)
+                muestras.append(self.camara(rgb, *p[:6]))
+            im = Image.blend(Image.blend(muestras[0], muestras[1], .5), Image.blend(muestras[2], muestras[3], .5), .5)
+        else:
+            im = self.camara(rgb, *p0[:6])
+        for c in e.get('capas', []):   # textos «fijos»: no los afecta la cámara (rótulos, títulos de pantalla)
+            if c.get('tipo') == 'texto' and c.get('fijo'): self.texto_pop(im, c, t, dur)
+        return im, e, p0[6]
 
-    def camara(self, im, zoom, fx, fy, rot, ox, oy):
+    def camara(self, im, zoom, rot, fx, fy, ox, oy):
         if abs(zoom - 1) < 1e-4 and not rot and not ox and not oy: return im
         W, H = self.W, self.H; z = max(1.0, zoom) * (1.04 if rot else 1.0)
         cw, ch = W / z, H / z
         cx = min(max(fx * W + ox, cw / 2), W - cw / 2); cy = min(max(fy * H + oy, ch / 2), H - ch / 2)
         out = im.crop((int(cx - cw / 2), int(cy - ch / 2), int(cx + cw / 2), int(cy + ch / 2))).resize((W, H), Image.BICUBIC)
         return out.rotate(rot, resample=Image.BICUBIC) if rot else out
+
+    def aberracion(self, im, px):
+        """Separación de canales RGB (lente imperfecta): sube en impactos y se desvanece."""
+        k = int(round(px * self.s))
+        if k < 1: return im
+        r, g, b = im.split()
+        return Image.merge('RGB', (ImageChops.offset(r, k, 0), g, ImageChops.offset(b, -k, 0)))
 
     # ----- texto -----
     def texto_pop(self, L, c, t, dur):
@@ -449,30 +613,33 @@ class Render:
     # ----- fotograma final con transiciones -----
     def fotograma(self, t):
         i = self.escena_en(t); e = self.sb['escenas'][i]
-        im, _ = self.escena(i, t)
+        im, _, ab = self.escena(i, t)
         tr = e.get('transicion', {}) if i > 0 else {}
         td = tr.get('dur', 0.0); tipo = tr.get('tipo', 'corte')
         if tipo != 'corte' and td > 0 and t - e['_ini'] < td:
             u = (t - e['_ini']) / td
             if tipo == 'fundido':
-                prev, _ = self.escena(i - 1, min(t, self.sb['escenas'][i - 1]['_fin'] - 1e-3))
+                prev, _, _ = self.escena(i - 1, min(t, self.sb['escenas'][i - 1]['_fin'] - 1e-3))
                 im = Image.blend(prev, im, EASES['suave'](u))
             elif tipo == 'flash':
-                im = Image.blend(im, Image.new('RGB', im.size, (255, 255, 255)), (1 - u) ** 2 * 0.95)
+                im = Image.blend(im, Image.new('RGB', im.size, (255, 255, 255)), (1 - u) ** 2 * 0.95); ab = max(ab, 7 * (1 - u))
             elif tipo == 'latigazo':
                 k = int((1 - u) ** 2 * self.W * .35)
-                im = ImageChops.offset(im, k, 0).filter(ImageFilter.BoxBlur(max(1, int(k / 25))))
+                im = desenfoque_direccional(ImageChops.offset(im, k, 0), k // 2); ab = max(ab, 9 * (1 - u))
             elif tipo == 'zoom':
-                z = 1 + (1 - u) ** 2 * .35; im = self.camara(im, z, .5, .5, 0, 0, 0)
-            elif tipo in TRANS_EXTRA:
-                prev, _ = self.escena(i - 1, min(t, self.sb['escenas'][i - 1]['_fin'] - 1e-3))
+                z = 1 + (1 - u) ** 2 * .35; im = self.camara(im, z, 0, .5, .5, 0, 0); ab = max(ab, 6 * (1 - u))
+            elif tipo in TRANS_EXTRA:   # cortina, deslizar, subir, iris, persiana, pixelar, pop (transiciones.py)
+                prev, _, _ = self.escena(i - 1, min(t, self.sb['escenas'][i - 1]['_fin'] - 1e-3))
                 im = TRANS_EXTRA_FN(tipo, prev, im, u, tuple(int(tr.get('color', '#ffe14a').lstrip('#')[k:k + 2], 16) for k in (0, 2, 4)))
+        lk = {**self.sb.get('look', {}), **e.get('look', {})}
+        ab = max(ab, lk.get('aberracion', 0.0))
+        if ab: im = self.aberracion(im, ab)
         im = self.look(im, e, t)
         im = self.subtitulos(im, t)
         bp = self.sb.get('barra_progreso')
         if bp:   # barrita de avance arriba (ayuda a los niños a ver cuánto falta)
             d = ImageDraw.Draw(im); h = max(6, int(self.H * .007)); y = int(self.H * (bp.get('y', .045) if isinstance(bp, dict) else .045))
-            d.rounded_rectangle((self.W * .06, y, self.W * .94, y + h), radius=h // 2, fill=(255, 255, 255, 70) if im.mode == 'RGBA' else (60, 50, 90))
+            d.rounded_rectangle((self.W * .06, y, self.W * .94, y + h), radius=h // 2, fill=(60, 50, 90))
             d.rounded_rectangle((self.W * .06, y, self.W * (.06 + .88 * min(1, t / max(.1, self.dur))), y + h), radius=h // 2, fill=(255, 225, 74))
         return im
 
@@ -546,6 +713,8 @@ def main():
     ap.add_argument('--borrador', action='store_true')
     ap.add_argument('--solo-fotograma', type=float)
     ap.add_argument('--sin-audio', action='store_true')
+    ap.add_argument('--tramo', type=float, nargs=2, metavar=('INI', 'FIN'), help='renderiza solo ese tramo (segundos) SIN audio; luego únelos con --unir-tramos')
+    ap.add_argument('--unir-tramos', nargs='+', metavar='MP4', help='une los tramos (en orden) y les pone el audio mezclado')
     a = ap.parse_args()
     sb = json.load(open(a.storyboard, encoding='utf-8'))
     tiempos = json.load(open(a.tiempos, encoding='utf-8')) if a.tiempos and os.path.exists(a.tiempos) else None
@@ -558,7 +727,19 @@ def main():
     if a.solo_fotograma is not None:
         R.fotograma(a.solo_fotograma).save(a.salida); print('fotograma →', a.salida); return
     n = int(math.ceil(R.dur * fps))
-    print(f'{len(sb["escenas"])} escenas · {R.dur:.1f}s · {n} fotogramas · {W}x{H} @ {fps}fps')
+    f_ini, f_fin = 0, n
+    if a.tramo:
+        f_ini = max(0, int(round(a.tramo[0] * fps))); f_fin = n if a.tramo[1] >= R.dur else min(n, int(round(a.tramo[1] * fps)))
+        a.sin_audio = True
+    if a.unir_tramos:
+        tmp_wav = os.path.splitext(a.salida)[0] + '_audio.wav'
+        mezclar_audio(sb, R, a.voz or sb.get('voz'), tmp_wav)
+        lista = os.path.splitext(a.salida)[0] + '_lista.txt'
+        open(lista, 'w').write(''.join(f"file '{os.path.abspath(p)}'\n" for p in a.unir_tramos))
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lista, '-i', tmp_wav, '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
+                        '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.89:level=disabled', '-movflags', '+faststart', '-shortest', a.salida], check=True)
+        os.remove(lista); os.remove(tmp_wav); print('✔ unido →', a.salida); return
+    print(f'{len(sb["escenas"])} escenas · {R.dur:.1f}s · fotogramas {f_ini}-{f_fin} de {n} · {W}x{H} @ {fps}fps')
     tmp_wav = os.path.splitext(a.salida)[0] + '_audio.wav'
     voz = a.voz or sb.get('voz')
     con_audio = not a.sin_audio
@@ -570,10 +751,10 @@ def main():
     cmd += [a.salida]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     import time; t0 = time.time()
-    for f in range(n):
+    for f in range(f_ini, f_fin):
         p.stdin.write(R.fotograma(f / fps).tobytes())
-        if f % 60 == 0:
-            el = time.time() - t0; print(f'  {f}/{n}  ({el:.0f}s, faltan ~{el / max(1, f) * (n - f):.0f}s)', flush=True)
+        if (f - f_ini) % 60 == 0:
+            el = time.time() - t0; hechos = f - f_ini; print(f'  {f}/{f_fin}  ({el:.0f}s, faltan ~{el / max(1, hechos) * (f_fin - f):.0f}s)', flush=True)
     p.stdin.close(); p.wait()
     if con_audio and os.path.exists(tmp_wav): os.remove(tmp_wav)
     print('✔ listo →', a.salida)

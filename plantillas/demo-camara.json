@@ -1,0 +1,680 @@
+{
+ "titulo": "Demo de efectos de cámara",
+ "fps": 30,
+ "subtitulos": {
+  "activo": false
+ },
+ "musica": null,
+ "look": {
+  "vineta": 0.35,
+  "grano": 0.025,
+  "brillo_bloom": 0.2
+ },
+ "escenas": [
+  {
+   "dur": 3.4,
+   "cielo": [
+    "#0b0626",
+    "#2a1560",
+    "#a2407f"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/sky/sun_moon/moon_full.png",
+     "ancho": 0.3,
+     "x": 0.74,
+     "y": 0.17,
+     "parallax": 0.03
+    },
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/backgrounds/themes/montanas_night.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#8a6fd0"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2
+    },
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/props/structures/watchtower_banner_b.png",
+     "ancho": 0.46,
+     "x": 0.8,
+     "y": 0.8,
+     "ancla": "abajo",
+     "parallax": 1.0
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura_hd",
+     "anim": "frente",
+     "x": 0.35,
+     "y": 0.82,
+     "altura": 0.4,
+     "aura": "#ff4fd8",
+     "aura_fuerza": 0.3
+    },
+    {
+     "tipo": "texto",
+     "t": "preset: empuje",
+     "x": 0.5,
+     "y": 0.09,
+     "tam": 62,
+     "ini": 0,
+     "fin": 99,
+     "borde": 8,
+     "rebote": false,
+     "fijo": true
+    }
+   ],
+   "camara": {
+    "preset": "empuje"
+   }
+  },
+  {
+   "dur": 3.4,
+   "cielo": [
+    "#0b0626",
+    "#2a1560",
+    "#a2407f"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/sky/sun_moon/moon_full.png",
+     "ancho": 0.3,
+     "x": 0.74,
+     "y": 0.17,
+     "parallax": 0.03
+    },
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/backgrounds/themes/montanas_night.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#8a6fd0"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2
+    },
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/props/structures/watchtower_banner_b.png",
+     "ancho": 0.46,
+     "x": 0.8,
+     "y": 0.8,
+     "ancla": "abajo",
+     "parallax": 1.0
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura_hd",
+     "anim": "frente",
+     "x": 0.35,
+     "y": 0.82,
+     "altura": 0.4,
+     "aura": "#ff4fd8",
+     "aura_fuerza": 0.3
+    },
+    {
+     "tipo": "texto",
+     "t": "preset: revelacion",
+     "x": 0.5,
+     "y": 0.09,
+     "tam": 62,
+     "ini": 0,
+     "fin": 99,
+     "borde": 8,
+     "rebote": false,
+     "fijo": true
+    }
+   ],
+   "camara": {
+    "preset": "revelacion"
+   }
+  },
+  {
+   "dur": 3.4,
+   "cielo": [
+    "#0b0626",
+    "#2a1560",
+    "#a2407f"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/sky/sun_moon/moon_full.png",
+     "ancho": 0.3,
+     "x": 0.74,
+     "y": 0.17,
+     "parallax": 0.03
+    },
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/backgrounds/themes/montanas_night.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.3
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#8a6fd0"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2
+    },
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/props/structures/watchtower_banner_b.png",
+     "ancho": 0.46,
+     "x": 0.85,
+     "y": 0.8,
+     "ancla": "abajo",
+     "parallax": 1.0
+    },
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/props/lights/stone_lantern_a.png",
+     "ancho": 0.22,
+     "x": 0.1,
+     "y": 0.8,
+     "ancla": "abajo",
+     "parallax": 0.6
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura_hd",
+     "anim": "frente",
+     "x": 0.38,
+     "y": 0.82,
+     "altura": 0.42,
+     "aura": "#ff4fd8",
+     "aura_fuerza": 0.3
+    },
+    {
+     "tipo": "texto",
+     "t": "preset: vertigo (dolly zoom)",
+     "x": 0.5,
+     "y": 0.09,
+     "tam": 62,
+     "ini": 0,
+     "fin": 99,
+     "borde": 8,
+     "rebote": false,
+     "fijo": true
+    }
+   ],
+   "camara": {
+    "preset": "vertigo",
+    "foco": [
+     0.35,
+     0.6
+    ]
+   }
+  },
+  {
+   "dur": 3.4,
+   "cielo": [
+    "#0b0626",
+    "#2a1560",
+    "#a2407f"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/sky/sun_moon/moon_full.png",
+     "ancho": 0.3,
+     "x": 0.74,
+     "y": 0.17,
+     "parallax": 0.03
+    },
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/backgrounds/themes/montanas_night.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.35
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#8a6fd0"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2
+    },
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/props/structures/watchtower_banner_b.png",
+     "ancho": 0.46,
+     "x": 0.8,
+     "y": 0.8,
+     "ancla": "abajo",
+     "parallax": 1.0
+    },
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/props/lights/stone_lantern_a.png",
+     "ancho": 0.22,
+     "x": 0.12,
+     "y": 0.8,
+     "ancla": "abajo",
+     "parallax": 1.0
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura_hd",
+     "anim": "frente",
+     "x": 0.4,
+     "y": 0.82,
+     "altura": 0.4,
+     "aura": "#ff4fd8",
+     "aura_fuerza": 0.3
+    },
+    {
+     "tipo": "texto",
+     "t": "preset: orbita",
+     "x": 0.5,
+     "y": 0.09,
+     "tam": 62,
+     "ini": 0,
+     "fin": 99,
+     "borde": 8,
+     "rebote": false,
+     "fijo": true
+    }
+   ],
+   "camara": {
+    "preset": "orbita"
+   }
+  },
+  {
+   "dur": 3.4,
+   "cielo": [
+    "#0b0626",
+    "#2a1560",
+    "#a2407f"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/sky/sun_moon/moon_full.png",
+     "ancho": 0.3,
+     "x": 0.74,
+     "y": 0.17,
+     "parallax": 0.03
+    },
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/backgrounds/themes/montanas_night.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#8a6fd0"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2
+    },
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/props/structures/watchtower_banner_b.png",
+     "ancho": 0.46,
+     "x": 0.82,
+     "y": 0.8,
+     "ancla": "abajo",
+     "parallax": 1.0
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura_hd",
+     "anim": "frente",
+     "x": 0.42,
+     "y": 0.82,
+     "altura": 0.4,
+     "aura": "#ff4fd8",
+     "aura_fuerza": 0.3
+    },
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/props/lights/stone_lantern_a.png",
+     "ancho": 0.22,
+     "x": -0.02,
+     "y": 0.8,
+     "ancla": "abajo",
+     "parallax": 1.45,
+     "escala": 1.6
+    },
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/props/lights/stone_lantern_a.png",
+     "ancho": 0.22,
+     "x": 1.05,
+     "y": 0.8,
+     "ancla": "abajo",
+     "parallax": 1.45,
+     "escala": 1.5
+    },
+    {
+     "tipo": "texto",
+     "t": "mano + profundidad de campo",
+     "x": 0.5,
+     "y": 0.09,
+     "tam": 62,
+     "ini": 0,
+     "fin": 99,
+     "borde": 8,
+     "rebote": false,
+     "fijo": true
+    }
+   ],
+   "camara": {
+    "preset": "suspenso",
+    "foco": [
+     0.4,
+     0.62
+    ]
+   }
+  },
+  {
+   "dur": 3.4,
+   "cielo": [
+    "#0b0626",
+    "#2a1560",
+    "#a2407f"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/sky/sun_moon/moon_full.png",
+     "ancho": 0.3,
+     "x": 0.74,
+     "y": 0.17,
+     "parallax": 0.03
+    },
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/backgrounds/themes/montanas_night.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#8a6fd0"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2
+    },
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/props/structures/watchtower_banner_b.png",
+     "ancho": 0.46,
+     "x": 0.8,
+     "y": 0.8,
+     "ancla": "abajo",
+     "parallax": 1.0
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura_hd",
+     "anim": "golpe",
+     "x": 0.4,
+     "y": 0.84,
+     "altura": 0.42,
+     "aura": "#ffe14a",
+     "aura_fuerza": 0.5
+    },
+    {
+     "tipo": "texto",
+     "t": "impacto: golpe + aberración + motion blur",
+     "x": 0.5,
+     "y": 0.09,
+     "tam": 62,
+     "ini": 0,
+     "fin": 99,
+     "borde": 8,
+     "rebote": false,
+     "fijo": true
+    }
+   ],
+   "camara": {
+    "preset": "impacto"
+   },
+   "golpes": [
+    {
+     "t": 0.3,
+     "fuerza": 0.14,
+     "shake": 0.018,
+     "aberracion": 12,
+     "sfx": "impacto"
+    },
+    {
+     "t": 1.9,
+     "fuerza": 0.1,
+     "shake": 0.012,
+     "aberracion": 9
+    }
+   ],
+   "transicion": {
+    "tipo": "flash",
+    "dur": 0.2
+   }
+  },
+  {
+   "dur": 3.4,
+   "cielo": [
+    "#0b0626",
+    "#2a1560",
+    "#a2407f"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/sky/sun_moon/moon_full.png",
+     "ancho": 0.3,
+     "x": 0.74,
+     "y": 0.17,
+     "parallax": 0.03
+    },
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/backgrounds/themes/montanas_night.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#8a6fd0"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2
+    },
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/props/structures/watchtower_banner_b.png",
+     "ancho": 0.46,
+     "x": 0.8,
+     "y": 0.8,
+     "ancla": "abajo",
+     "parallax": 1.0
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura_hd",
+     "anim": "frente",
+     "x": 0.35,
+     "y": 0.82,
+     "altura": 0.4,
+     "aura": "#ff4fd8",
+     "aura_fuerza": 0.3
+    },
+    {
+     "tipo": "texto",
+     "t": "transición: latigazo",
+     "x": 0.5,
+     "y": 0.09,
+     "tam": 62,
+     "ini": 0,
+     "fin": 99,
+     "borde": 8,
+     "rebote": false,
+     "fijo": true
+    }
+   ],
+   "camara": {
+    "preset": "latido"
+   },
+   "transicion": {
+    "tipo": "latigazo",
+    "dur": 0.25
+   }
+  },
+  {
+   "dur": 3.4,
+   "cielo": [
+    "#0b0626",
+    "#2a1560",
+    "#a2407f"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/sky/sun_moon/moon_full.png",
+     "ancho": 0.3,
+     "x": 0.74,
+     "y": 0.17,
+     "parallax": 0.03
+    },
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/backgrounds/themes/montanas_night.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.1
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#8a6fd0"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2
+    },
+    {
+     "tipo": "imagen",
+     "ruta": "assets/environment/props/structures/watchtower_banner_b.png",
+     "ancho": 0.46,
+     "x": 0.82,
+     "y": 0.8,
+     "ancla": "abajo",
+     "parallax": 1.0
+    },
+    {
+     "tipo": "personaje",
+     "personaje": "sakura_hd",
+     "anim": "frente",
+     "x": 0.2,
+     "y": 0.82,
+     "altura": 0.4,
+     "aura": "#ff4fd8",
+     "aura_fuerza": 0.3
+    },
+    {
+     "tipo": "texto",
+     "t": "foco animado (travelling)",
+     "x": 0.5,
+     "y": 0.09,
+     "tam": 62,
+     "ini": 0,
+     "fin": 99,
+     "borde": 8,
+     "rebote": false,
+     "fijo": true
+    }
+   ],
+   "camara": {
+    "zoom": 1.5,
+    "foco": {
+     "de": [
+      0.3,
+      0.62
+     ],
+     "a": [
+      0.85,
+      0.62
+     ],
+     "ini": 0.2,
+     "fin": 3.0
+    }
+   }
+  }
+ ]
+}

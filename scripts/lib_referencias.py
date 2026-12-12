@@ -4,7 +4,7 @@
 Orden de búsqueda de una ruta del repo (ej. 'assets/characters/sakura/run_00.png'):
   1) carpeta indicada en la variable de entorno NINJAX_REPO
   2) repo clonado por sincronizar_repo.py  -> <skill>/referencias_repo/Luis
-  3) paquete incluido en la skill          -> <skill>/referencias   (webp comprimido)  ó  <skill>/assets (disposición plana)
+  3) paquete incluido en la skill          -> <skill>/referencias   (webp comprimido)
 Siempre prueba la extensión pedida, .png y .webp.
 """
 import os, json, re
@@ -13,16 +13,25 @@ RAIZ_SKILL = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 
 
 def raices():
+    """Carpetas donde buscar imágenes `assets/...` (en este orden, la primera que tenga el archivo gana)."""
     r = []
     env = os.environ.get('NINJAX_REPO')
     if env:
         r.append(env)
     r.append(os.path.join(os.getcwd(), 'assets_propios'))   # tu arte nuevo del proyecto (rutas assets/...)
-    r.append(os.path.join(RAIZ_SKILL, 'referencias_repo', 'Luis'))
-    r.append(os.path.join(RAIZ_SKILL, 'referencias'))
-    if os.path.isdir(os.path.join(RAIZ_SKILL, 'assets')):   # disposición plana (assets/ junto a SKILL.md)
-        r.append(RAIZ_SKILL)
+    r.append(os.path.join(RAIZ_SKILL, 'referencias_repo', 'Luis'))   # repo clonado: calidad original
+    r.append(os.path.join(RAIZ_SKILL, 'referencias'))               # paquete incluido en la skill (webp)
+    r.append(RAIZ_SKILL)                                            # por si alguien dejó assets/ en la raíz de la skill
     return [x for x in r if os.path.isdir(x)]
+
+
+def _variantes(ruta):
+    """La misma imagen puede estar con o sin la carpeta 'environment/' (dos organizaciones del repo)."""
+    v = [ruta]
+    if '/environment/' in ruta: v.append(ruta.replace('/environment/', '/', 1))
+    elif ruta.startswith('assets/') and not ruta.startswith('assets/environment/'):
+        v.append('assets/environment/' + ruta[len('assets/'):])
+    return v
 
 
 def resolver(ruta):
@@ -30,13 +39,14 @@ def resolver(ruta):
     if os.path.isabs(ruta) and os.path.exists(ruta): return ruta
     if os.path.exists(ruta) and not ruta.startswith('assets/'): return ruta   # archivo suelto del proyecto
     ruta = ruta.replace('\\', '/').lstrip('/')
-    base, ext = os.path.splitext(ruta)
-    exts = [ext] + [e for e in ('.png', '.webp') if e != ext]
-    for raiz in raices():
-        for e in exts:
-            p = os.path.join(raiz, base + e)
-            if os.path.exists(p):
-                return p
+    for var in _variantes(ruta):
+        base, ext = os.path.splitext(var)
+        exts = [ext] + [e for e in ('.png', '.webp') if e != ext]
+        for raiz in raices():
+            for e in exts:
+                p = os.path.join(raiz, base + e)
+                if os.path.exists(p):
+                    return p
     return None
 
 
