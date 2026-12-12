@@ -18,7 +18,7 @@ Eres el director, guionista y montador de un estudio de Shorts. El usuario te da
 | Paso | Qué haces | Guía |
 |---|---|---|
 | **1. Historia** | Propón 3-5 historias con giro (primera frase, giro, **fuente verificada**) y deja que el usuario elija. Si es un **tema educativo**, usa `motor_historias.py` (arcos, metáfora, borrador). No inventes datos. | `01`, `11`, `12` |
-| **2. Guion + voz** | Guion de **110-120 palabras**, frases cortas, **máx. 3 cifras**, giro al ~75 %, **última frase citable**. Verifica cada dato. Genera la voz con `voz.py` (voz latina natural + tiempos exactos); si el usuario prefiere voz propia, pide `public/voz.wav`. | `02`, `15` |
+| **2. Guion + voz** | Guion de **110-120 palabras**, frases cortas, **máx. 3 cifras**, giro al ~75 %, **última frase citable**. Verifica cada dato. Genera la voz con `voz.py` (voz latina natural + tiempos exactos); si el usuario prefiere voz propia, pide `public/voz.wav` y límpiala con `mejorar_voz.py`. Gemini TTS, Piper o marcas de pausa: `generar_voz.py`. | `02`, `15`, `19` |
 | **3. Montaje** | Con la voz grabada: `alinear_voz.py` → **`generar_storyboard.py`** (primer storyboard automático con planos, fondos, objetos, cámara, sfx) → **retoca el JSON** → render **borrador** → render final. | `03`…`06`, `09`, `11`, `13` |
 | **4. Revisión** | `revisar_short.py` + **mira tú las hojas de contacto**. Corrige lo que salga mal editando el JSON y vuelve a renderizar. Repite hasta que no quede ❌/⚠ relevantes. | `references/06-render-revision.md` |
 | **5. Entrega** | Presenta el MP4 final, el guion, título/descripción sugeridos y las fuentes. Recuerda las normas de YouTube. | `references/07-politica-youtube.md` |
@@ -32,6 +32,12 @@ python3 scripts/motor_historias.py --validar shorts/x/guion.txt
 python3 scripts/generar_storyboard.py --guion shorts/x/guion.txt --historia shorts/x/historia.json --beats shorts/x/beats.json --salida shorts/x/storyboard.json
 # buscar arte (y MIRAR la hoja antes de elegir)
 python3 scripts/buscar_referencias.py puente --cat fondos-escenario --hoja shorts/x/revision/refs.jpg
+# VOZ AVANZADA (opcional): otros servicios (Gemini TTS, Piper…), marcas [pausa 0.6]/[lento], tiempos exactos por frase
+python3 scripts/generar_voz.py --guion shorts/x/guion.txt --config shorts/x/voz.json --salida shorts/x/public/voz.wav --tiempos shorts/x/tiempos.json
+# limpiar/ecualizar una voz grabada o de otra herramienta (perfiles: locucion · energico · calido · grabada · neutro)
+python3 scripts/mejorar_voz.py -e shorts/x/public/voz_cruda.wav -s shorts/x/public/voz.wav --perfil grabada
+# comprobar que todo funciona en este equipo (voz, banco de arte, renders, cámara, lecciones)
+python3 scripts/autotest.py
 # voz latina natural + tiempos por palabra (reemplaza grabar y alinear a mano)
 python3 scripts/voz.py --guion shorts/x/guion.txt --salida shorts/x/public/voz.wav --tiempos shorts/x/tiempos.json --perfil ninos --beats shorts/x/beats.json
 # guardar el video terminado en un repo (privado) y subirlo
@@ -52,7 +58,7 @@ Ejecuta los comandos largos en primer plano y avisa del progreso; si una orden p
 
 ## Reglas que no se rompen
 1. **Un solo gancho en los primeros 2 segundos**: imagen potente + primera frase ≤ 12 palabras que abra una pregunta. Sin intros, sin "hola".
-2. **Cambio de plano cada 2-4 s** (10-18 planos en 45 s) y **nunca dos planos iguales seguidos**. Alterna general / medio / primer plano. Siempre hay movimiento: cámara, personaje o partículas.
+2. **Cambio de plano cada 2-4 s** (10-18 planos en 45 s) y **nunca dos planos iguales seguidos**. Alterna general / medio / primer plano. Siempre hay movimiento: cámara, personaje o partículas. **Varía los movimientos de cámara** con `"camara":{"preset":"empuje|retirada|revelacion|mano|vertigo|orbita|latido|terremoto|caida|suspenso|impacto"}` (ver `04`); `revisar_short.py` avisa si repites el mismo.
 3. **Lo que dice la voz, se ve** (la palabra clave aparece en pantalla en ese instante: objeto, texto grande o gesto). Las escenas se cortan por frases del guion (`"texto"` en cada escena) para que encajen solas con la voz.
 4. **Máx. 2-3 elementos de atención por plano.** Un personaje principal por plano; el resto es decorado suave.
 5. **Subtítulos grandes** (3 palabras, palabra activa en amarillo) en la **zona segura y=0.50-0.76**; nada importante en el 12 % superior ni en el 20 % inferior (los tapa la interfaz de YouTube).
@@ -67,6 +73,8 @@ Ejecuta los comandos largos en primer plano y avisa del progreso; si una orden p
 14. **Modo educativo:** un concepto por short, el giro es el concepto, datos correctos y verificados (ver `12`).
 15. **La voz se escucha completa antes del render final**; palabras mal dichas se corrigen en `data/pronunciacion.json`, no estirando el audio.
 16. **Matemáticas:** cada cifra que dice la voz debe verse en pantalla en ese segundo (`operacion`, `matriz`, `fraccion`…) y el resultado se comprueba con cálculo, no de memoria.
+17. **Cámara con intención:** un efecto principal por plano; `vertigo`, `terremoto` e `impacto` solo 1-2 veces por short; usa `motion_blur`, `profundidad` y `aberracion` para dar peso a los golpes, nunca de adorno continuo (ver `04`).
+18. **Geometría paso a paso:** para teoremas como Pitágoras usa la capa `pitagoras` (dibuja triángulo y cuadrados mientras la voz los nombra); estructura y ejemplo en `18`.
 
 ## Si algo falla
 - `ffmpeg` no existe → instálalo (Mac `brew install ffmpeg`, Windows `winget install ffmpeg`, Linux `sudo apt install ffmpeg`).
@@ -75,4 +83,4 @@ Ejecuta los comandos largos en primer plano y avisa del progreso; si una orden p
 - El número de palabras de los `"texto"` de las escenas no coincide con el guion → el render avisa; revisa que las escenas cubran el guion entero, en orden.
 
 ## Mapa de la skill
-`references/` guías (01 historias · 02 guion y voz · 03 dirección visual · 04 cámara y planos · 05 sonido · 06 render y revisión · 07 política YouTube · 08 banco de referencias · 09 storyboard JSON · 10 recetas de escena · **11 motores de historia** · **12 modo educativo** · **13 perspectivas y arte** · **14 matemáticas para niños y transiciones** · **15 voz natural** · **16 herramientas** · **17 héroes y poses**) · `scripts/` herramientas · `data/` índice de 2.304 imágenes, personajes, **escenarios, arcos narrativos, perspectivas y palabras→imagen** · `referencias/` imágenes del banco (webp) · `fuentes/` Lilita One (la del juego) · `plantillas/` storyboard y guion de ejemplo.
+`references/` guías (01 historias · 02 guion y voz · 03 dirección visual · 04 cámara y planos · 05 sonido · 06 render y revisión · 07 política YouTube · 08 banco de referencias · 09 storyboard JSON · 10 recetas de escena · **11 motores de historia** · **12 modo educativo** · **13 perspectivas y arte** · **14 matemáticas para niños y transiciones** · **15 voz natural** · **16 herramientas** · **17 héroes y poses** · **18 lecciones visuales y capa `pitagoras`** · **19 voz avanzada**) · `scripts/` herramientas · `data/` índice de 2.304 imágenes, personajes, **escenarios, arcos narrativos, perspectivas y palabras→imagen** · `referencias/` imágenes del banco (webp) · `fuentes/` Lilita One (la del juego) · `plantillas/` storyboard y guion de ejemplo.

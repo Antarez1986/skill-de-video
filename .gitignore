@@ -4,3 +4,7 @@ ejemplos/*/salida/
 shorts/
 __pycache__/
 *.pyc
+referencias_repo/
+assets_propios/
+*_audio.wav
+.DS_Store

@@ -10,3 +10,10 @@ Skill para Google Antigravity: convierte un **tema**, una idea o un guion (con *
 Requisitos: Python 3.9+, ffmpeg, `pip install pillow numpy`.
 
 Probar que todo funciona: `python3 scripts/probar_motores.py` (genera un storyboard de ejemplo y un fotograma).
+
+## Novedades v2 (cámara, voz avanzada, lecciones) — ver `CHANGELOG.md`
+- **Cámara:** 11 presets (empuje, revelación, mano, **vértigo/dolly zoom**, órbita, impacto…), desenfoque de movimiento, profundidad de campo, aberración cromática, travelling del foco, textos fijos y latigazo con estela. Demo: `plantillas/demo-camara.json`.
+- **Voz avanzada:** `generar_voz.py` (Gemini TTS, Piper, ElevenLabs, edge; marcas de pausa), `mejorar_voz.py` (perfiles de estudio), `texto_tts.py` y `alinear_voz.py` por pausas reales.
+- **Lecciones:** capa `pitagoras` + render por tramos (`--tramo`, `--unir-tramos`).
+- **Comprobación:** `python3 scripts/autotest.py` (≈1 min) además de `scripts/probar_motores.py`.
+

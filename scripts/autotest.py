@@ -68,4 +68,9 @@ if __name__ == '__main__':
     prueba('render: historia de ejemplo', lambda: render_un_fotograma('historia-ejemplo.json', 3.0))
     prueba('render: lección de Pitágoras', lambda: render_un_fotograma('leccion-pitagoras.json', 20.0))
     prueba('render: efectos de cámara', lambda: render_un_fotograma('demo-camara.json', 11.0))
+    def t_motores():
+        r = subprocess.run([sys.executable, os.path.join(AQUI, 'probar_motores.py')], capture_output=True, text=True)
+        if r.returncode: raise RuntimeError((r.stdout + r.stderr)[-300:])
+        return 'tema → historia → storyboard → fotograma'
+    if os.path.exists(os.path.join(AQUI, 'probar_motores.py')): prueba('motor de historias + storyboard automático', t_motores)
     print(f'\n{ok} bien · {fallos} con problemas'); sys.exit(1 if fallos else 0)

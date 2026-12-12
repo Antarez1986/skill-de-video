@@ -13,12 +13,13 @@
 - Latigazo con estela direccional; render por tramos (`--tramo`, `--unir-tramos`).
 
 **Contenido**
-- Capa `pitagoras` y guía de shorts educativos (`11`); lección de ejemplo; demo de cámara.
+- Capa `pitagoras` y guía de shorts educativos (`18`); lección de ejemplo; demo de cámara.
 - `revisar_short.py`: modo `--leccion`, aviso de poca variedad de cámara.
 - `autotest.py`: comprobación de todo el entorno en ~1 min.
 
 **Repo**
-- `referencias/` completo (1.123 imágenes) y resolvedor que acepta `assets/…` y `assets/environment/…`; se retira el `assets/` parcial de la raíz y `__pycache__`.
+- Resolvedor de imágenes que acepta `assets/…` y `assets/environment/…`, en `referencias/` o en `assets/` plano.
+- Integrado con el trabajo previo del repo: motor de historias, generador de storyboard, `voz.py`, capas de mates y 7 transiciones nuevas (todo sigue funcionando; ver `probar_motores.py`).
 
 ## v1
 Primera versión: 5 pasos, renderizador, sonidos propios, revisión y banco de arte.
