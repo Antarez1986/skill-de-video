@@ -1,6 +1,6 @@
 ---
 name: estudio-shorts
-description: Crea YouTube Shorts verticales 9:16 (25-60 s) con historias reales con giro, locución, cámara cinematográfica, sonido propio y revisión de calidad, usando el arte del juego NINJA X del usuario (repo luisalbertocaceres2586-cell/Luis) como referencia de estilo, personajes, fondos y decoraciones. Úsala cuando el usuario dé una idea, un guion o pida "haz un short / video corto / vídeo vertical", o mencione estudio-shorts, historia con giro, stickman o shorts con Antigravity.
+description: Crea YouTube Shorts y videos cortos verticales 9:16 (25-60 s) que explican un tema con una historia entretenida con giro (modo educativo incluido), con motor de historias, generador de storyboard, 15 perspectivas de cámara, locución, cámara cinematográfica, sonido propio y revisión de calidad, usando el arte del juego NINJA X del usuario (repo luisalbertocaceres2586-cell/Luis) como referencia de estilo, personajes, fondos y decoraciones. Úsala cuando el usuario dé un tema, una idea o un guion, o pida "haz un short / video corto / vídeo vertical / explica X con una historia", o mencione estudio-shorts, historia con giro, stickman o shorts con Antigravity.
 ---
 
 # Estudio Shorts — de idea o guion a video terminado
@@ -17,14 +17,19 @@ Eres el director, guionista y montador de un estudio de Shorts. El usuario te da
 ## Los 5 pasos (el orden importa)
 | Paso | Qué haces | Guía |
 |---|---|---|
-| **1. Historia** | Propón 3-5 historias reales con giro (primera frase, giro, **fuente verificada**) y deja que el usuario elija. No inventes datos. | `references/01-historias.md` |
+| **1. Historia** | Propón 3-5 historias con giro (primera frase, giro, **fuente verificada**) y deja que el usuario elija. Si es un **tema educativo**, usa `motor_historias.py` (arcos, metáfora, borrador). No inventes datos. | `01`, `11`, `12` |
 | **2. Guion + voz** | Guion de **110-120 palabras**, frases cortas, **máx. 3 cifras**, giro al ~75 %, **última frase citable**. Verifica cada dato. Entrega el texto para locutar y pide `public/voz.wav`. | `references/02-guion-voz.md` |
-| **3. Montaje** | Con la voz grabada: `alinear_voz.py` (tiempos por palabra) → escribe `storyboard.json` (escenas, personajes, fondos, cámara, sfx) → render **borrador** → render final. | `references/03`…`06`, `09` |
+| **3. Montaje** | Con la voz grabada: `alinear_voz.py` → **`generar_storyboard.py`** (primer storyboard automático con planos, fondos, objetos, cámara, sfx) → **retoca el JSON** → render **borrador** → render final. | `03`…`06`, `09`, `11`, `13` |
 | **4. Revisión** | `revisar_short.py` + **mira tú las hojas de contacto**. Corrige lo que salga mal editando el JSON y vuelve a renderizar. Repite hasta que no quede ❌/⚠ relevantes. | `references/06-render-revision.md` |
 | **5. Entrega** | Presenta el MP4 final, el guion, título/descripción sugeridos y las fuentes. Recuerda las normas de YouTube. | `references/07-politica-youtube.md` |
 
 ## Comandos (desde la carpeta de la skill; las rutas del short son relativas a su carpeta)
 ```bash
+# motor de historias: tema → estructura + borrador; validar guion; storyboard automático
+python3 scripts/motor_historias.py --listar
+python3 scripts/motor_historias.py --tema "…" --arco mision_aprendiz --lugar "…" --pregunta "…" --problema "…" --regla "…" --hechos "a|b|c" --remate "…" --salida shorts/x
+python3 scripts/motor_historias.py --validar shorts/x/guion.txt
+python3 scripts/generar_storyboard.py --guion shorts/x/guion.txt --historia shorts/x/historia.json --beats shorts/x/beats.json --salida shorts/x/storyboard.json
 # buscar arte (y MIRAR la hoja antes de elegir)
 python3 scripts/buscar_referencias.py puente --cat fondos-escenario --hoja shorts/x/revision/refs.jpg
 # tiempos de cada palabra a partir de la voz (usa whisper si está; si no, estima)
@@ -52,6 +57,8 @@ Ejecuta los comandos largos en primer plano y avisa del progreso; si una orden p
 10. **Revisa mirando**: el informe automático no ve si un personaje flota o un texto tapa la cara. Abre las hojas de contacto y las fotos sueltas; corrige y re-renderiza antes de entregar.
 11. **No gastes de más**: borrador primero, final una sola vez; los cambios se hacen en el JSON, no reescribiendo código. No modifiques los scripts salvo que falle algo (y entonces explica qué cambiaste).
 12. Nunca guardes tokens/claves en archivos del proyecto ni de la skill.
+13. **El storyboard automático es un borrador de dirección, no el final**: siempre mira el borrador y corrige planos, objetos y textos que no encajen (el generador acierta ~80 %).
+14. **Modo educativo:** un concepto por short, el giro es el concepto, datos correctos y verificados (ver `12`).
 
 ## Si algo falla
 - `ffmpeg` no existe → instálalo (Mac `brew install ffmpeg`, Windows `winget install ffmpeg`, Linux `sudo apt install ffmpeg`).
@@ -60,4 +67,4 @@ Ejecuta los comandos largos en primer plano y avisa del progreso; si una orden p
 - El número de palabras de los `"texto"` de las escenas no coincide con el guion → el render avisa; revisa que las escenas cubran el guion entero, en orden.
 
 ## Mapa de la skill
-`references/` guías (01 historias · 02 guion y voz · 03 dirección visual · 04 cámara y planos · 05 sonido · 06 render y revisión · 07 política YouTube · 08 banco de referencias · 09 storyboard JSON · 10 recetas de escena) · `scripts/` herramientas · `data/` índice de 1.105 imágenes y catálogo de personajes · `referencias/` imágenes del banco (webp) · `fuentes/` Lilita One (la del juego) · `plantillas/` storyboard y guion de ejemplo.
+`references/` guías (01 historias · 02 guion y voz · 03 dirección visual · 04 cámara y planos · 05 sonido · 06 render y revisión · 07 política YouTube · 08 banco de referencias · 09 storyboard JSON · 10 recetas de escena · **11 motores de historia** · **12 modo educativo** · **13 perspectivas y arte**) · `scripts/` herramientas · `data/` índice de 1.427 imágenes, personajes, **escenarios, arcos narrativos, perspectivas y palabras→imagen** · `referencias/` imágenes del banco (webp) · `fuentes/` Lilita One (la del juego) · `plantillas/` storyboard y guion de ejemplo.

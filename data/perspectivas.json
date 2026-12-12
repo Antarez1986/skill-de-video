@@ -1,0 +1,353 @@
+{
+ "_leeme": "Perspectivas/planos para generar_storyboard.py. tamano: general|medio|primer|detalle. hd = animación de sakura_hd; basico = animación para sakura/kage/mago_del_caos. camara usa la sintaxis del storyboard (09). Los planos nunca se repiten dos veces seguidas.",
+ "perspectivas": {
+  "general_lado": {
+   "nombre": "General lateral (viaje)",
+   "tamano": "general",
+   "hd": "correr_lado",
+   "basico": "run",
+   "altura": 0.3,
+   "x": [
+    0.25,
+    0.6
+   ],
+   "y": 0.8,
+   "camara": {
+    "zoom": [
+     1.0,
+     1.1
+    ],
+    "foco": [
+     0.5,
+     0.7
+    ],
+    "x": [
+     0,
+     0.3
+    ]
+   },
+   "uso": "viaje, persecución, avance"
+  },
+  "general_quieto": {
+   "nombre": "General de situación",
+   "tamano": "general",
+   "hd": "idle",
+   "basico": "idle",
+   "altura": 0.22,
+   "x": 0.5,
+   "y": 0.8,
+   "camara": {
+    "zoom": [
+     1.0,
+     1.22
+    ],
+    "foco": [
+     0.5,
+     0.62
+    ]
+   },
+   "uso": "abrir lugar, mostrar escala"
+  },
+  "medio_frente": {
+   "nombre": "Medio de frente",
+   "tamano": "medio",
+   "hd": "frente",
+   "basico": "idle",
+   "altura": 0.5,
+   "x": 0.5,
+   "y": 0.86,
+   "camara": {
+    "zoom": [
+     1.04,
+     1.14
+    ],
+    "foco": [
+     0.5,
+     0.6
+    ]
+   },
+   "uso": "diálogo, duda, explicación"
+  },
+  "medio_3_4": {
+   "nombre": "Medio tres cuartos",
+   "tamano": "medio",
+   "hd": "3_4_frente_der",
+   "basico": "idle",
+   "altura": 0.5,
+   "x": 0.45,
+   "y": 0.86,
+   "camara": {
+    "zoom": [
+     1.0,
+     1.12
+    ],
+    "foco": [
+     0.45,
+     0.6
+    ],
+    "rot": [
+     -1,
+     1
+    ]
+   },
+   "uso": "reflexión, descubrimiento"
+  },
+  "primer_plano": {
+   "nombre": "Primer plano",
+   "tamano": "primer",
+   "hd": "frente",
+   "basico": "idle",
+   "altura": 0.85,
+   "x": 0.5,
+   "y": 1.0,
+   "camara": {
+    "zoom": [
+     1.1,
+     1.35
+    ],
+    "foco": [
+     0.5,
+     0.3
+    ]
+   },
+   "uso": "emoción, giro, gancho"
+  },
+  "espalda": {
+   "nombre": "De espaldas (mirando el peligro)",
+   "tamano": "medio",
+   "hd": "espalda",
+   "basico": "idle",
+   "altura": 0.45,
+   "x": 0.35,
+   "y": 0.84,
+   "camara": {
+    "zoom": [
+     1.0,
+     1.15
+    ],
+    "foco": [
+     0.6,
+     0.5
+    ]
+   },
+   "uso": "misterio, entrar a un lugar"
+  },
+  "picado": {
+   "nombre": "Picado (desde arriba, personaje pequeño)",
+   "tamano": "general",
+   "hd": "idle",
+   "basico": "idle",
+   "altura": 0.18,
+   "x": 0.5,
+   "y": 0.66,
+   "camara": {
+    "zoom": [
+     1.0,
+     1.18
+    ],
+    "foco": [
+     0.5,
+     0.55
+    ],
+    "rot": [
+     -2,
+     2
+    ]
+   },
+   "uso": "vulnerabilidad, problema grande"
+  },
+  "contrapicado": {
+   "nombre": "Contrapicado (desde abajo, personaje enorme)",
+   "tamano": "medio",
+   "hd": "frente",
+   "basico": "idle",
+   "altura": 0.78,
+   "x": 0.5,
+   "y": 1.0,
+   "camara": {
+    "zoom": [
+     1.05,
+     1.2
+    ],
+    "foco": [
+     0.5,
+     0.25
+    ]
+   },
+   "uso": "poder, victoria, decisión"
+  },
+  "persecucion_diagonal": {
+   "nombre": "Carrera diagonal hacia cámara",
+   "tamano": "medio",
+   "hd": "correr_diag_frente",
+   "basico": "run",
+   "altura": 0.4,
+   "x": [
+    0.3,
+    0.62
+   ],
+   "y": [
+    0.74,
+    0.86
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.18
+    ],
+    "x": [
+     0,
+     0.2
+    ],
+    "shake": 0.004
+   },
+   "uso": "acción, urgencia"
+  },
+  "salto": {
+   "nombre": "Salto heroico",
+   "tamano": "general",
+   "hd": "salto",
+   "basico": "jump",
+   "altura": 0.34,
+   "x": [
+    0.3,
+    0.65
+   ],
+   "y": 0.8,
+   "salto": {
+    "ini": 0.2,
+    "fin": 1.0,
+    "altura": 0.16
+   },
+   "camara": {
+    "zoom": [
+     1.0,
+     1.12
+    ],
+    "foco": [
+     0.5,
+     0.55
+    ],
+    "rot": [
+     0,
+     -2
+    ]
+   },
+   "uso": "superar un obstáculo"
+  },
+  "inclinado": {
+   "nombre": "Plano inclinado (tensión)",
+   "tamano": "general",
+   "hd": "idle",
+   "basico": "idle",
+   "altura": 0.26,
+   "x": 0.5,
+   "y": 0.8,
+   "camara": {
+    "zoom": [
+     1.05,
+     1.2
+    ],
+    "foco": [
+     0.5,
+     0.6
+    ],
+    "rot": [
+     4,
+     7
+    ]
+   },
+   "oscuro": true,
+   "uso": "amenaza, algo no cuadra"
+  },
+  "duelo": {
+   "nombre": "Cara a cara (dos personajes)",
+   "tamano": "general",
+   "hd": "lado_der",
+   "basico": "idle",
+   "altura": 0.34,
+   "x": 0.28,
+   "y": 0.82,
+   "antagonista": {
+    "x": 0.74,
+    "altura": 0.34,
+    "espejo": true
+   },
+   "camara": {
+    "zoom": [
+     1.0,
+     1.15
+    ],
+    "foco": [
+     0.5,
+     0.65
+    ]
+   },
+   "uso": "enfrentamiento, comparar dos ideas"
+  },
+  "antagonista_cerca": {
+   "nombre": "Rostro del antagonista",
+   "tamano": "primer",
+   "retrato_antagonista": true,
+   "altura": 0.78,
+   "x": [
+    0.62,
+    0.5
+   ],
+   "y": 0.6,
+   "camara": {
+    "zoom": [
+     1.05,
+     1.22
+    ],
+    "foco": [
+     0.5,
+     0.35
+    ],
+    "rot": [
+     -1.5,
+     1.5
+    ]
+   },
+   "oscuro": true,
+   "uso": "amenaza, revelación del villano"
+  },
+  "detalle_objeto": {
+   "nombre": "Detalle del objeto clave",
+   "tamano": "detalle",
+   "sin_personaje": true,
+   "camara": {
+    "zoom": [
+     1.0,
+     1.4
+    ],
+    "foco": [
+     0.5,
+     0.7
+    ]
+   },
+   "uso": "el dato, la cifra, la pista"
+  },
+  "victoria": {
+   "nombre": "Victoria",
+   "tamano": "medio",
+   "hd": "victoria",
+   "basico": "idle",
+   "altura": 0.5,
+   "x": 0.5,
+   "y": 0.86,
+   "aura": "#ffe14a",
+   "camara": {
+    "zoom": [
+     1.2,
+     1.0
+    ],
+    "foco": [
+     0.5,
+     0.55
+    ]
+   },
+   "uso": "cierre, remate"
+  }
+ }
+}

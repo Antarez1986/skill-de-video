@@ -1,0 +1,478 @@
+{
+ "_leeme": "Arcos narrativos para motor_historias.py. peso = fracción de las palabras del guion. Slots en plantillas: {prota} {antag} {tema} {lugar} {pregunta} {problema} {regla} {h1} {h2} {h3} {remate}. Lo que falte se deja como «…» para que lo escribas.",
+ "arcos": {
+  "mision_aprendiz": {
+   "nombre": "Misión del aprendiz (el concepto es la llave)",
+   "para": "Explicar una regla o procedimiento (tablas, fracciones, partes de algo, pasos)",
+   "giro": "El truco simple que resuelve lo que parecía imposible",
+   "beats": [
+    {
+     "id": "gancho",
+     "peso": 0.1,
+     "funcion": "Abrir una pregunta en ≤12 palabras",
+     "guia": "Primera frase = problema o pregunta. Nada de saludos.",
+     "plantillas": [
+      "{pregunta}",
+      "{prota} tenía un problema enorme: {problema}.",
+      "Nadie en {lugar} sabía {tema}."
+     ],
+     "planos": [
+      "picado",
+      "general_quieto"
+     ],
+     "paleta": "normal",
+     "sfx": "riser",
+     "transicion": "flash",
+     "energia": "alta"
+    },
+    {
+     "id": "reto",
+     "peso": 0.18,
+     "funcion": "Mostrar el reto y por qué importa",
+     "guia": "Lugar concreto + algo en juego.",
+     "plantillas": [
+      "{prota} llegó a {lugar}.",
+      "Allí tenía que {problema}.",
+      "Si fallaba, todo se perdía."
+     ],
+     "planos": [
+      "general_quieto",
+      "espalda",
+      "medio_frente"
+     ],
+     "paleta": "normal",
+     "sfx": null,
+     "transicion": "corte",
+     "energia": "media"
+    },
+    {
+     "id": "intento",
+     "peso": 0.2,
+     "funcion": "Fallar con el método difícil",
+     "guia": "El intento torpe antes de la regla. Corto y visual.",
+     "plantillas": [
+      "Lo intentó a la fuerza.",
+      "Contó uno por uno. Se enredó.",
+      "{antag} se rió desde las sombras."
+     ],
+     "planos": [
+      "inclinado",
+      "antagonista_cerca",
+      "picado"
+     ],
+     "paleta": "oscuro",
+     "sfx": "latido",
+     "transicion": "corte",
+     "energia": "media"
+    },
+    {
+     "id": "giro",
+     "peso": 0.22,
+     "funcion": "El truco / la regla",
+     "guia": "Aquí va el giro al ~70-75 %. Una sola idea, con una imagen.",
+     "plantillas": [
+      "Entonces lo vio claro: {regla}.",
+      "Era un truco muy simple: {regla}.",
+      "{h1}."
+     ],
+     "planos": [
+      "primer_plano",
+      "detalle_objeto"
+     ],
+     "paleta": "normal",
+     "sfx": "impacto",
+     "transicion": "flash",
+     "energia": "alta"
+    },
+    {
+     "id": "aplicacion",
+     "peso": 0.18,
+     "funcion": "Probar la regla con un ejemplo",
+     "guia": "1-2 ejemplos con cifras (máx. 3 cifras en total).",
+     "plantillas": [
+      "{h2}.",
+      "Con eso, {prota} resolvió todo en segundos.",
+      "{h3}."
+     ],
+     "planos": [
+      "salto",
+      "medio_3_4",
+      "general_lado"
+     ],
+     "paleta": "normal",
+     "sfx": "ding",
+     "transicion": "corte",
+     "energia": "media"
+    },
+    {
+     "id": "remate",
+     "peso": 0.12,
+     "funcion": "Cierre citable",
+     "guia": "Última frase = la idea para llevarse, corta y repetible.",
+     "plantillas": [
+      "{remate}",
+      "Aprender el truco vale más que gastar fuerza."
+     ],
+     "planos": [
+      "contrapicado",
+      "victoria"
+     ],
+     "paleta": "normal",
+     "sfx": "campana",
+     "transicion": "fundido",
+     "energia": "media"
+    }
+   ]
+  },
+  "pregunta_respuesta": {
+   "nombre": "Mito y verdad (¿sabías que…?)",
+   "para": "Corregir una idea falsa o presentar un dato sorprendente",
+   "giro": "La verdad contradice lo que todos creen",
+   "beats": [
+    {
+     "id": "gancho",
+     "peso": 0.1,
+     "funcion": "Pregunta que enganche",
+     "guia": "Pregunta ≤12 palabras.",
+     "plantillas": [
+      "{pregunta}",
+      "Todos creen que {problema}.",
+      "¿Seguro que {tema} funciona así?"
+     ],
+     "planos": [
+      "primer_plano",
+      "picado"
+     ],
+     "paleta": "normal",
+     "sfx": "riser",
+     "transicion": "flash",
+     "energia": "alta"
+    },
+    {
+     "id": "mito",
+     "peso": 0.2,
+     "funcion": "Lo que todos creen",
+     "guia": "Dibuja la creencia común con una imagen clara.",
+     "plantillas": [
+      "Todo el mundo lo repite: {problema}.",
+      "Hasta {antag} lo juraba."
+     ],
+     "planos": [
+      "duelo",
+      "medio_frente",
+      "antagonista_cerca"
+     ],
+     "paleta": "normal",
+     "sfx": null,
+     "transicion": "corte",
+     "energia": "media"
+    },
+    {
+     "id": "prueba",
+     "peso": 0.22,
+     "funcion": "La pista que no cuadra",
+     "guia": "Una evidencia concreta. Cifra o hecho verificable.",
+     "plantillas": [
+      "Pero {prota} encontró una pista.",
+      "{h1}.",
+      "Algo no cuadraba."
+     ],
+     "planos": [
+      "detalle_objeto",
+      "espalda",
+      "inclinado"
+     ],
+     "paleta": "oscuro",
+     "sfx": "latido",
+     "transicion": "corte",
+     "energia": "media"
+    },
+    {
+     "id": "giro",
+     "peso": 0.22,
+     "funcion": "La verdad",
+     "guia": "El giro: contradice el mito.",
+     "plantillas": [
+      "La verdad era otra: {regla}.",
+      "{h2}.",
+      "Nadie lo había mirado así."
+     ],
+     "planos": [
+      "primer_plano",
+      "contrapicado"
+     ],
+     "paleta": "normal",
+     "sfx": "impacto",
+     "transicion": "flash",
+     "energia": "alta"
+    },
+    {
+     "id": "explicacion",
+     "peso": 0.16,
+     "funcion": "Por qué ocurre (con metáfora)",
+     "guia": "Una metáfora de su mundo ninja.",
+     "plantillas": [
+      "Es como {h3}.",
+      "Por eso {tema} funciona así."
+     ],
+     "planos": [
+      "medio_3_4",
+      "general_quieto"
+     ],
+     "paleta": "normal",
+     "sfx": "ding",
+     "transicion": "corte",
+     "energia": "media"
+    },
+    {
+     "id": "remate",
+     "peso": 0.1,
+     "funcion": "Frase citable",
+     "guia": "Corta, memorable.",
+     "plantillas": [
+      "{remate}"
+     ],
+     "planos": [
+      "victoria",
+      "contrapicado"
+     ],
+     "paleta": "normal",
+     "sfx": "campana",
+     "transicion": "fundido",
+     "energia": "media"
+    }
+   ]
+  },
+  "villano_ridiculo": {
+   "nombre": "El villano que no era tan malo",
+   "para": "Historias con humor: el miedo resulta ser una tontería; enseña a perder el miedo a un tema",
+   "giro": "El gran amenazante tiene un punto débil absurdo",
+   "beats": [
+    {
+     "id": "gancho",
+     "peso": 0.1,
+     "funcion": "Misterio inmediato",
+     "guia": "Algo da miedo y nadie sabe por qué.",
+     "plantillas": [
+      "Nadie se atrevía a {problema}.",
+      "{pregunta}"
+     ],
+     "planos": [
+      "general_quieto",
+      "picado"
+     ],
+     "paleta": "normal",
+     "sfx": "riser",
+     "transicion": "flash",
+     "energia": "media"
+    },
+    {
+     "id": "leyenda",
+     "peso": 0.2,
+     "funcion": "La leyenda del villano",
+     "guia": "Exagera el peligro.",
+     "plantillas": [
+      "Decían que {antag} lo vigilaba cada noche.",
+      "Todos temían {tema}."
+     ],
+     "planos": [
+      "antagonista_cerca",
+      "inclinado"
+     ],
+     "paleta": "oscuro",
+     "sfx": null,
+     "transicion": "corte",
+     "energia": "media"
+    },
+    {
+     "id": "valor",
+     "peso": 0.2,
+     "funcion": "El héroe se arma de valor",
+     "guia": "Decisión + gesto físico.",
+     "plantillas": [
+      "{prota} respiró hondo y avanzó.",
+      "Cada paso era peor."
+     ],
+     "planos": [
+      "espalda",
+      "general_lado",
+      "persecucion_diagonal"
+     ],
+     "paleta": "normal",
+     "sfx": "latido",
+     "transicion": "corte",
+     "energia": "media"
+    },
+    {
+     "id": "giro",
+     "peso": 0.22,
+     "funcion": "El punto débil",
+     "guia": "Humor: contraste enorme.",
+     "plantillas": [
+      "Y entonces lo vio: {regla}.",
+      "{antag} estaba temblando.",
+      "{h1}."
+     ],
+     "planos": [
+      "duelo",
+      "primer_plano"
+     ],
+     "paleta": "normal",
+     "sfx": "impacto",
+     "transicion": "flash",
+     "energia": "alta"
+    },
+    {
+     "id": "resolucion",
+     "peso": 0.16,
+     "funcion": "Todo se resuelve",
+     "guia": "Rápido y cálido.",
+     "plantillas": [
+      "{h2}.",
+      "Entendió que {tema} no era tan terrible."
+     ],
+     "planos": [
+      "medio_3_4",
+      "salto"
+     ],
+     "paleta": "normal",
+     "sfx": "ding",
+     "transicion": "corte",
+     "energia": "media"
+    },
+    {
+     "id": "remate",
+     "peso": 0.12,
+     "funcion": "Frase citable",
+     "guia": "El miedo se achica cuando lo miras de frente.",
+     "plantillas": [
+      "{remate}"
+     ],
+     "planos": [
+      "victoria",
+      "contrapicado"
+     ],
+     "paleta": "normal",
+     "sfx": "campana",
+     "transicion": "fundido",
+     "energia": "media"
+    }
+   ]
+  },
+  "cuenta_atras": {
+   "nombre": "Cuenta atrás (carrera contra el reloj)",
+   "para": "Procesos con pasos, números o secuencias (ciclos, etapas, operaciones)",
+   "giro": "El último paso es el que cambia el resultado",
+   "beats": [
+    {
+     "id": "gancho",
+     "peso": 0.1,
+     "funcion": "El reloj empieza",
+     "guia": "Anuncia el límite de tiempo.",
+     "plantillas": [
+      "Quedaban solo segundos.",
+      "{pregunta}"
+     ],
+     "planos": [
+      "picado",
+      "general_quieto"
+     ],
+     "paleta": "normal",
+     "sfx": "riser",
+     "transicion": "flash",
+     "energia": "alta"
+    },
+    {
+     "id": "paso1",
+     "peso": 0.2,
+     "funcion": "Primer paso",
+     "guia": "Primer paso claro.",
+     "plantillas": [
+      "Primero, {h1}.",
+      "{prota} corrió a {lugar}."
+     ],
+     "planos": [
+      "general_lado",
+      "persecucion_diagonal"
+     ],
+     "paleta": "normal",
+     "sfx": null,
+     "transicion": "corte",
+     "energia": "alta"
+    },
+    {
+     "id": "paso2",
+     "peso": 0.2,
+     "funcion": "Segundo paso con obstáculo",
+     "guia": "Complica.",
+     "plantillas": [
+      "Segundo, {h2}.",
+      "Pero {antag} bloqueó el camino."
+     ],
+     "planos": [
+      "duelo",
+      "salto",
+      "inclinado"
+     ],
+     "paleta": "oscuro",
+     "sfx": "latido",
+     "transicion": "corte",
+     "energia": "media"
+    },
+    {
+     "id": "giro",
+     "peso": 0.22,
+     "funcion": "El paso que lo cambia todo",
+     "guia": "Giro: el orden o el detalle lo cambia.",
+     "plantillas": [
+      "Y el tercero lo cambiaba todo: {regla}.",
+      "{h3}."
+     ],
+     "planos": [
+      "primer_plano",
+      "detalle_objeto"
+     ],
+     "paleta": "normal",
+     "sfx": "impacto",
+     "transicion": "flash",
+     "energia": "alta"
+    },
+    {
+     "id": "resolucion",
+     "peso": 0.16,
+     "funcion": "Llega a tiempo",
+     "guia": "Alivio.",
+     "plantillas": [
+      "Llegó con un segundo de sobra.",
+      "Por eso {tema} se hace en ese orden."
+     ],
+     "planos": [
+      "victoria",
+      "medio_3_4"
+     ],
+     "paleta": "normal",
+     "sfx": "ding",
+     "transicion": "corte",
+     "energia": "media"
+    },
+    {
+     "id": "remate",
+     "peso": 0.12,
+     "funcion": "Frase citable",
+     "guia": "Recuerda el orden.",
+     "plantillas": [
+      "{remate}"
+     ],
+     "planos": [
+      "contrapicado",
+      "victoria"
+     ],
+     "paleta": "normal",
+     "sfx": "campana",
+     "transicion": "fundido",
+     "energia": "media"
+    }
+   ]
+  }
+ }
+}

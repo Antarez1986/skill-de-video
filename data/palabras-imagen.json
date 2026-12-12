@@ -1,0 +1,195 @@
+{
+ "_leeme": "Palabra del guion -> imagen del banco que aparece en esa escena (primera coincidencia por escena, máx. 2). tam = fracción del ancho; y = fracción del alto (ancla abajo).",
+ "palabras": {
+  "fuego": [
+   "assets/effects/explosion_fuego_a.png",
+   0.5,
+   0.62
+  ],
+  "llamas": [
+   "assets/effects/explosion_fuego_b.png",
+   0.5,
+   0.62
+  ],
+  "hielo": [
+   "assets/effects/fx_anillos_hielo.png",
+   0.55,
+   0.66
+  ],
+  "luna": [
+   "assets/environment/sky/sun_moon/moon_full.png",
+   0.36,
+   0.3
+  ],
+  "sol": [
+   "assets/environment/sky/sun_moon/sun.png",
+   0.36,
+   0.3
+  ],
+  "rayo": [
+   "assets/environment/sky/fx/lightning_h01.png",
+   0.4,
+   0.5
+  ],
+  "tormenta": [
+   "assets/environment/sky/storm/storm_h01.png",
+   0.9,
+   0.35
+  ],
+  "puente": [
+   "assets/environment/props/bridges/rope_bridge_a.png",
+   0.9,
+   0.8
+  ],
+  "tesoro": [
+   "assets/environment/props/objects/treasure_chest_d.png",
+   0.4,
+   0.82
+  ],
+  "cueva": [
+   "assets/environment/props/structures/cave_entrance_a.png",
+   0.6,
+   0.8
+  ],
+  "linterna": [
+   "assets/environment/props/lights/stone_lantern_a.png",
+   0.3,
+   0.8
+  ],
+  "templo": [
+   "assets/environment/props/structures/torii_gate_f.png",
+   0.7,
+   0.8
+  ],
+  "cascada": [
+   "assets/environment/props/water/waterfall_rocks_a.png",
+   0.6,
+   0.8
+  ],
+  "agua": [
+   "assets/environment/props/water/lotus_pond_d.png",
+   0.6,
+   0.82
+  ],
+  "cristal": [
+   "assets/environment/props/crystals/crystal_purple_a.png",
+   0.4,
+   0.8
+  ],
+  "bambu": [
+   "assets/environment/props/nature/bamboo_a.png",
+   0.3,
+   0.8
+  ],
+  "arbol": [
+   "assets/environment/props/nature/green_tree_a.png",
+   0.5,
+   0.8
+  ],
+  "cerezo": [
+   "assets/environment/props/nature/sakura_tree_a.png",
+   0.55,
+   0.8
+  ],
+  "viento": [
+   "assets/environment/sky/wind/wind_i01.png",
+   0.7,
+   0.5
+  ],
+  "nube": [
+   "assets/environment/sky/clouds/cloud_h04.png",
+   0.5,
+   0.25
+  ],
+  "nubes": [
+   "assets/environment/sky/clouds/cloud_h02.png",
+   0.6,
+   0.25
+  ],
+  "cartel": [
+   "assets/environment/props/objects/signpost_c.png",
+   0.3,
+   0.8
+  ],
+  "cofre": [
+   "assets/environment/props/objects/treasure_chest_d.png",
+   0.4,
+   0.82
+  ],
+  "caja": [
+   "assets/environment/props/objects/crate_c.png",
+   0.3,
+   0.82
+  ],
+  "barril": [
+   "assets/environment/props/objects/barrel_c.png",
+   0.25,
+   0.82
+  ],
+  "estatua": [
+   "assets/environment/props/structures/dragon_statue_d.png",
+   0.45,
+   0.8
+  ],
+  "dragon": [
+   "assets/environment/props/structures/dragon_statue_d.png",
+   0.45,
+   0.8
+  ],
+  "runa": [
+   "assets/environment/props/structures/rune_stone_a.png",
+   0.35,
+   0.8
+  ],
+  "runas": [
+   "assets/environment/props/structures/rune_stone_c.png",
+   0.35,
+   0.8
+  ],
+  "isla": [
+   "assets/environment/props/islands/floating_island_d.png",
+   0.6,
+   0.55
+  ],
+  "hongos": [
+   "assets/environment/props/nature/mushrooms_island_c.png",
+   0.5,
+   0.82
+  ],
+  "humo": [
+   "assets/effects/fx_humo.png",
+   0.6,
+   0.6
+  ],
+  "meteoro": [
+   "assets/effects/meteoro_cabeza.png",
+   0.4,
+   0.4
+  ],
+  "explosion": [
+   "assets/effects/explosion_magia_a.png",
+   0.6,
+   0.6
+  ],
+  "grieta": [
+   "assets/effects/fx_grietas_magia.png",
+   0.8,
+   0.82
+  ],
+  "torbellino": [
+   "assets/environment/sky/vortex/vortex_h01.png",
+   0.7,
+   0.4
+  ],
+  "ruinas": [
+   "assets/environment/props/structures/ruined_arch_a.png",
+   0.8,
+   0.8
+  ],
+  "antorcha": [
+   "assets/environment/props/structures/cave_torch_d.png",
+   0.25,
+   0.8
+  ]
+ }
+}

@@ -1,10 +1,12 @@
 # estudio-shorts
-Skill para Google Antigravity: convierte una idea o un guion en un **Short vertical 1080×1920** con el estilo de tu juego NINJA X.
+Skill para Google Antigravity: convierte un **tema**, una idea o un guion (con **modo educativo**) en un **Short vertical 1080×1920** con el estilo de tu juego NINJA X.
 
 - Instalación: `INSTALAR.md`
 - Instrucciones del agente: `SKILL.md` (+ `references/01…10`)
-- Herramientas: `scripts/` (buscar arte, alinear voz, sonidos propios, render, revisión)
-- Datos: `data/` (índice de 1.105 imágenes, catálogo de personajes)
-- Arte incluido: `referencias/` (830 imágenes del banco, comprimidas)
+- Herramientas: `scripts/` (**motor de historias**, **generador de storyboard**, buscar arte, alinear voz, sonidos propios, render, revisión, prueba de instalación)
+- Datos: `data/` (índice de 1.427 imágenes, personajes, escenarios, arcos narrativos, perspectivas, palabras→imagen)
+- Arte incluido: `referencias/` (1.152 imágenes del banco, comprimidas)
 - Demo: `plantillas/historia-ejemplo.json` + `plantillas/guion-ejemplo.txt` (7 escenas, ficción de ejemplo)
 Requisitos: Python 3.9+, ffmpeg, `pip install pillow numpy`.
+
+Probar que todo funciona: `python3 scripts/probar_motores.py` (genera un storyboard de ejemplo y un fotograma).

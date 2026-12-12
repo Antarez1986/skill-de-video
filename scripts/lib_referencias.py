@@ -4,7 +4,7 @@
 Orden de búsqueda de una ruta del repo (ej. 'assets/characters/sakura/run_00.png'):
   1) carpeta indicada en la variable de entorno NINJAX_REPO
   2) repo clonado por sincronizar_repo.py  -> <skill>/referencias_repo/Luis
-  3) paquete incluido en la skill          -> <skill>/referencias   (webp comprimido)
+  3) paquete incluido en la skill          -> <skill>/referencias   (webp comprimido)  ó  <skill>/assets (disposición plana)
 Siempre prueba la extensión pedida, .png y .webp.
 """
 import os, json, re
@@ -20,6 +20,8 @@ def raices():
     r.append(os.path.join(os.getcwd(), 'assets_propios'))   # tu arte nuevo del proyecto (rutas assets/...)
     r.append(os.path.join(RAIZ_SKILL, 'referencias_repo', 'Luis'))
     r.append(os.path.join(RAIZ_SKILL, 'referencias'))
+    if os.path.isdir(os.path.join(RAIZ_SKILL, 'assets')):   # disposición plana (assets/ junto a SKILL.md)
+        r.append(RAIZ_SKILL)
     return [x for x in r if os.path.isdir(x)]
 
 
