@@ -1,0 +1,9 @@
+# Herramientas de voz (todas opcionales; instálalas con: python3 scripts/instalar_voces.py --todo)
+pillow
+numpy
+edge-tts            # voces neuronales de Microsoft Edge (gratis, internet)
+kokoro-onnx         # voz local sin internet (además: instalar_voces.py --kokoro descarga el modelo)
+soundfile
+faster-whisper      # tiempos exactos para voces grabadas
+# chatterbox-tts    # clonar tu voz en local (pesado; usa torch)
+# piper-tts         # voces locales ligeras (cada voz tiene su licencia)

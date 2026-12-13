@@ -1,0 +1,406 @@
+{
+ "_leeme": "Catálogo de motores y voces latinas. «probar»: entra por defecto en probar_voces.py. Los ids de Edge se confirman con generar_voz.py --listar-voces edge (Microsoft puede cambiar su lista).",
+ "motores": {
+  "edge": {
+   "nombre": "Microsoft Edge (neural)",
+   "gratis": true,
+   "internet": true,
+   "clave": null,
+   "instalar": "pip install edge-tts",
+   "tiempos": "nativos por palabra",
+   "calidad": "muy buena",
+   "voces": [
+    {
+     "id": "es-CO-SalomeNeural",
+     "pais": "Colombia",
+     "genero": "mujer",
+     "nota": "cálida y clara; clases y niños",
+     "probar": true
+    },
+    {
+     "id": "es-CO-GonzaloNeural",
+     "pais": "Colombia",
+     "genero": "hombre",
+     "nota": "cercano, de profe",
+     "probar": true
+    },
+    {
+     "id": "es-MX-DaliaNeural",
+     "pais": "México",
+     "genero": "mujer",
+     "nota": "viva y brillante",
+     "probar": true
+    },
+    {
+     "id": "es-MX-JorgeNeural",
+     "pais": "México",
+     "genero": "hombre",
+     "nota": "grave; misterio y narración",
+     "probar": true
+    },
+    {
+     "id": "es-AR-ElenaNeural",
+     "pais": "Argentina",
+     "genero": "mujer",
+     "nota": "acento rioplatense",
+     "probar": true
+    },
+    {
+     "id": "es-AR-TomasNeural",
+     "pais": "Argentina",
+     "genero": "hombre",
+     "nota": "acento rioplatense",
+     "probar": false
+    },
+    {
+     "id": "es-US-PalomaNeural",
+     "pais": "EE. UU. (neutro latino)",
+     "genero": "mujer",
+     "nota": "neutra, muy comprensible",
+     "probar": true
+    },
+    {
+     "id": "es-US-AlonsoNeural",
+     "pais": "EE. UU. (neutro latino)",
+     "genero": "hombre",
+     "nota": "neutro, claro",
+     "probar": true
+    },
+    {
+     "id": "es-PE-CamilaNeural",
+     "pais": "Perú",
+     "genero": "mujer",
+     "nota": "suave",
+     "probar": false
+    },
+    {
+     "id": "es-PE-AlexNeural",
+     "pais": "Perú",
+     "genero": "hombre",
+     "nota": "sobrio",
+     "probar": false
+    },
+    {
+     "id": "es-VE-PaolaNeural",
+     "pais": "Venezuela",
+     "genero": "mujer",
+     "nota": "expresiva",
+     "probar": false
+    },
+    {
+     "id": "es-CL-CatalinaNeural",
+     "pais": "Chile",
+     "genero": "mujer",
+     "nota": "acento chileno",
+     "probar": false
+    }
+   ]
+  },
+  "kokoro": {
+   "nombre": "Kokoro 82M (local)",
+   "gratis": true,
+   "internet": false,
+   "clave": null,
+   "instalar": "python3 scripts/instalar_voces.py --kokoro",
+   "tiempos": "por frase (palabras estimadas)",
+   "calidad": "buena y muy ligera; fonética latina es-419",
+   "voces": [
+    {
+     "id": "ef_dora",
+     "pais": "neutro latino",
+     "genero": "mujer",
+     "nota": "la más natural de las 3",
+     "probar": true
+    },
+    {
+     "id": "em_alex",
+     "pais": "neutro latino",
+     "genero": "hombre",
+     "nota": "claro, medio",
+     "probar": true
+    },
+    {
+     "id": "em_santa",
+     "pais": "neutro latino",
+     "genero": "hombre",
+     "nota": "más grave",
+     "probar": true
+    }
+   ]
+  },
+  "google": {
+   "nombre": "Google Cloud · Chirp 3 HD (es-US = español neutro latinoamericano)",
+   "gratis": "cupo gratuito mensual; luego de pago",
+   "internet": true,
+   "clave": "GOOGLE_TTS_API_KEY",
+   "instalar": "(solo clave: activa «Cloud Text-to-Speech API»)",
+   "tiempos": "por frase",
+   "calidad": "excelente, muy humana",
+   "voces": [
+    {
+     "id": "Charon",
+     "pais": "es-US",
+     "genero": "hombre",
+     "nota": "informativo, grave; narración",
+     "probar": true
+    },
+    {
+     "id": "Orus",
+     "pais": "es-US",
+     "genero": "hombre",
+     "nota": "firme",
+     "probar": true
+    },
+    {
+     "id": "Puck",
+     "pais": "es-US",
+     "genero": "hombre",
+     "nota": "animado, ágil",
+     "probar": true
+    },
+    {
+     "id": "Fenrir",
+     "pais": "es-US",
+     "genero": "hombre",
+     "nota": "enérgico",
+     "probar": true
+    },
+    {
+     "id": "Kore",
+     "pais": "es-US",
+     "genero": "mujer",
+     "nota": "clara y firme",
+     "probar": true
+    },
+    {
+     "id": "Aoede",
+     "pais": "es-US",
+     "genero": "mujer",
+     "nota": "fresca, expresiva",
+     "probar": true
+    },
+    {
+     "id": "Leda",
+     "pais": "es-US",
+     "genero": "mujer",
+     "nota": "joven",
+     "probar": true
+    },
+    {
+     "id": "Sulafat",
+     "pais": "es-US",
+     "genero": "mujer",
+     "nota": "cálida",
+     "probar": true
+    },
+    {
+     "id": "Zephyr",
+     "pais": "es-US",
+     "genero": "mujer",
+     "nota": "brillante",
+     "probar": false
+    },
+    {
+     "id": "Achernar",
+     "pais": "es-US",
+     "genero": "mujer",
+     "nota": "suave",
+     "probar": false
+    },
+    {
+     "id": "Algenib",
+     "pais": "es-US",
+     "genero": "hombre",
+     "nota": "rasposo",
+     "probar": false
+    },
+    {
+     "id": "Achird",
+     "pais": "es-US",
+     "genero": "hombre",
+     "nota": "amable",
+     "probar": false
+    }
+   ],
+   "nota": "30 voces en total (mismos nombres que Gemini); se escriben es-US-Chirp3-HD-<Nombre> (el script añade el prefijo)."
+  },
+  "gemini": {
+   "nombre": "Gemini TTS (Google AI Studio)",
+   "gratis": "cupo gratuito en AI Studio (con límites)",
+   "internet": true,
+   "clave": "GEMINI_API_KEY",
+   "instalar": "(solo clave de https://aistudio.google.com)",
+   "tiempos": "por frase",
+   "calidad": "excelente y DIRIGIBLE con texto (--estilo)",
+   "voces": [
+    {
+     "id": "Charon",
+     "pais": "multilingüe",
+     "genero": "hombre",
+     "nota": "grave y pausado",
+     "probar": true
+    },
+    {
+     "id": "Kore",
+     "pais": "multilingüe",
+     "genero": "mujer",
+     "nota": "firme",
+     "probar": true
+    },
+    {
+     "id": "Puck",
+     "pais": "multilingüe",
+     "genero": "hombre",
+     "nota": "animado",
+     "probar": true
+    },
+    {
+     "id": "Orus",
+     "pais": "multilingüe",
+     "genero": "hombre",
+     "nota": "firme",
+     "probar": true
+    },
+    {
+     "id": "Sulafat",
+     "pais": "multilingüe",
+     "genero": "mujer",
+     "nota": "cálida",
+     "probar": true
+    },
+    {
+     "id": "Aoede",
+     "pais": "multilingüe",
+     "genero": "mujer",
+     "nota": "fresca",
+     "probar": true
+    }
+   ],
+   "nota": "Puedes pedirle el acento y la actuación: --estilo \"Di con acento colombiano neutro, voz cálida, ritmo vivo\"."
+  },
+  "azure": {
+   "nombre": "Azure Speech (voces de Edge con SSML y estilos)",
+   "gratis": "cupo gratuito mensual; luego de pago",
+   "internet": true,
+   "clave": "AZURE_SPEECH_KEY + AZURE_SPEECH_REGION",
+   "instalar": "(clave del recurso Speech en Azure)",
+   "tiempos": "por frase",
+   "calidad": "muy buena y estable",
+   "voces": [
+    {
+     "id": "es-CO-SalomeNeural",
+     "pais": "Colombia",
+     "genero": "mujer",
+     "nota": "igual que Edge",
+     "probar": true
+    },
+    {
+     "id": "es-MX-JorgeNeural",
+     "pais": "México",
+     "genero": "hombre",
+     "nota": "igual que Edge",
+     "probar": true
+    }
+   ],
+   "nota": "azure_estilo (cheerful, calm…) solo en las voces que lo admiten."
+  },
+  "elevenlabs": {
+   "nombre": "ElevenLabs",
+   "gratis": "plan gratuito limitado",
+   "internet": true,
+   "clave": "ELEVENLABS_API_KEY",
+   "instalar": "(clave de https://elevenlabs.io)",
+   "tiempos": "nativos (por carácter)",
+   "calidad": "de las más expresivas; clona tu voz",
+   "voces": [],
+   "nota": "Elige en la Voice Library una voz con acento latinoamericano y copia su voice_id (--voz <id>). Para tu voz: «Instant Voice Cloning» con TU grabación."
+  },
+  "chatterbox": {
+   "nombre": "Chatterbox multilingüe (local, MIT)",
+   "gratis": true,
+   "internet": false,
+   "clave": null,
+   "instalar": "pip install chatterbox-tts (usa torch; mejor con GPU)",
+   "tiempos": "por frase",
+   "calidad": "muy expresiva; clona con 7-10 s de muestra",
+   "voces": [],
+   "nota": "--muestra mi_voz.wav clona TU voz (solo con permiso de quien habla). Experimental en esta skill."
+  },
+  "piper": {
+   "nombre": "Piper (local, ligero)",
+   "gratis": true,
+   "internet": false,
+   "clave": null,
+   "instalar": "python3 scripts/instalar_voces.py --piper es_MX-claude-high",
+   "tiempos": "por frase",
+   "calidad": "correcta, rápida; cada voz tiene su licencia",
+   "voces": [
+    {
+     "id": "es_MX-claude-high",
+     "pais": "México",
+     "genero": "hombre",
+     "nota": "calidad alta",
+     "probar": false
+    },
+    {
+     "id": "es_AR-daniela-high",
+     "pais": "Argentina",
+     "genero": "mujer",
+     "nota": "calidad alta",
+     "probar": false
+    },
+    {
+     "id": "es_MX-ald-medium",
+     "pais": "México",
+     "genero": "hombre",
+     "nota": "media",
+     "probar": false
+    }
+   ],
+   "nota": "Descarga el .onnx y úsalo con --modelo. Revisa el MODEL_CARD de cada voz (algunas licencias son restrictivas)."
+  },
+  "carpeta": {
+   "nombre": "Audios hechos a mano en cualquier web de IA",
+   "gratis": true,
+   "internet": false,
+   "clave": null,
+   "instalar": "—",
+   "tiempos": "por frase",
+   "calidad": "la que tenga la web que uses",
+   "voces": [],
+   "nota": "Un audio por frase en una carpeta: --backend carpeta --carpeta voces/"
+  },
+  "comando": {
+   "nombre": "Cualquier programa por línea de comandos",
+   "gratis": true,
+   "internet": false,
+   "clave": null,
+   "instalar": "—",
+   "tiempos": "por frase",
+   "calidad": "la del programa",
+   "voces": [],
+   "nota": "--comando \"programa {texto} {salida}\""
+  },
+  "espeak": {
+   "nombre": "eSpeak NG",
+   "gratis": true,
+   "internet": false,
+   "clave": null,
+   "instalar": "apt/brew install espeak-ng",
+   "tiempos": "por frase",
+   "calidad": "robótica: solo para probar el montaje",
+   "voces": [
+    {
+     "id": "es",
+     "pais": "genérico",
+     "genero": "—",
+     "nota": "robótica",
+     "probar": true
+    }
+   ]
+  }
+ },
+ "no_incluidos": {
+  "openai_tts": "tts-1, tts-1-hd y gpt-4o-mini-tts se apagan el 6 de enero de 2027 (aviso oficial de OpenAI): no se añaden."
+ }
+}

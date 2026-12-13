@@ -6,6 +6,12 @@
   python3 scripts/generar_voz.py --guion guion.txt --backend gemini --voz Charon --estilo "Di con voz grave y cálida, ritmo vivo"
   python3 scripts/generar_voz.py --guion guion.txt --backend elevenlabs --voz <voice_id>
   python3 scripts/generar_voz.py --guion guion.txt --backend piper --modelo es_ES-davefx-medium.onnx
+  python3 scripts/generar_voz.py --guion guion.txt --backend kokoro --voz ef_dora          # local, gratis, sin internet (fonética latina)
+  python3 scripts/generar_voz.py --guion guion.txt --backend google --voz Charon           # Google Chirp 3 HD, español es-US (GOOGLE_TTS_API_KEY)
+  python3 scripts/generar_voz.py --guion guion.txt --backend azure --voz es-CO-SalomeNeural # Azure Speech (AZURE_SPEECH_KEY/REGION)
+  python3 scripts/generar_voz.py --guion guion.txt --backend chatterbox --muestra mi_voz.wav # clona TU voz (local, experimental)
+  python3 scripts/generar_voz.py --guion guion.txt --backend carpeta --carpeta voces/      # audios hechos en una web de IA, uno por frase
+  python3 scripts/generar_voz.py --guion guion.txt --backend comando --comando "mi_tts {texto} {salida}"   # cualquier otro programa
   python3 scripts/generar_voz.py --guion guion.txt --backend espeak          # voz robótica, SOLO para probar el montaje
   python3 scripts/generar_voz.py --listar-voces edge                         # voces en español disponibles
 
@@ -18,7 +24,8 @@ y el ritmo lo decides tú, no la voz. Marcas por línea: [pausa 0.6] (silencio e
 Claves (variables de entorno, nunca en archivos): GEMINI_API_KEY · ELEVENLABS_API_KEY.
 Backends de red (edge, gemini, elevenlabs) necesitan internet; edge → pip install edge-tts.
 """
-import argparse, asyncio, base64, io, json, os, re, subprocess, sys, tempfile, urllib.error, urllib.request, wave
+import argparse, asyncio, base64, io, json, os, re, shlex, subprocess, sys, tempfile, urllib.error, urllib.request, wave
+from xml.sax.saxutils import escape as _xml_escape
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -76,7 +83,8 @@ def b_edge(texto, c):
             if ch['type'] == 'audio': audio += ch['data']
             elif ch['type'] == 'WordBoundary': pal.append((ch['text'], ch['offset'] / 1e7, (ch['offset'] + ch['duration']) / 1e7))
         return audio, pal
-    audio, pal = asyncio.run(go())
+    try: audio, pal = asyncio.run(go())
+    except Exception as e: sys.exit(f'edge-tts no pudo generar la voz ({type(e).__name__}). ¿Hay internet? ¿La voz «{voz}» existe? (python3 scripts/generar_voz.py --listar-voces edge)')
     if not audio: sys.exit('edge-tts no devolvió audio (¿sin internet o voz inexistente? prueba --listar-voces edge)')
     return decodificar(audio), (pal or None)
 
@@ -141,7 +149,106 @@ def _post(url, body, headers):
         sys.exit(f'No pude conectar con el servicio de voz ({e.reason}). ¿Hay internet?')
 
 
-BACKENDS = {'espeak': b_espeak, 'piper': b_piper, 'edge': b_edge, 'gemini': b_gemini, 'elevenlabs': b_elevenlabs}
+
+def _a_sr(x, sr_in):
+    """Remuestrea un array float32 mono a 44,1 kHz."""
+    if sr_in == SR: return np.asarray(x, dtype=np.float32)
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(sr_in), '-ac', '1', '-i', 'pipe:0', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-'],
+                       input=np.asarray(x, dtype=np.float32).tobytes(), capture_output=True)
+    return np.frombuffer(r.stdout, dtype=np.float32).copy()
+
+
+_KOKORO = None
+
+
+def b_kokoro(texto, c):
+    """Kokoro 82M local (sin internet, Apache-2.0). Usa fonética LATINOAMERICANA (es-419: «cinco» = sinco, no «thinco»)."""
+    global _KOKORO
+    try: from kokoro_onnx import Kokoro
+    except ImportError: sys.exit('Falta kokoro-onnx: python3 scripts/instalar_voces.py --kokoro')
+    d = os.path.join(os.path.expanduser('~'), '.cache', 'estudio-shorts', 'kokoro')
+    m, v = os.path.join(d, 'kokoro-v1.0.onnx'), os.path.join(d, 'voices-v1.0.bin')
+    if not (os.path.exists(m) and os.path.exists(v)): sys.exit('Falta el modelo de Kokoro: python3 scripts/instalar_voces.py --kokoro')
+    if _KOKORO is None: _KOKORO = Kokoro(m, v)
+    s_, sr_ = _KOKORO.create(texto, voice=c.get('voz') or 'ef_dora', speed=max(.6, min(1.5, c.get('velocidad', 1.0))), lang=c.get('fonetica', 'es-419'))
+    return _a_sr(s_, sr_), None
+
+
+def b_google(texto, c):
+    """Google Cloud Text-to-Speech, voces Chirp 3 HD. `es-US` = español neutro latinoamericano. Clave: GOOGLE_TTS_API_KEY."""
+    key = os.environ.get('GOOGLE_TTS_API_KEY')
+    if not key: sys.exit('Define GOOGLE_TTS_API_KEY (clave de Google Cloud con la API «Cloud Text-to-Speech» activada).')
+    voz = c.get('voz') or 'Charon'
+    if '-' not in voz: voz = f'es-US-Chirp3-HD-{voz}'
+    lang = '-'.join(voz.split('-')[:2])
+    body = {'input': {'text': texto}, 'voice': {'languageCode': lang, 'name': voz},
+            'audioConfig': {'audioEncoding': 'LINEAR16', 'sampleRateHertz': 24000, 'speakingRate': max(.5, min(1.6, c.get('velocidad', 1.0)))}}
+    d = _post('https://texttospeech.googleapis.com/v1/text:synthesize', body, {'X-Goog-Api-Key': key})
+    if 'audioContent' not in d: sys.exit('Respuesta inesperada de Google TTS: ' + json.dumps(d)[:300])
+    return decodificar(base64.b64decode(d['audioContent'])), None
+
+
+def b_azure(texto, c):
+    """Azure Speech (las mismas voces neuronales de Edge, con SSML y estilos). Claves: AZURE_SPEECH_KEY y AZURE_SPEECH_REGION."""
+    key, region = os.environ.get('AZURE_SPEECH_KEY'), os.environ.get('AZURE_SPEECH_REGION')
+    if not (key and region): sys.exit('Define AZURE_SPEECH_KEY y AZURE_SPEECH_REGION (p. ej. eastus).')
+    voz = c.get('voz') or 'es-CO-SalomeNeural'; loc = '-'.join(voz.split('-')[:2])
+    rate = f"{int(round((c.get('velocidad', 1.0) - 1) * 100)):+d}%"
+    cuerpo = f"<prosody rate='{rate}' pitch='{c.get('tono_azure', '+0%')}'>{_xml_escape(texto)}</prosody>"
+    if c.get('azure_estilo'): cuerpo = f'<mstts:express-as style="{c["azure_estilo"]}">{cuerpo}</mstts:express-as>'   # estilo (cheerful, calm…) envuelve a prosody
+    ssml = (f"<speak version='1.0' xml:lang='{loc}' xmlns='http://www.w3.org/2001/10/synthesis' xmlns:mstts='https://www.w3.org/2001/mstts'>"
+            f"<voice name='{voz}'>{cuerpo}</voice></speak>")
+    req = urllib.request.Request(f'https://{region}.tts.speech.microsoft.com/cognitiveservices/v1', data=ssml.encode('utf-8'),
+                                 headers={'Ocp-Apim-Subscription-Key': key, 'Content-Type': 'application/ssml+xml',
+                                          'X-Microsoft-OutputFormat': 'riff-24khz-16bit-mono-pcm', 'User-Agent': 'estudio-shorts'})
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r: return decodificar(r.read()), None
+    except urllib.error.HTTPError as e: sys.exit(f'Error {e.code} de Azure Speech: {e.read().decode(errors="ignore")[:300]}')
+    except urllib.error.URLError as e: sys.exit(f'No pude conectar con Azure ({e.reason}).')
+
+
+_CBX = None
+
+
+def b_chatterbox(texto, c):
+    """Chatterbox multilingüe (MIT, local). Clona tu voz con una muestra de 7-10 s (--muestra mi_voz.wav). Necesita torch; mejor con GPU. EXPERIMENTAL."""
+    global _CBX
+    try:
+        import torch
+        from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+    except ImportError: sys.exit('Falta chatterbox-tts: pip install chatterbox-tts   (usa torch; revisa su README para tu equipo)')
+    if _CBX is None:
+        dev = 'cuda' if torch.cuda.is_available() else ('mps' if getattr(torch.backends, 'mps', None) and torch.backends.mps.is_available() else 'cpu')
+        _CBX = ChatterboxMultilingualTTS.from_pretrained(device=dev)
+    kw = dict(language_id='es', exaggeration=c.get('exageracion', .5), cfg_weight=c.get('cfg', .5))
+    if c.get('muestra'): kw['audio_prompt_path'] = c['muestra']
+    wav = _CBX.generate(texto, **kw)
+    return _a_sr(wav.squeeze().detach().cpu().numpy(), _CBX.sr), None
+
+
+def b_comando(texto, c):
+    """Enchufa CUALQUIER programa de voz: --comando "mi_tts --texto {texto} --salida {salida}" (o sin {texto}: lo recibe por stdin)."""
+    tpl = c.get('comando')
+    if not tpl: sys.exit('Falta --comando "programa --texto {texto} --salida {salida}"  ({salida} debe ser un .wav/.mp3)')
+    salida = tempfile.mktemp(suffix='.wav'); toks = shlex.split(tpl); usa = any('{texto}' in t for t in toks)
+    args = [t.replace('{texto}', texto).replace('{salida}', salida) for t in toks]
+    r = subprocess.run(args, input=None if usa else texto.encode('utf-8'), capture_output=True)
+    if r.returncode != 0 or not os.path.exists(salida): sys.exit('El comando de voz falló:\n' + r.stderr.decode(errors='ignore')[-400:])
+    x = decodificar(salida); os.remove(salida); return x, None
+
+
+def b_carpeta(texto, c):
+    """Voz hecha a mano en cualquier web de IA (AI Studio, ElevenLabs…): un audio por frase en una carpeta (01.mp3, 02.mp3… en orden)."""
+    carp = c.get('carpeta') or 'voces'
+    if not os.path.isdir(carp): sys.exit(f'No existe la carpeta de voces «{carp}». Pon ahí un audio por frase, numerados en orden.')
+    arch = sorted(f for f in os.listdir(carp) if f.lower().endswith(('.wav', '.mp3', '.m4a', '.ogg', '.flac', '.aac', '.webm', '.opus')))
+    k = c['_indice']
+    if k > len(arch): sys.exit(f'Faltan audios en «{carp}»: hay {len(arch)} y el guion tiene al menos {k} frases.')
+    return decodificar(os.path.join(carp, arch[k - 1])), None
+
+
+BACKENDS = {'espeak': b_espeak, 'piper': b_piper, 'edge': b_edge, 'gemini': b_gemini, 'elevenlabs': b_elevenlabs,
+            'kokoro': b_kokoro, 'google': b_google, 'azure': b_azure, 'chatterbox': b_chatterbox, 'comando': b_comando, 'carpeta': b_carpeta}
 
 
 def listar_voces(backend):
@@ -178,7 +285,7 @@ def generar(guion, salida_wav, tiempos_json, cfg, pron=None):
     for k, linea in enumerate(frases, 1):
         texto, pre, post, lento, rapido = leer_marcas(linea)
         spoken = normalizar(texto, pron)
-        c = dict(cfg)
+        c = dict(cfg); c['_indice'] = k
         if lento: c['velocidad'] = c.get('velocidad', 1.0) * 0.88; c['_lento'] = True
         if rapido: c['velocidad'] = c.get('velocidad', 1.0) * 1.1; c['_rapido'] = True
         print(f'  [{k}/{len(frases)}] {spoken[:70]}', flush=True)
@@ -186,7 +293,9 @@ def generar(guion, salida_wav, tiempos_json, cfg, pron=None):
         x16 = decodificar_16k(x)
         a, b, _ = A.analizar(x16, 16000)
         ini_rec = max(0.0, a - 0.03); fin_rec = min(len(x) / SR, b + 0.06)
-        trozo = x[int(ini_rec * SR):int(fin_rec * SR)]
+        trozo = x[int(ini_rec * SR):int(fin_rec * SR)].copy()
+        f = min(len(trozo) // 4, int(SR * cfg.get('fundido_ms', 12) / 1000))      # fundidos de ~12 ms: sin clics en las uniones
+        if f > 1: trozo[:f] *= np.linspace(0, 1, f, dtype=np.float32); trozo[-f:] *= np.linspace(1, 0, f, dtype=np.float32)
         if pre: partes.append(silencio(pre)); cursor += pre
         pal = spoken.split()
         if nativas and len(nativas) >= max(1, len(pal) // 2):
@@ -203,6 +312,10 @@ def generar(guion, salida_wav, tiempos_json, cfg, pron=None):
         if k < len(frases): partes.append(silencio(gap)); cursor += gap
     partes.append(silencio(cfg.get('cola', 0.35))); cursor += cfg.get('cola', 0.35)
     audio = np.concatenate(partes)
+    amb = cfg.get('ambiente_db', -62.0)
+    if amb and amb < 0:   # «tono de sala»: un soplo casi inaudible evita el silencio digital absoluto entre frases (suena más real)
+        rng = np.random.default_rng(3); ruido = np.convolve(rng.standard_normal(len(audio)), np.ones(6) / 6, mode='same').astype(np.float32)
+        audio = audio + ruido / (np.sqrt((ruido ** 2).mean()) + 1e-9) * (10 ** (amb / 20))
     pico = float(np.max(np.abs(audio)) or 1)
     if pico > 0.97: audio *= 0.97 / pico
     crudo = salida_wav if not cfg.get('perfil') else os.path.splitext(salida_wav)[0] + '_cruda.wav'
@@ -233,6 +346,10 @@ if __name__ == '__main__':
     ap.add_argument('--perfil', help='mejorar_voz: locucion|energico|calido|grabada|neutro|ninguno (por defecto locucion)')
     ap.add_argument('--sala', type=float)
     ap.add_argument('--salida', default='public/voz.wav'); ap.add_argument('--tiempos', default='tiempos.json')
+    ap.add_argument('--carpeta', help='backend carpeta: carpeta con un audio por frase')
+    ap.add_argument('--comando', help='backend comando: "programa --texto {texto} --salida {salida}"')
+    ap.add_argument('--muestra', help='chatterbox: audio de 7-10 s de TU voz para clonarla (solo con tu permiso)')
+    ap.add_argument('--ambiente-db', type=float, dest='ambiente_db', help='tono de sala en dBFS (por defecto -62; 0 = desactivar)')
     ap.add_argument('--pron', help='archivo pronunciaciones.json'); ap.add_argument('--config', help='voz.json con estos mismos ajustes')
     ap.add_argument('--listar-voces', metavar='BACKEND'); ap.add_argument('--probar', action='store_true', help='sintetiza una frase corta para comprobar el servicio')
     a = ap.parse_args()
@@ -240,7 +357,7 @@ if __name__ == '__main__':
     # prioridad: opciones de la línea de comandos > --config voz.json > valores por defecto
     cfg = {'backend': 'espeak', 'voz': None, 'estilo': None, 'modelo': None, 'velocidad': 1.0, 'tono': '+0Hz', 'perfil': 'locucion', 'sala': 0.0}
     if a.config and os.path.exists(a.config): cfg.update({k: v for k, v in json.load(open(a.config, encoding='utf-8')).items() if v is not None})
-    for k in ('backend', 'voz', 'estilo', 'modelo', 'velocidad', 'tono', 'perfil', 'sala'):
+    for k in ('backend', 'voz', 'estilo', 'modelo', 'velocidad', 'tono', 'perfil', 'sala', 'carpeta', 'comando', 'muestra', 'ambiente_db'):
         if getattr(a, k) is not None: cfg[k] = getattr(a, k)
     if cfg.get('perfil') in (None, 'ninguno'): cfg['perfil'] = None
     if a.probar:
