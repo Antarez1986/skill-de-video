@@ -68,7 +68,8 @@ def _num(m):
 
 def normalizar(t, pron=None):
     # pronunciaciones propias
-    for k, v in (pron or {}).items(): t = re.sub(r'\b' + re.escape(k) + r'\b', v, t)
+    for k, v in (pron or {}).items():
+        if not k.startswith('_') and isinstance(v, str): t = re.sub(r'(?<!\w)' + re.escape(k) + r'(?!\w)', v, t, flags=re.IGNORECASE)
     # abreviaturas
     t = re.sub(r'\bEE\.?\s?UU\.?', 'Estados Unidos', t)
     t = re.sub(r'\ba\.\s?C\.?', 'antes de Cristo', t); t = re.sub(r'\bd\.\s?C\.?', 'después de Cristo', t)
@@ -94,11 +95,20 @@ def normalizar(t, pron=None):
     return re.sub(r'[ \t]+', ' ', t).strip()
 
 
-def cargar_pron(ruta):
+def cargar_pron(ruta=None):
+    """Une el diccionario de la skill (data/pronunciacion.json → "palabras") con el de tu proyecto
+    (pronunciaciones.json, plano: {"palabra": "cómo suena"}). El del proyecto manda."""
+    out = {}
+    aqui = os.path.dirname(os.path.abspath(__file__))
+    base = os.path.join(aqui, '..', 'data', 'pronunciacion.json')
+    if os.path.exists(base):
+        try: out.update(json.load(open(base, encoding='utf-8')).get('palabras', {}))
+        except Exception: pass
     for p in (ruta, 'pronunciaciones.json'):
         if p and os.path.exists(p):
-            return json.load(open(p, encoding='utf-8'))
-    return {}
+            try: out.update({k: v for k, v in json.load(open(p, encoding='utf-8')).items() if not k.startswith('_')})
+            except Exception: pass
+    return out
 
 
 def dividir_frases(texto):

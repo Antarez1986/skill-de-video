@@ -194,7 +194,7 @@ def motor_kokoro(texto, voz, ritmo, tono, o):
     if not (os.path.exists(m) and os.path.exists(v)): sys.exit('Falta el modelo de Kokoro: python3 scripts/voz.py --instalar-kokoro')
     if 'k' not in o: o['k'] = Kokoro(m, v)
     vz = KOKORO.get(voz, voz if re.match(r'^[ef][fm]_', voz) else 'ef_dora')
-    s, sr = o['k'].create(texto, voice=vz, speed=max(.6, min(1.5, 1 + ritmo / 100)), lang='es')
+    s, sr = o['k'].create(texto, voice=vz, speed=max(.6, min(1.5, 1 + ritmo / 100)), lang='es-419')   # es-419 = fonética latinoamericana (seseo); 'es' sería castellano de España
     x = np.asarray(s, dtype=np.float32)
     if sr != SR:
         r = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-', '-ar', str(SR), '-f', 'f32le', '-'], input=x.tobytes(), capture_output=True)
