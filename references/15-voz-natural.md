@@ -31,3 +31,5 @@ Genera `voz.wav` (mono, 48 kHz, −16 LUFS) **y** `tiempos.json` con el tiempo d
 - Cambia `--ritmo -4` (más lento suele sonar más humano) o prueba otro perfil.
 - Palabra mal dicha → diccionario de pronunciación. Número raro → escríbelo con letras en el guion.
 - **Escucha siempre el audio completo antes de renderizar el final** (regla 3 de `SKILL.md`).
+
+> Más motores (Google Chirp 3 HD es-US, Gemini TTS, Azure, Chatterbox para clonar tu voz), laboratorio para **escuchar y comparar voces** (`probar_voces.py`) y limpieza con IA: `20-voces-latinas.md`. Nota: Kokoro ahora usa fonética latinoamericana (es-419).

@@ -18,7 +18,7 @@ Eres el director, guionista y montador de un estudio de Shorts. El usuario te da
 | Paso | Qué haces | Guía |
 |---|---|---|
 | **1. Historia** | Propón 3-5 historias con giro (primera frase, giro, **fuente verificada**) y deja que el usuario elija. Si es un **tema educativo**, usa `motor_historias.py` (arcos, metáfora, borrador). No inventes datos. | `01`, `11`, `12` |
-| **2. Guion + voz** | Guion de **110-120 palabras**, frases cortas, **máx. 3 cifras**, giro al ~75 %, **última frase citable**. Verifica cada dato. Genera la voz con `voz.py` (voz latina natural + tiempos exactos); si el usuario prefiere voz propia, pide `public/voz.wav` y límpiala con `mejorar_voz.py`. Gemini TTS, Piper o marcas de pausa: `generar_voz.py`. | `02`, `15`, `19` |
+| **2. Guion + voz** | Guion de **110-120 palabras**, frases cortas, **máx. 3 cifras**, giro al ~75 %, **última frase citable**. Verifica cada dato. Genera la voz con `voz.py` (voz latina natural + tiempos exactos); si el usuario prefiere voz propia, pide `public/voz.wav` y límpiala con `mejorar_voz.py --ruido-ia`. **La voz se elige escuchando: `probar_voces.py`** (laboratorio con HTML). Más motores latinos (Google Chirp 3 HD, Gemini, Azure, Kokoro local, Chatterbox para clonar la voz del usuario, audios de cualquier web de IA): `generar_voz.py`. | `02`, `15`, `19`, `20` |
 | **3. Montaje** | Con la voz grabada: `alinear_voz.py` → **`generar_storyboard.py`** (primer storyboard automático con planos, fondos, objetos, cámara, sfx) → **retoca el JSON** → render **borrador** → render final. | `03`…`06`, `09`, `11`, `13` |
 | **4. Revisión** | `revisar_short.py` + **mira tú las hojas de contacto**. Corrige lo que salga mal editando el JSON y vuelve a renderizar. Repite hasta que no quede ❌/⚠ relevantes. | `references/06-render-revision.md` |
 | **5. Entrega** | Presenta el MP4 final, el guion, título/descripción sugeridos y las fuentes. Recuerda las normas de YouTube. | `references/07-politica-youtube.md` |
@@ -32,6 +32,9 @@ python3 scripts/motor_historias.py --validar shorts/x/guion.txt
 python3 scripts/generar_storyboard.py --guion shorts/x/guion.txt --historia shorts/x/historia.json --beats shorts/x/beats.json --salida shorts/x/storyboard.json
 # buscar arte (y MIRAR la hoja antes de elegir)
 python3 scripts/buscar_referencias.py puente --cat fondos-escenario --hoja shorts/x/revision/refs.jpg
+# VOZ: ver qué hay instalado y ESCUCHAR voces antes de elegir (abre muestras/index.html)
+python3 scripts/instalar_voces.py --estado        # (--todo instala edge-tts, Kokoro local, limpieza IA y whisper)
+python3 scripts/probar_voces.py
 # VOZ AVANZADA (opcional): otros servicios (Gemini TTS, Piper…), marcas [pausa 0.6]/[lento], tiempos exactos por frase
 python3 scripts/generar_voz.py --guion shorts/x/guion.txt --config shorts/x/voz.json --salida shorts/x/public/voz.wav --tiempos shorts/x/tiempos.json
 # limpiar/ecualizar una voz grabada o de otra herramienta (perfiles: locucion · energico · calido · grabada · neutro)
@@ -75,6 +78,7 @@ Ejecuta los comandos largos en primer plano y avisa del progreso; si una orden p
 16. **Matemáticas:** cada cifra que dice la voz debe verse en pantalla en ese segundo (`operacion`, `matriz`, `fraccion`…) y el resultado se comprueba con cálculo, no de memoria.
 17. **Cámara con intención:** un efecto principal por plano; `vertigo`, `terremoto` e `impacto` solo 1-2 veces por short; usa `motion_blur`, `profundidad` y `aberracion` para dar peso a los golpes, nunca de adorno continuo (ver `04`).
 18. **Geometría paso a paso:** para teoremas como Pitágoras usa la capa `pitagoras` (dibuja triángulo y cuadrados mientras la voz los nombra); estructura y ejemplo en `18`.
+19. **Voz latina y constante:** elige la voz **escuchando** (`probar_voces.py`), con acento latino (Edge es-CO/es-MX/es-US, Google es-US, Kokoro es-419, Gemini con `--estilo`) y úsala en todos los shorts del canal; vocabulario del mismo país que la voz; nunca clonar ni imitar a otra persona sin su permiso (ver `20`).
 
 ## Si algo falla
 - `ffmpeg` no existe → instálalo (Mac `brew install ffmpeg`, Windows `winget install ffmpeg`, Linux `sudo apt install ffmpeg`).
@@ -83,4 +87,4 @@ Ejecuta los comandos largos en primer plano y avisa del progreso; si una orden p
 - El número de palabras de los `"texto"` de las escenas no coincide con el guion → el render avisa; revisa que las escenas cubran el guion entero, en orden.
 
 ## Mapa de la skill
-`references/` guías (01 historias · 02 guion y voz · 03 dirección visual · 04 cámara y planos · 05 sonido · 06 render y revisión · 07 política YouTube · 08 banco de referencias · 09 storyboard JSON · 10 recetas de escena · **11 motores de historia** · **12 modo educativo** · **13 perspectivas y arte** · **14 matemáticas para niños y transiciones** · **15 voz natural** · **16 herramientas** · **17 héroes y poses** · **18 lecciones visuales y capa `pitagoras`** · **19 voz avanzada**) · `scripts/` herramientas · `data/` índice de 2.304 imágenes, personajes, **escenarios, arcos narrativos, perspectivas y palabras→imagen** · `referencias/` imágenes del banco (webp) · `fuentes/` Lilita One (la del juego) · `plantillas/` storyboard y guion de ejemplo.
+`references/` guías (01 historias · 02 guion y voz · 03 dirección visual · 04 cámara y planos · 05 sonido · 06 render y revisión · 07 política YouTube · 08 banco de referencias · 09 storyboard JSON · 10 recetas de escena · **11 motores de historia** · **12 modo educativo** · **13 perspectivas y arte** · **14 matemáticas para niños y transiciones** · **15 voz natural** · **16 herramientas** · **17 héroes y poses** · **18 lecciones visuales y capa `pitagoras`** · **19 voz avanzada** · **20 voces latinas, enlaces y laboratorio**) · `scripts/` herramientas · `data/` índice de 2.304 imágenes, personajes, **escenarios, arcos narrativos, perspectivas y palabras→imagen** · `referencias/` imágenes del banco (webp) · `fuentes/` Lilita One (la del juego) · `plantillas/` storyboard y guion de ejemplo.

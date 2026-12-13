@@ -16,4 +16,5 @@ Probar que todo funciona: `python3 scripts/probar_motores.py` (genera un storybo
 - **Voz avanzada:** `generar_voz.py` (Gemini TTS, Piper, ElevenLabs, edge; marcas de pausa), `mejorar_voz.py` (perfiles de estudio), `texto_tts.py` y `alinear_voz.py` por pausas reales.
 - **Lecciones:** capa `pitagoras` + render por tramos (`--tramo`, `--unir-tramos`).
 - **Comprobación:** `python3 scripts/autotest.py` (≈1 min) además de `scripts/probar_motores.py`.
+- **Voz al máximo (v2.1):** laboratorio `probar_voces.py` (escuchas y eliges), motores nuevos en `generar_voz.py` (**Google Chirp 3 HD es-US**, **Kokoro local con fonética latina**, Azure, Chatterbox para clonar tu voz, audios de cualquier web de IA, o cualquier programa por comando), uniones sin clics, tono de sala, **limpieza de ruido con IA** (`--ruido-ia`), perfiles `podcast`/`infantil`/`radio`, e `instalar_voces.py`. Guía: `references/20-voces-latinas.md`.
 

@@ -1,6 +1,6 @@
 # 19 · Voz avanzada: servicios, marcas de pausa, mejora de estudio y sincronía
 
-> La voz **por defecto** de la skill es `voz.py` (perfiles latinos, momentos de la historia, ver `15-voz-natural.md`). Esta guía añade **`generar_voz.py`** (más servicios: Gemini TTS, Piper; marcas `[pausa 0.6]`; tiempos exactos por frase), **`mejorar_voz.py`** (para tu propia grabación o cualquier audio) y la alineación por pausas reales de **`alinear_voz.py`**. Úsalos cuando `voz.py` no baste o ya tengas un audio.
+> La voz **por defecto** de la skill es `voz.py` (perfiles latinos, momentos de la historia, ver `15-voz-natural.md`). Esta guía añade **`generar_voz.py`** (más servicios: Gemini TTS, Piper; marcas `[pausa 0.6]`; tiempos exactos por frase), **`mejorar_voz.py`** (para tu propia grabación o cualquier audio) y la alineación por pausas reales de **`alinear_voz.py`**. Úsalos cuando `voz.py` no baste o ya tengas un audio. **Elegir voz escuchando, motores latinos, enlaces y trucos: `20-voces-latinas.md`** (`probar_voces.py`, `instalar_voces.py`).
 
 La voz es lo primero que juzga el espectador. Tubería recomendada (cada paso es opcional si ya tienes tu audio):
 

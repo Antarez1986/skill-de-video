@@ -1,5 +1,14 @@
 # Cambios
 
+## v2.1 — voz al máximo
+- `probar_voces.py`: laboratorio que genera la misma frase con todas las voces disponibles y crea `muestras/index.html` para escuchar y elegir (con fragmento de `voz.json`).
+- `generar_voz.py`: motores nuevos **kokoro** (local, fonética latina es-419), **google** (Chirp 3 HD, es-US), **azure** (SSML), **chatterbox** (clonar tu voz, local), **carpeta** (audios hechos en cualquier web de IA) y **comando** (cualquier programa); fundidos de 12 ms entre frases y tono de sala (−62 dBFS); error claro si falla la conexión.
+- `mejorar_voz.py`: `--ruido-ia` (RNNoise vía ffmpeg `arnndn`; en la prueba el fondo en las pausas bajó de −39 a −65 dBFS), perfiles `podcast`, `infantil`, `radio`, `--sr 48000`.
+- `instalar_voces.py`: instala/diagnostica edge-tts, Kokoro (+ modelo), limpieza IA, whisper, Piper y Chatterbox; muestra qué claves hay definidas sin revelarlas.
+- `texto_tts.py`: usa también `data/pronunciacion.json` de la skill (insensible a mayúsculas).
+- **Corrección en `voz.py`:** Kokoro pronunciaba castellano de España («thinco»); ahora usa `es-419` (latinoamericano).
+- `data/voces-latinas.json` (39 voces catalogadas) y guía `20-voces-latinas.md` con enlaces. No se incluye el TTS de OpenAI: se apaga el 6-ene-2027.
+
 ## v2 — voz, cámara, lecciones y repo completo
 **Voz**
 - `generar_voz.py`: voz frase a frase (edge-tts, Gemini TTS, ElevenLabs, Piper, espeak) con pausas por puntuación y marcas `[pausa 0.6]`, `[lento]`, `[rapido]`; escribe `voz.wav`, `tiempos.json` (palabras y frases) y `guion_voz.txt`. Prioridad: línea de comandos > `voz.json` > valores por defecto.

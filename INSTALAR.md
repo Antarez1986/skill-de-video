@@ -5,6 +5,7 @@
   - Mac: `brew install ffmpeg` · Windows: `winget install ffmpeg` · Linux: `sudo apt install ffmpeg`
 - Opcional (**voz neural gratis** con tiempos por palabra): `pip install edge-tts` · otras voces: claves `GEMINI_API_KEY` / `ELEVENLABS_API_KEY` como variables de entorno
 - Opcional (tiempos de voz exactos para tu propia grabación): `pip install faster-whisper`
+- **Voces (recomendado):** `python3 scripts/instalar_voces.py --estado` y luego `--todo` (edge-tts + Kokoro local + limpieza con IA + whisper). Escucha las opciones con `python3 scripts/probar_voces.py` (abre `muestras/index.html`). Lista completa: `requirements-voz.txt`.
 - Comprobar que todo funciona: `python3 scripts/autotest.py`
 - Opcional (todo tu arte en calidad original): `gh auth login` (o variable `GITHUB_TOKEN`) y `python3 scripts/sincronizar_repo.py`
 
