@@ -93,6 +93,48 @@ def elegir_plano(beat, previos, per, rnd, tiene_objeto, tiene_antag):
     return rnd.choice([p for p in per if p != ult and ok(p)])
 
 
+INTENTOS = [('pregunta', r'¿|\bpregunt'), ('celebrar', r'¡|cuadra|lo lograste|felicidades'), ('idea', r'\bidea\b|truco|descubr|\bentonces\b|\bregla\b'),
+            ('confusión', r'\bpero\b|sobr|problema|error|difícil|enred'), ('sorpresa', r'sorpr|nadie|secreto|increíble'),
+            ('pizarra', r'comprobar|multiplica|\bsuma|resta|\bpor\b|dividendo|divisor|cociente|residuo'), ('aprobar', r'\bbien\b|correcto|perfecto|excelente')]
+EMO_CARA = {'pregunta': 'duda', 'celebrar': 'celebrar', 'idea': 'feliz', 'confusión': 'duda', 'sorpresa': 'sorpresa', 'pizarra': 'neutral', 'aprobar': 'feliz'}
+ROTA = ['explicar', 'señalar', 'presentar']
+
+
+def intento(texto, rnd_i):
+    t = texto.lower()
+    for k, rx in INTENTOS:
+        if re.search(rx, t): return k
+    return ROTA[rnd_i % len(ROTA)]
+
+
+def poses_ok(pers, claves):
+    """Solo las etiquetas que ese personaje realmente tiene (si no, 'explicar')."""
+    from presentadora import elegir
+    out = []
+    for k in claves:
+        try: elegir(pers, k); out.append(k)
+        except FileNotFoundError: out.append('explicar')
+    return out
+
+
+def capas_presentadora(pers, i, n_esc, b, texto, dur, mate, ult_modo):
+    """Devuelve (capas, camara, modo) para una escena en modo presentadora."""
+    it = intento(texto, i); modo = 'cuerpo'
+    if mate: modo = 'mate'
+    elif i == n_esc - 1: modo = 'cuerpo'
+    elif i > 0 and ult_modo != 'cara' and (b['id'] in ('gancho', 'giro') or i % 3 == 1): modo = 'cara'
+    if modo == 'cara':
+        emo = EMO_CARA.get(it, 'neutral')
+        return ([dict(tipo='cara', personaje=pers, emocion=emo, habla=emo in ('neutral', 'feliz'), x=.5, y=1.0, altura=.70)], {'zoom': [1.0, 1.08], 'foco': [.5, .5]}, modo)
+    primero = 'saludar' if i == 0 else ('celebrar' if i == n_esc - 1 else it)
+    segundo = 'gracias' if i == n_esc - 1 else ROTA[(i + 1) % len(ROTA)] if primero in ROTA else 'explicar'
+    seq = poses_ok(pers, [primero, segundo])
+    secuencia = [{'t': 0, 'pose': seq[0]}] + ([{'t': round(dur * .55, 2), 'pose': seq[1]}] if dur >= 2.4 else [])
+    if modo == 'mate':
+        return ([dict(tipo='pose', personaje=pers, secuencia=secuencia, x=.5, y=.96, altura=.30, semilla=i)], {'zoom': [1.0, 1.03], 'foco': [.5, .5]}, modo)
+    return ([dict(tipo='pose', personaje=pers, secuencia=secuencia, x=.5, y=.94, altura=.52, semilla=i, entrada='izquierda' if i == 0 else None)], {'zoom': [1.0, 1.06], 'foco': [.5, .62]}, modo)
+
+
 def capa_personaje(nombre, anim, p, per, pers, espejo=False, aura=None, x=None, altura=None, y=None):
     info = pers.get(nombre, {}); anims = info.get('animaciones', {})
     if anim not in anims: anim = 'idle' if 'idle' in anims else (next(iter(anims)) if anims else anim)
@@ -119,6 +161,7 @@ def main():
     ap.add_argument('--titulo'); ap.add_argument('--semilla', type=int, default=7)
     ap.add_argument('--transiciones', default='divertidas', choices=['sobrias', 'amigables', 'divertidas'], help='sobrias: solo corte/flash/fundido; amigables: deslizar/cortina; divertidas: iris, persiana, pop…')
     ap.add_argument('--barra-progreso', action='store_true', help='barrita de avance arriba (útil en clases)')
+    ap.add_argument('--presentadora', nargs='?', const='sakura', metavar='PERSONAJE', help='modo presentadora: poses con movimiento, primeros planos con sincronización de labios (sakura por defecto)')
     ap.add_argument('--sin-mates', action='store_true', help='no añadir operación/matriz/fracción automáticas')
     ap.add_argument('--salida', default='storyboard.json'); ap.add_argument('--escena-objetivo', type=int, default=6, help='palabras por escena (≈ 2,6 palabras/s)')
     a = ap.parse_args()
@@ -148,7 +191,7 @@ def main():
     escenas = cortar_escenas(fs, bs, a.escena_objetivo)
     beat_por_id = {b['id']: b for b in arco['beats']}
     rnd = random.Random(a.semilla)
-    avisos = []; previos = []; usadas_pal = set(); resultado = []; plan = []
+    avisos = []; previos = []; usadas_pal = set(); resultado = []; plan = []; ult_modo = None
     vil = resolver('assets/characters/villain/portrait.png') if antag == 'mago_del_caos' else None
 
     for i, e in enumerate(escenas):
@@ -185,7 +228,11 @@ def main():
                 capas.append(dict(tipo='imagen', ruta=ruta, ancho=min(.5, tam), x=lado, y=min(.84, y), ancla='abajo', flotar=dict(amp=.008, vel=.6)))
         # personajes
         aura = AURA.get(prota) if b['id'] in ('giro', 'remate', 'victoria') else None
-        if p.get('retrato_antagonista') and vil:
+        pres_cam = None
+        if a.presentadora:
+            cp, pres_cam, ult_modo = capas_presentadora(a.presentadora, i, len(escenas), b, t, max(1.8, e['n'] / 2.6), bool(mm or fr_m), ult_modo)
+            capas += cp
+        elif p.get('retrato_antagonista') and vil:
             capas.append(dict(tipo='imagen', ruta='assets/characters/villain/portrait.png', altura=p['altura'], x=p['x'], y=p['y'], parallax=.05))
         elif not p.get('sin_personaje'):
             anim = p['hd'] if es_hd else p['basico']
@@ -208,7 +255,8 @@ def main():
             capas.append(dict(tipo='texto', t=m.group(0).rstrip('.,'), x=.5, y=.26, tam=150, ini=.3, fin=3.0, color='#ffe14a', color_borde='#1a0b2e', borde=12, rebote=True, mayus=True))
         capas.append(dict(tipo='particulas', estilo=('chispas' if oscuro else esc['particulas']['estilo']), cantidad=25 if oscuro else 30, color=esc['particulas']['color'], semilla=3 + i))
         cam = json.loads(json.dumps(p['camara']))
-        if mm or fr_m: cam = {'zoom': [1.0, 1.03], 'foco': [.5, .5]}   # las capas de mates no deben desplazarse con un zoom fuerte
+        if pres_cam: cam = pres_cam
+        elif mm or fr_m: cam = {'zoom': [1.0, 1.03], 'foco': [.5, .5]}   # las capas de mates no deben desplazarse con un zoom fuerte
         if b['energia'] == 'alta': cam['shake'] = max(cam.get('shake', 0), .006)
         escena = dict(texto=t, dur=round(max(1.8, e['n'] / 2.6), 2), cielo=cielo, capas=capas, camara=cam)
         # primer escena de un momento: transición y sonido; giro: golpe
@@ -241,6 +289,7 @@ def main():
     sb = {k: base[k] for k in base if k != 'escenas'}
     sb['titulo'] = a.titulo or hist.get('tema') or sb.get('titulo', 'Short'); sb['escenas'] = resultado
     if a.barra_progreso: sb['barra_progreso'] = True
+    if a.presentadora: sb['subtitulos'] = dict(sb.get('subtitulos', {}), y=.80)
     os.makedirs(os.path.dirname(os.path.abspath(a.salida)), exist_ok=True)
     json.dump(sb, open(a.salida, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     ruta_plan = os.path.splitext(a.salida)[0] + '-plan.txt'

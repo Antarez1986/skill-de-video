@@ -14,7 +14,14 @@ def fondo(oscuro=False):
     return c
 
 
+PRES = '--presentadora' in sys.argv
+MAPA = {'frente': ['explicar', 'señalar'], '3_4_frente_der': ['señalar', 'explicar'], 'correr_lado': ['presentar', 'explicar'], 'victoria': ['celebrar', 'gracias']}
+
+
 def sakura(anim='frente', **kw):
+    if PRES:
+        a, b = MAPA.get(anim, ['explicar', 'señalar'])
+        return dict(tipo='pose', personaje='sakura', secuencia=[{'t': 0, 'pose': a}, {'t': 1.8, 'pose': b}], x=.5, y=.96, altura=.34, semilla=len(S))
     return dict(tipo='personaje', personaje='sakura_hd', anim=anim, x=kw.get('x', .5), y=.95, altura=kw.get('altura', .25), sombra=True, **({'aura': '#ffe14a', 'aura_fuerza': .35} if kw.get('aura') else {}))
 
 
@@ -61,5 +68,6 @@ E('Dividendo, divisor, cociente y residuo. ¡Ya conoces las cuatro partes!',
 sb = {k: base[k] for k in base if k != 'escenas'}
 sb.update(titulo='Las partes de la división (4.º primaria)', musica='public/musica_alegre.wav', volumen_musica=.22, barra_progreso=True, escenas=S)
 sb['subtitulos'] = {'palabras_por_grupo': 3, 'y': .70}
-json.dump(sb, open(os.path.join(os.path.dirname(__file__), 'storyboard.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+if PRES: sb['subtitulos'] = {'palabras_por_grupo': 3, 'y': .80}; sb['titulo'] += ' · presentadora'
+json.dump(sb, open(os.path.join(os.path.dirname(__file__), 'storyboard_presentadora.json' if PRES else 'storyboard.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('✔ storyboard.json', len(S), 'escenas')

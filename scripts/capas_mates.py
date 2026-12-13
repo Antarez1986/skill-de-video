@@ -210,3 +210,7 @@ def confeti(R, L, c, t, dur):
 
 
 CAPAS = {'operacion': operacion, 'matriz': matriz, 'fraccion': fraccion, 'recta': recta, 'contador': contador, 'tarjeta': tarjeta, 'confeti': confeti}
+
+
+from presentadora import CAPAS as _CAPAS_PRES, cargar_envolvente   # noqa: E402  (poses y caras con sincronización de labios)
+CAPAS.update(_CAPAS_PRES)

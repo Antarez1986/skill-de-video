@@ -1,0 +1,3716 @@
+{
+ "_leeme": "Poses estáticas de los héroes (hojas recortadas). poses = cuerpo entero; caras = bustos con bocas/emociones para primeros planos y sincronización de labios. Se usan con las capas \"pose\" y \"cara\" (references/21).",
+ "personajes": {
+  "sakura": {
+   "nombre": "Sakura Eve",
+   "poses": {
+    "sakura.comunicacion.neutral": {
+     "ruta": "assets/heroes_poses/sakura/comunicacion/01_neutral.webp",
+     "desc": "De pie, neutral, mirada tranquila",
+     "tags": [
+      "comunicacion",
+      "cuerpo",
+      "esperar",
+      "frente",
+      "héroe",
+      "idle",
+      "neutral",
+      "pose",
+      "quieto",
+      "sakura"
+     ],
+     "hoja": "comunicacion",
+     "vista": "cuerpo",
+     "w": 252,
+     "h": 476
+    },
+    "sakura.comunicacion.saludar": {
+     "ruta": "assets/heroes_poses/sakura/comunicacion/02_saludar.webp",
+     "desc": "Saludando con una mano levantada, sonriente",
+     "tags": [
+      "bienvenida",
+      "comunicacion",
+      "cuerpo",
+      "frente",
+      "hola",
+      "héroe",
+      "inicio",
+      "pose",
+      "sakura",
+      "saludar"
+     ],
+     "hoja": "comunicacion",
+     "vista": "cuerpo",
+     "w": 252,
+     "h": 478
+    },
+    "sakura.comunicacion.senalar_camara": {
+     "ruta": "assets/heroes_poses/sakura/comunicacion/03_senalar_camara.webp",
+     "desc": "Señalando hacia la cámara con el dedo índice",
+     "tags": [
+      "atención",
+      "comunicacion",
+      "cuerpo",
+      "frente",
+      "héroe",
+      "pose",
+      "pregunta",
+      "sakura",
+      "señalar",
+      "tú"
+     ],
+     "hoja": "comunicacion",
+     "vista": "cuerpo",
+     "w": 245,
+     "h": 477
+    },
+    "sakura.comunicacion.explicar": {
+     "ruta": "assets/heroes_poses/sakura/comunicacion/04_explicar.webp",
+     "desc": "Explicando con ambas manos abiertas, hablando",
+     "tags": [
+      "comunicacion",
+      "cuerpo",
+      "explicar",
+      "frente",
+      "hablar",
+      "héroe",
+      "mostrar",
+      "pose",
+      "presentar",
+      "sakura"
+     ],
+     "hoja": "comunicacion",
+     "vista": "cuerpo",
+     "w": 281,
+     "h": 477
+    },
+    "sakura.comunicacion.pensar": {
+     "ruta": "assets/heroes_poses/sakura/comunicacion/05_pensar.webp",
+     "desc": "Pensando con la mano en la barbilla",
+     "tags": [
+      "comunicacion",
+      "cuerpo",
+      "duda",
+      "frente",
+      "héroe",
+      "pensar",
+      "pose",
+      "pregunta",
+      "reflexión",
+      "sakura"
+     ],
+     "hoja": "comunicacion",
+     "vista": "cuerpo",
+     "w": 249,
+     "h": 477
+    },
+    "sakura.comunicacion.sorpresa": {
+     "ruta": "assets/heroes_poses/sakura/comunicacion/06_sorpresa.webp",
+     "desc": "Sorpresa con los ojos muy abiertos",
+     "tags": [
+      "asombro",
+      "comunicacion",
+      "cuerpo",
+      "descubrimiento",
+      "frente",
+      "héroe",
+      "pose",
+      "sakura",
+      "sorpresa"
+     ],
+     "hoja": "comunicacion",
+     "vista": "cuerpo",
+     "w": 256,
+     "h": 486
+    },
+    "sakura.comunicacion.confundido": {
+     "ruta": "assets/heroes_poses/sakura/comunicacion/07_confundido.webp",
+     "desc": "Confundida, mano en la cabeza y gota de sudor",
+     "tags": [
+      "comunicacion",
+      "confusión",
+      "cuerpo",
+      "duda",
+      "error",
+      "frente",
+      "héroe",
+      "nervios",
+      "pose",
+      "sakura"
+     ],
+     "hoja": "comunicacion",
+     "vista": "cuerpo",
+     "w": 257,
+     "h": 477
+    },
+    "sakura.comunicacion.feliz": {
+     "ruta": "assets/heroes_poses/sakura/comunicacion/08_feliz.webp",
+     "desc": "Feliz, riendo con los ojos cerrados",
+     "tags": [
+      "alegría",
+      "celebrar",
+      "comunicacion",
+      "cuerpo",
+      "feliz",
+      "frente",
+      "héroe",
+      "pose",
+      "risa",
+      "sakura"
+     ],
+     "hoja": "comunicacion",
+     "vista": "cuerpo",
+     "w": 260,
+     "h": 485
+    },
+    "sakura.comunicacion.preocupado": {
+     "ruta": "assets/heroes_poses/sakura/comunicacion/09_preocupado.webp",
+     "desc": "Preocupado, gesto de nervios",
+     "tags": [
+      "comunicacion",
+      "cuerpo",
+      "frente",
+      "héroe",
+      "nervios",
+      "pose",
+      "preocupación",
+      "problema",
+      "sakura"
+     ],
+     "hoja": "comunicacion",
+     "vista": "cuerpo",
+     "w": 256,
+     "h": 481
+    },
+    "sakura.comunicacion.aprobar": {
+     "ruta": "assets/heroes_poses/sakura/comunicacion/10_aprobar.webp",
+     "desc": "Pulgar arriba con guiño",
+     "tags": [
+      "aprobar",
+      "bien",
+      "comunicacion",
+      "correcto",
+      "cuerpo",
+      "frente",
+      "guiño",
+      "héroe",
+      "ok",
+      "pose",
+      "sakura"
+     ],
+     "hoja": "comunicacion",
+     "vista": "cuerpo",
+     "w": 258,
+     "h": 478
+    },
+    "sakura.accion.guardia": {
+     "ruta": "assets/heroes_poses/sakura/accion/01_guardia.webp",
+     "desc": "Guardia de combate frontal, puños al frente",
+     "tags": [
+      "accion",
+      "combate",
+      "cuerpo",
+      "frente",
+      "guardia",
+      "héroe",
+      "listo",
+      "pelea",
+      "pose",
+      "sakura"
+     ],
+     "hoja": "accion",
+     "vista": "cuerpo",
+     "w": 295,
+     "h": 488
+    },
+    "sakura.accion.desenvainar": {
+     "ruta": "assets/heroes_poses/sakura/accion/02_desenvainar.webp",
+     "desc": "Desenvainando la katana, hoja a medio sacar",
+     "tags": [
+      "accion",
+      "ataque",
+      "cuerpo",
+      "desenvainar",
+      "espada",
+      "frente",
+      "héroe",
+      "katana",
+      "pose",
+      "sakura"
+     ],
+     "hoja": "accion",
+     "vista": "cuerpo",
+     "w": 286,
+     "h": 490
+    },
+    "sakura.accion.lanzar_kunai": {
+     "ruta": "assets/heroes_poses/sakura/accion/03_lanzar_kunai.webp",
+     "desc": "Lanzando un kunai hacia la cámara",
+     "tags": [
+      "accion",
+      "ataque",
+      "cuerpo",
+      "frente",
+      "héroe",
+      "kunai",
+      "lanzar",
+      "pose",
+      "proyectil",
+      "sakura"
+     ],
+     "hoja": "accion",
+     "vista": "cuerpo",
+     "w": 289,
+     "h": 504
+    },
+    "sakura.accion.salto": {
+     "ruta": "assets/heroes_poses/sakura/accion/04_salto.webp",
+     "desc": "Salto frontal con rodillas recogidas y puño arriba",
+     "tags": [
+      "accion",
+      "aire",
+      "cuerpo",
+      "frente",
+      "héroe",
+      "obstáculo",
+      "pose",
+      "sakura",
+      "saltar",
+      "salto"
+     ],
+     "hoja": "accion",
+     "vista": "cuerpo",
+     "w": 265,
+     "h": 467
+    },
+    "sakura.accion.aterrizaje": {
+     "ruta": "assets/heroes_poses/sakura/accion/05_aterrizaje.webp",
+     "desc": "Aterrizaje en cuclillas con pétalos de cerezo",
+     "tags": [
+      "accion",
+      "aterrizar",
+      "cuclillas",
+      "cuerpo",
+      "frente",
+      "héroe",
+      "impacto",
+      "pose",
+      "pétalos",
+      "sakura"
+     ],
+     "hoja": "accion",
+     "vista": "cuerpo",
+     "w": 304,
+     "h": 441
+    },
+    "sakura.accion.correr": {
+     "ruta": "assets/heroes_poses/sakura/accion/06_correr.webp",
+     "desc": "Corriendo hacia la cámara",
+     "tags": [
+      "accion",
+      "carrera",
+      "correr",
+      "cuerpo",
+      "frente",
+      "héroe",
+      "pose",
+      "rápido",
+      "sakura",
+      "urgencia"
+     ],
+     "hoja": "accion",
+     "vista": "cuerpo",
+     "w": 288,
+     "h": 494
+    },
+    "sakura.accion.defensa": {
+     "ruta": "assets/heroes_poses/sakura/accion/07_defensa.webp",
+     "desc": "Defensa con antebrazos cruzados frente al rostro",
+     "tags": [
+      "accion",
+      "bloquear",
+      "cuerpo",
+      "defensa",
+      "frente",
+      "héroe",
+      "peligro",
+      "pose",
+      "proteger",
+      "sakura"
+     ],
+     "hoja": "accion",
+     "vista": "cuerpo",
+     "w": 293,
+     "h": 492
+    },
+    "sakura.accion.tajo": {
+     "ruta": "assets/heroes_poses/sakura/accion/08_tajo.webp",
+     "desc": "Tajo de katana con estela púrpura de energía",
+     "tags": [
+      "accion",
+      "ataque",
+      "cuerpo",
+      "energía",
+      "estela",
+      "frente",
+      "héroe",
+      "katana",
+      "pose",
+      "sakura",
+      "tajo"
+     ],
+     "hoja": "accion",
+     "vista": "cuerpo",
+     "w": 366,
+     "h": 496
+    },
+    "sakura.accion.golpeada": {
+     "ruta": "assets/heroes_poses/sakura/accion/09_golpeada.webp",
+     "desc": "Golpeada, retrocede con gesto de dolor",
+     "tags": [
+      "accion",
+      "cuerpo",
+      "dolor",
+      "error",
+      "frente",
+      "golpe",
+      "herida",
+      "héroe",
+      "perder",
+      "pose",
+      "sakura"
+     ],
+     "hoja": "accion",
+     "vista": "cuerpo",
+     "w": 295,
+     "h": 493
+    },
+    "sakura.accion.victoria": {
+     "ruta": "assets/heroes_poses/sakura/accion/10_victoria.webp",
+     "desc": "Victoria con un puño al aire y risa",
+     "tags": [
+      "accion",
+      "celebrar",
+      "cuerpo",
+      "final",
+      "frente",
+      "ganar",
+      "héroe",
+      "logro",
+      "pose",
+      "sakura",
+      "victoria"
+     ],
+     "hoja": "accion",
+     "vista": "cuerpo",
+     "w": 276,
+     "h": 481
+    },
+    "sakura.emociones.manos_cadera": {
+     "ruta": "assets/heroes_poses/sakura/emociones/01_manos_cadera.webp",
+     "desc": "Sonriendo con las manos en la cadera, confiada",
+     "tags": [
+      "cadera",
+      "confianza",
+      "cuerpo",
+      "emociones",
+      "héroe",
+      "neutral",
+      "pose",
+      "sakura",
+      "sonrisa",
+      "variada"
+     ],
+     "hoja": "emociones",
+     "vista": "cuerpo",
+     "w": 308,
+     "h": 512
+    },
+    "sakura.emociones.paz_guino": {
+     "ruta": "assets/heroes_poses/sakura/emociones/02_paz_guino.webp",
+     "desc": "Señal de paz y guiño",
+     "tags": [
+      "cuerpo",
+      "emociones",
+      "guiño",
+      "héroe",
+      "paz",
+      "pose",
+      "sakura",
+      "saludar",
+      "simpática",
+      "variada"
+     ],
+     "hoja": "emociones",
+     "vista": "cuerpo",
+     "w": 314,
+     "h": 510
+    },
+    "sakura.emociones.enojada": {
+     "ruta": "assets/heroes_poses/sakura/emociones/03_enojada.webp",
+     "desc": "Enojada, símbolo de enojo y puños apretados",
+     "tags": [
+      "cuerpo",
+      "emociones",
+      "enojada",
+      "enojo",
+      "furia",
+      "héroe",
+      "molesta",
+      "pose",
+      "sakura",
+      "variada"
+     ],
+     "hoja": "emociones",
+     "vista": "cuerpo",
+     "w": 320,
+     "h": 515
+    },
+    "sakura.emociones.enamorada": {
+     "ruta": "assets/heroes_poses/sakura/emociones/04_enamorada.webp",
+     "desc": "Enamorada, se tapa la boca, corazones",
+     "tags": [
+      "amor",
+      "corazones",
+      "cuerpo",
+      "emociones",
+      "enamorada",
+      "héroe",
+      "pose",
+      "sakura",
+      "variada",
+      "vergüenza"
+     ],
+     "hoja": "emociones",
+     "vista": "cuerpo",
+     "w": 292,
+     "h": 520
+    },
+    "sakura.emociones.llorando": {
+     "ruta": "assets/heroes_poses/sakura/emociones/05_llorando.webp",
+     "desc": "Llorando abrazada a las rodillas, corazón roto",
+     "tags": [
+      "cuerpo",
+      "emociones",
+      "héroe",
+      "llorar",
+      "perder",
+      "pose",
+      "sakura",
+      "triste",
+      "tristeza",
+      "variada"
+     ],
+     "hoja": "emociones",
+     "vista": "cuerpo",
+     "w": 300,
+     "h": 456
+    },
+    "sakura.emociones.sorprendida_marcas": {
+     "ruta": "assets/heroes_poses/sakura/emociones/06_sorprendida_marcas.webp",
+     "desc": "Sorprendida con las manos en las mejillas y marcas de asombro",
+     "tags": [
+      "asombro",
+      "cuerpo",
+      "emociones",
+      "héroe",
+      "pose",
+      "sakura",
+      "sorpresa",
+      "susto",
+      "variada"
+     ],
+     "hoja": "emociones",
+     "vista": "cuerpo",
+     "w": 346,
+     "h": 503
+    },
+    "sakura.emociones.asustada": {
+     "ruta": "assets/heroes_poses/sakura/emociones/07_asustada.webp",
+     "desc": "Asustada temblando, en cuclillas abrazándose",
+     "tags": [
+      "asustada",
+      "cuerpo",
+      "emociones",
+      "héroe",
+      "miedo",
+      "pose",
+      "sakura",
+      "susto",
+      "temblar",
+      "variada"
+     ],
+     "hoja": "emociones",
+     "vista": "cuerpo",
+     "w": 301,
+     "h": 456
+    },
+    "sakura.emociones.agachada_determinada": {
+     "ruta": "assets/heroes_poses/sakura/emociones/08_agachada_determinada.webp",
+     "desc": "Agachada con una mano en el suelo, mirada decidida",
+     "tags": [
+      "agachada",
+      "concentración",
+      "cuerpo",
+      "determinación",
+      "emociones",
+      "héroe",
+      "listo",
+      "pose",
+      "sakura",
+      "variada"
+     ],
+     "hoja": "emociones",
+     "vista": "cuerpo",
+     "w": 305,
+     "h": 485
+    },
+    "sakura.emociones.celebrando": {
+     "ruta": "assets/heroes_poses/sakura/emociones/09_celebrando.webp",
+     "desc": "Celebrando con los brazos arriba",
+     "tags": [
+      "alegría",
+      "celebrar",
+      "cuerpo",
+      "emociones",
+      "héroe",
+      "logro",
+      "pose",
+      "sakura",
+      "variada",
+      "victoria"
+     ],
+     "hoja": "emociones",
+     "vista": "cuerpo",
+     "w": 334,
+     "h": 503
+    },
+    "sakura.emociones.meditando": {
+     "ruta": "assets/heroes_poses/sakura/emociones/10_meditando.webp",
+     "desc": "Meditando sentada con pétalos de cerezo",
+     "tags": [
+      "calma",
+      "cierre",
+      "cuerpo",
+      "emociones",
+      "héroe",
+      "meditar",
+      "paz",
+      "pose",
+      "sakura",
+      "variada"
+     ],
+     "hoja": "emociones",
+     "vista": "cuerpo",
+     "w": 288,
+     "h": 492
+    },
+    "sakura.presentadora.presenta_libro": {
+     "ruta": "assets/heroes_poses/sakura/presentadora/01_presenta_libro.webp",
+     "desc": "Presentando con un libro bajo el brazo y la mano extendida",
+     "tags": [
+      "bienvenida",
+      "clase",
+      "cuerpo",
+      "héroe",
+      "libro",
+      "pose",
+      "presentadora",
+      "presentar",
+      "profesora",
+      "sakura",
+      "variada"
+     ],
+     "hoja": "presentadora",
+     "vista": "cuerpo",
+     "w": 310,
+     "h": 497
+    },
+    "sakura.presentadora.pizarra_puntero": {
+     "ruta": "assets/heroes_poses/sakura/presentadora/02_pizarra_puntero.webp",
+     "desc": "Señalando una pizarra (triángulo y círculo) con un puntero",
+     "tags": [
+      "clase",
+      "cuerpo",
+      "explicar",
+      "geometría",
+      "héroe",
+      "pizarra",
+      "pose",
+      "presentadora",
+      "puntero",
+      "sakura",
+      "variada"
+     ],
+     "hoja": "presentadora",
+     "vista": "cuerpo",
+     "w": 380,
+     "h": 493
+    },
+    "sakura.presentadora.lee_gafas": {
+     "ruta": "assets/heroes_poses/sakura/presentadora/03_lee_gafas.webp",
+     "desc": "Leyendo un libro con gafas",
+     "tags": [
+      "cuerpo",
+      "estudiar",
+      "gafas",
+      "héroe",
+      "leer",
+      "libro",
+      "pose",
+      "presentadora",
+      "sakura",
+      "variada"
+     ],
+     "hoja": "presentadora",
+     "vista": "cuerpo",
+     "w": 249,
+     "h": 491
+    },
+    "sakura.presentadora.idea": {
+     "ruta": "assets/heroes_poses/sakura/presentadora/04_idea.webp",
+     "desc": "Idea: bombilla sobre la cabeza y dedo arriba, con libro",
+     "tags": [
+      "bombilla",
+      "cuerpo",
+      "descubrir",
+      "héroe",
+      "idea",
+      "ocurrencia",
+      "pose",
+      "presentadora",
+      "sakura",
+      "truco",
+      "variada"
+     ],
+     "hoja": "presentadora",
+     "vista": "cuerpo",
+     "w": 315,
+     "h": 501
+    },
+    "sakura.presentadora.pulgar_estrella": {
+     "ruta": "assets/heroes_poses/sakura/presentadora/05_pulgar_estrella.webp",
+     "desc": "Pulgar arriba con guiño y estrella, libro en la mano",
+     "tags": [
+      "aprobar",
+      "bien",
+      "correcto",
+      "cuerpo",
+      "estrella",
+      "felicitar",
+      "héroe",
+      "pose",
+      "presentadora",
+      "sakura",
+      "variada"
+     ],
+     "hoja": "presentadora",
+     "vista": "cuerpo",
+     "w": 292,
+     "h": 506
+    },
+    "sakura.presentadora.lee_puntero": {
+     "ruta": "assets/heroes_poses/sakura/presentadora/06_lee_puntero.webp",
+     "desc": "Leyendo con ojos cerrados y puntero en la mano",
+     "tags": [
+      "concentrada",
+      "cuerpo",
+      "explicar",
+      "héroe",
+      "leer",
+      "pose",
+      "presentadora",
+      "puntero",
+      "sakura",
+      "variada"
+     ],
+     "hoja": "presentadora",
+     "vista": "cuerpo",
+     "w": 323,
+     "h": 487
+    },
+    "sakura.presentadora.pregunta": {
+     "ruta": "assets/heroes_poses/sakura/presentadora/07_pregunta.webp",
+     "desc": "Pensando con signo de interrogación",
+     "tags": [
+      "cuerpo",
+      "duda",
+      "héroe",
+      "interrogación",
+      "pensar",
+      "pose",
+      "pregunta",
+      "presentadora",
+      "sakura",
+      "variada"
+     ],
+     "hoja": "presentadora",
+     "vista": "cuerpo",
+     "w": 292,
+     "h": 494
+    },
+    "sakura.presentadora.celebra_salto": {
+     "ruta": "assets/heroes_poses/sakura/presentadora/08_celebra_salto.webp",
+     "desc": "Celebrando con salto y marcas de emoción",
+     "tags": [
+      "celebrar",
+      "cuerpo",
+      "emoción",
+      "héroe",
+      "logro",
+      "pose",
+      "presentadora",
+      "sakura",
+      "salto",
+      "variada"
+     ],
+     "hoja": "presentadora",
+     "vista": "cuerpo",
+     "w": 304,
+     "h": 475
+    },
+    "sakura.presentadora.grafico": {
+     "ruta": "assets/heroes_poses/sakura/presentadora/09_grafico.webp",
+     "desc": "Señalando un gráfico de barras y de pastel con el puntero",
+     "tags": [
+      "cuerpo",
+      "datos",
+      "estadística",
+      "fracción",
+      "gráfico",
+      "héroe",
+      "pizarra",
+      "pose",
+      "presentadora",
+      "sakura",
+      "variada"
+     ],
+     "hoja": "presentadora",
+     "vista": "cuerpo",
+     "w": 331,
+     "h": 494
+    },
+    "sakura.presentadora.gracias": {
+     "ruta": "assets/heroes_poses/sakura/presentadora/10_gracias.webp",
+     "desc": "Sentada con las manos juntas, agradeciendo",
+     "tags": [
+      "calma",
+      "cierre",
+      "cuerpo",
+      "despedida",
+      "final",
+      "gracias",
+      "héroe",
+      "pose",
+      "presentadora",
+      "sakura",
+      "variada"
+     ],
+     "hoja": "presentadora",
+     "vista": "cuerpo",
+     "w": 277,
+     "h": 477
+    },
+    "sakura.variadas_capa.de_pie_manos_cadera": {
+     "ruta": "assets/heroes_poses/sakura/variadas_capa/01_de_pie_manos_cadera.webp",
+     "desc": "De pie con las manos en la cadera, con capa",
+     "tags": [
+      "cadera",
+      "capa",
+      "confianza",
+      "cuerpo",
+      "héroe",
+      "neutral",
+      "pose",
+      "sakura",
+      "variada",
+      "variadas_capa"
+     ],
+     "hoja": "variadas_capa",
+     "vista": "cuerpo",
+     "w": 214,
+     "h": 314
+    },
+    "sakura.variadas_capa.de_pie_confiada": {
+     "ruta": "assets/heroes_poses/sakura/variadas_capa/02_de_pie_confiada.webp",
+     "desc": "De pie ladeada, mano en la cadera, mirada confiada",
+     "tags": [
+      "capa",
+      "confianza",
+      "cuerpo",
+      "héroe",
+      "neutral",
+      "posar",
+      "pose",
+      "sakura",
+      "variada",
+      "variadas_capa"
+     ],
+     "hoja": "variadas_capa",
+     "vista": "cuerpo",
+     "w": 212,
+     "h": 313
+    },
+    "sakura.variadas_capa.paz_guino": {
+     "ruta": "assets/heroes_poses/sakura/variadas_capa/03_paz_guino.webp",
+     "desc": "Señal de paz y guiño",
+     "tags": [
+      "cuerpo",
+      "guiño",
+      "héroe",
+      "paz",
+      "pose",
+      "sakura",
+      "saludar",
+      "simpática",
+      "variada",
+      "variadas_capa"
+     ],
+     "hoja": "variadas_capa",
+     "vista": "cuerpo",
+     "w": 225,
+     "h": 313
+    },
+    "sakura.variadas_capa.libro_presenta": {
+     "ruta": "assets/heroes_poses/sakura/variadas_capa/04_libro_presenta.webp",
+     "desc": "Presentando con un libro abierto en la mano",
+     "tags": [
+      "clase",
+      "cuerpo",
+      "héroe",
+      "leer",
+      "libro",
+      "pose",
+      "presentar",
+      "sakura",
+      "variada",
+      "variadas_capa"
+     ],
+     "hoja": "variadas_capa",
+     "vista": "cuerpo",
+     "w": 228,
+     "h": 312
+    },
+    "sakura.variadas_capa.libro_magia": {
+     "ruta": "assets/heroes_poses/sakura/variadas_capa/05_libro_magia.webp",
+     "desc": "Leyendo un libro con un orbe de magia púrpura",
+     "tags": [
+      "conocimiento",
+      "cuerpo",
+      "hechizo",
+      "héroe",
+      "libro",
+      "magia",
+      "orbe",
+      "pose",
+      "sakura",
+      "variada",
+      "variadas_capa"
+     ],
+     "hoja": "variadas_capa",
+     "vista": "cuerpo",
+     "w": 243,
+     "h": 313
+    },
+    "sakura.variadas_capa.salto_katana": {
+     "ruta": "assets/heroes_poses/sakura/variadas_capa/06_salto_katana.webp",
+     "desc": "Salto con la katana en alto",
+     "tags": [
+      "acción",
+      "ataque",
+      "cuerpo",
+      "héroe",
+      "katana",
+      "pose",
+      "sakura",
+      "salto",
+      "variada",
+      "variadas_capa"
+     ],
+     "hoja": "variadas_capa",
+     "vista": "cuerpo",
+     "w": 219,
+     "h": 313
+    },
+    "sakura.variadas_capa.patada_voladora": {
+     "ruta": "assets/heroes_poses/sakura/variadas_capa/07_patada_voladora.webp",
+     "desc": "Patada voladora con estela rosa",
+     "tags": [
+      "acción",
+      "ataque",
+      "cuerpo",
+      "estela",
+      "héroe",
+      "patada",
+      "pose",
+      "sakura",
+      "variada",
+      "variadas_capa"
+     ],
+     "hoja": "variadas_capa",
+     "vista": "cuerpo",
+     "w": 209,
+     "h": 287
+    },
+    "sakura.variadas_capa.meditando": {
+     "ruta": "assets/heroes_poses/sakura/variadas_capa/08_meditando.webp",
+     "desc": "Meditando sentada con los ojos cerrados",
+     "tags": [
+      "calma",
+      "cierre",
+      "cuerpo",
+      "héroe",
+      "meditar",
+      "paz",
+      "pose",
+      "sakura",
+      "variada",
+      "variadas_capa"
+     ],
+     "hoja": "variadas_capa",
+     "vista": "cuerpo",
+     "w": 218,
+     "h": 261
+    },
+    "sakura.variadas_capa.pensando_arrodillada": {
+     "ruta": "assets/heroes_poses/sakura/variadas_capa/09_pensando_arrodillada.webp",
+     "desc": "Pensando arrodillada con la mano en la barbilla",
+     "tags": [
+      "cuerpo",
+      "duda",
+      "héroe",
+      "pensar",
+      "pose",
+      "reflexión",
+      "sakura",
+      "variada",
+      "variadas_capa"
+     ],
+     "hoja": "variadas_capa",
+     "vista": "cuerpo",
+     "w": 192,
+     "h": 270
+    },
+    "sakura.variadas_capa.sorpresa_arrodillada": {
+     "ruta": "assets/heroes_poses/sakura/variadas_capa/10_sorpresa_arrodillada.webp",
+     "desc": "Sorprendida arrodillada, marca de exclamación",
+     "tags": [
+      "cuerpo",
+      "exclamación",
+      "héroe",
+      "pose",
+      "sakura",
+      "sorpresa",
+      "susto",
+      "variada",
+      "variadas_capa"
+     ],
+     "hoja": "variadas_capa",
+     "vista": "cuerpo",
+     "w": 192,
+     "h": 275
+    },
+    "sakura.variadas_capa.celebrando_sentada": {
+     "ruta": "assets/heroes_poses/sakura/variadas_capa/11_celebrando_sentada.webp",
+     "desc": "Celebrando sentada con los brazos arriba",
+     "tags": [
+      "alegría",
+      "celebrar",
+      "cuerpo",
+      "héroe",
+      "logro",
+      "pose",
+      "sakura",
+      "variada",
+      "variadas_capa"
+     ],
+     "hoja": "variadas_capa",
+     "vista": "cuerpo",
+     "w": 216,
+     "h": 268
+    },
+    "sakura.variadas_capa.llorando_manos_cara": {
+     "ruta": "assets/heroes_poses/sakura/variadas_capa/12_llorando_manos_cara.webp",
+     "desc": "Llorando con las manos en la cara",
+     "tags": [
+      "cuerpo",
+      "héroe",
+      "llorar",
+      "pose",
+      "sakura",
+      "triste",
+      "tristeza",
+      "variada",
+      "variadas_capa"
+     ],
+     "hoja": "variadas_capa",
+     "vista": "cuerpo",
+     "w": 173,
+     "h": 262
+    },
+    "sakura.variadas_capa.enamorada_corazon": {
+     "ruta": "assets/heroes_poses/sakura/variadas_capa/13_enamorada_corazon.webp",
+     "desc": "Enamorada, ruborizada, con un corazón",
+     "tags": [
+      "amor",
+      "corazón",
+      "cuerpo",
+      "héroe",
+      "pose",
+      "sakura",
+      "variada",
+      "variadas_capa",
+      "vergüenza"
+     ],
+     "hoja": "variadas_capa",
+     "vista": "cuerpo",
+     "w": 178,
+     "h": 276
+    },
+    "sakura.variadas_capa.enojada_fuego": {
+     "ruta": "assets/heroes_poses/sakura/variadas_capa/14_enojada_fuego.webp",
+     "desc": "Enojada con ojos rojos y llamas",
+     "tags": [
+      "cuerpo",
+      "enojo",
+      "fuego",
+      "furia",
+      "héroe",
+      "poder",
+      "pose",
+      "sakura",
+      "variada",
+      "variadas_capa"
+     ],
+     "hoja": "variadas_capa",
+     "vista": "cuerpo",
+     "w": 209,
+     "h": 285
+    },
+    "sakura.variadas_capa.escondida_rodillas": {
+     "ruta": "assets/heroes_poses/sakura/variadas_capa/15_escondida_rodillas.webp",
+     "desc": "Escondida abrazando las rodillas",
+     "tags": [
+      "cuerpo",
+      "esconderse",
+      "héroe",
+      "miedo",
+      "pose",
+      "sakura",
+      "timidez",
+      "triste",
+      "variada",
+      "variadas_capa"
+     ],
+     "hoja": "variadas_capa",
+     "vista": "cuerpo",
+     "w": 169,
+     "h": 247
+    },
+    "sakura.variadas_capa.deslizando_azul": {
+     "ruta": "assets/heroes_poses/sakura/variadas_capa/16_deslizando_azul.webp",
+     "desc": "Deslizándose con estela azul de energía",
+     "tags": [
+      "azul",
+      "cuerpo",
+      "deslizar",
+      "energía",
+      "héroe",
+      "pose",
+      "sakura",
+      "variada",
+      "variadas_capa",
+      "velocidad"
+     ],
+     "hoja": "variadas_capa",
+     "vista": "cuerpo",
+     "w": 229,
+     "h": 236
+    },
+    "sakura.variadas_capa.giro_estela_rosa": {
+     "ruta": "assets/heroes_poses/sakura/variadas_capa/17_giro_estela_rosa.webp",
+     "desc": "Giro de ataque con estela rosa",
+     "tags": [
+      "acción",
+      "ataque",
+      "cuerpo",
+      "estela",
+      "giro",
+      "héroe",
+      "pose",
+      "sakura",
+      "variada",
+      "variadas_capa"
+     ],
+     "hoja": "variadas_capa",
+     "vista": "cuerpo",
+     "w": 316,
+     "h": 247
+    },
+    "sakura.variadas_capa.tajo_aura_azul": {
+     "ruta": "assets/heroes_poses/sakura/variadas_capa/18_tajo_aura_azul.webp",
+     "desc": "Tajo de katana con aura azul",
+     "tags": [
+      "ataque",
+      "aura",
+      "cuerpo",
+      "héroe",
+      "katana",
+      "pose",
+      "sakura",
+      "tajo",
+      "variada",
+      "variadas_capa"
+     ],
+     "hoja": "variadas_capa",
+     "vista": "cuerpo",
+     "w": 273,
+     "h": 244
+    },
+    "sakura.variadas_capa.petalos_salto": {
+     "ruta": "assets/heroes_poses/sakura/variadas_capa/19_petalos_salto.webp",
+     "desc": "Salto con pétalos de cerezo",
+     "tags": [
+      "cerezo",
+      "cuerpo",
+      "elegante",
+      "héroe",
+      "pose",
+      "pétalos",
+      "sakura",
+      "salto",
+      "variada",
+      "variadas_capa"
+     ],
+     "hoja": "variadas_capa",
+     "vista": "cuerpo",
+     "w": 233,
+     "h": 248
+    },
+    "sakura.variadas_capa.pergamino_flor": {
+     "ruta": "assets/heroes_poses/sakura/variadas_capa/20_pergamino_flor.webp",
+     "desc": "Mostrando un pergamino con una flor de cerezo",
+     "tags": [
+      "cuerpo",
+      "héroe",
+      "mensaje",
+      "misión",
+      "mostrar",
+      "pergamino",
+      "pose",
+      "sakura",
+      "variada",
+      "variadas_capa"
+     ],
+     "hoja": "variadas_capa",
+     "vista": "cuerpo",
+     "w": 244,
+     "h": 266
+    },
+    "sakura.variadas_capa.mano_extendida": {
+     "ruta": "assets/heroes_poses/sakura/variadas_capa/21_mano_extendida.webp",
+     "desc": "Mano extendida invitando o señalando",
+     "tags": [
+      "cuerpo",
+      "explicar",
+      "héroe",
+      "invitar",
+      "mostrar",
+      "pose",
+      "sakura",
+      "señalar",
+      "variada",
+      "variadas_capa"
+     ],
+     "hoja": "variadas_capa",
+     "vista": "cuerpo",
+     "w": 227,
+     "h": 262
+    },
+    "sakura.variadas_capa.pizarra_puntero": {
+     "ruta": "assets/heroes_poses/sakura/variadas_capa/22_pizarra_puntero.webp",
+     "desc": "Señalando una pantalla/pizarra con un puntero",
+     "tags": [
+      "clase",
+      "cuerpo",
+      "explicar",
+      "héroe",
+      "pizarra",
+      "pose",
+      "puntero",
+      "sakura",
+      "variada",
+      "variadas_capa"
+     ],
+     "hoja": "variadas_capa",
+     "vista": "cuerpo",
+     "w": 285,
+     "h": 187
+    },
+    "sakura.variadas_capa.pulgar_estrellas": {
+     "ruta": "assets/heroes_poses/sakura/variadas_capa/23_pulgar_estrellas.webp",
+     "desc": "Pulgar arriba con estrellas",
+     "tags": [
+      "aprobar",
+      "bien",
+      "cuerpo",
+      "estrellas",
+      "felicitar",
+      "héroe",
+      "pose",
+      "sakura",
+      "variada",
+      "variadas_capa"
+     ],
+     "hoja": "variadas_capa",
+     "vista": "cuerpo",
+     "w": 196,
+     "h": 184
+    },
+    "sakura.variadas_capa.duda_interrogacion": {
+     "ruta": "assets/heroes_poses/sakura/variadas_capa/24_duda_interrogacion.webp",
+     "desc": "Duda con signo de interrogación",
+     "tags": [
+      "cuerpo",
+      "duda",
+      "héroe",
+      "interrogación",
+      "pose",
+      "pregunta",
+      "sakura",
+      "variada",
+      "variadas_capa"
+     ],
+     "hoja": "variadas_capa",
+     "vista": "cuerpo",
+     "w": 170,
+     "h": 182
+    },
+    "sakura.variadas_capa.abraza_zorro": {
+     "ruta": "assets/heroes_poses/sakura/variadas_capa/25_abraza_zorro.webp",
+     "desc": "Abrazando a un zorrito",
+     "tags": [
+      "cariño",
+      "cuerpo",
+      "héroe",
+      "mascota",
+      "pose",
+      "sakura",
+      "ternura",
+      "variada",
+      "variadas_capa",
+      "zorro"
+     ],
+     "hoja": "variadas_capa",
+     "vista": "cuerpo",
+     "w": 214,
+     "h": 181
+    },
+    "sakura.variadas_capa.durmiendo_zzz": {
+     "ruta": "assets/heroes_poses/sakura/variadas_capa/26_durmiendo_zzz.webp",
+     "desc": "Durmiendo acostada con ZZZ",
+     "tags": [
+      "cansada",
+      "cuerpo",
+      "dormir",
+      "héroe",
+      "pose",
+      "sakura",
+      "sueño",
+      "variada",
+      "variadas_capa",
+      "zzz"
+     ],
+     "hoja": "variadas_capa",
+     "vista": "cuerpo",
+     "w": 280,
+     "h": 179
+    },
+    "sakura.variadas_capa.sorpresa_marcas": {
+     "ruta": "assets/heroes_poses/sakura/variadas_capa/27_sorpresa_marcas.webp",
+     "desc": "Sorprendida con manos en las mejillas y marcas !!",
+     "tags": [
+      "cuerpo",
+      "exclamación",
+      "héroe",
+      "pose",
+      "sakura",
+      "sorpresa",
+      "susto",
+      "variada",
+      "variadas_capa"
+     ],
+     "hoja": "variadas_capa",
+     "vista": "cuerpo",
+     "w": 198,
+     "h": 181
+    },
+    "sakura.variadas_capa.de_espaldas": {
+     "ruta": "assets/heroes_poses/sakura/variadas_capa/28_de_espaldas.webp",
+     "desc": "De espaldas, mirando hacia adelante",
+     "tags": [
+      "cuerpo",
+      "espaldas",
+      "héroe",
+      "mirar",
+      "partir",
+      "pose",
+      "sakura",
+      "variada",
+      "variadas_capa",
+      "viaje"
+     ],
+     "hoja": "variadas_capa",
+     "vista": "cuerpo",
+     "w": 125,
+     "h": 181
+    },
+    "sakura.variadas_26.neutral": {
+     "ruta": "assets/heroes_poses/sakura/variadas_26/01_neutral.webp",
+     "desc": "De pie, neutral, sonriendo",
+     "tags": [
+      "cuerpo",
+      "héroe",
+      "neutral",
+      "pose",
+      "quieto",
+      "sakura",
+      "variada",
+      "variadas_26"
+     ],
+     "hoja": "variadas_26",
+     "vista": "cuerpo",
+     "w": 204,
+     "h": 297
+    },
+    "sakura.variadas_26.presenta_mano": {
+     "ruta": "assets/heroes_poses/sakura/variadas_26/02_presenta_mano.webp",
+     "desc": "Presentando con la mano extendida",
+     "tags": [
+      "cuerpo",
+      "explicar",
+      "hablar",
+      "héroe",
+      "mostrar",
+      "pose",
+      "presentar",
+      "sakura",
+      "variada",
+      "variadas_26"
+     ],
+     "hoja": "variadas_26",
+     "vista": "cuerpo",
+     "w": 217,
+     "h": 301
+    },
+    "sakura.variadas_26.senala_derecha": {
+     "ruta": "assets/heroes_poses/sakura/variadas_26/03_senala_derecha.webp",
+     "desc": "Señalando hacia un lado con el dedo",
+     "tags": [
+      "cuerpo",
+      "dirección",
+      "héroe",
+      "mostrar",
+      "pose",
+      "sakura",
+      "señalar",
+      "variada",
+      "variadas_26"
+     ],
+     "hoja": "variadas_26",
+     "vista": "cuerpo",
+     "w": 223,
+     "h": 295
+    },
+    "sakura.variadas_26.risa_ojos_cerrados": {
+     "ruta": "assets/heroes_poses/sakura/variadas_26/04_risa_ojos_cerrados.webp",
+     "desc": "Riendo con los ojos cerrados",
+     "tags": [
+      "alegría",
+      "cuerpo",
+      "feliz",
+      "héroe",
+      "pose",
+      "risa",
+      "sakura",
+      "variada",
+      "variadas_26"
+     ],
+     "hoja": "variadas_26",
+     "vista": "cuerpo",
+     "w": 194,
+     "h": 297
+    },
+    "sakura.variadas_26.pensando_pregunta": {
+     "ruta": "assets/heroes_poses/sakura/variadas_26/05_pensando_pregunta.webp",
+     "desc": "Pensando con signo de interrogación",
+     "tags": [
+      "cuerpo",
+      "duda",
+      "héroe",
+      "pensar",
+      "pose",
+      "pregunta",
+      "sakura",
+      "variada",
+      "variadas_26"
+     ],
+     "hoja": "variadas_26",
+     "vista": "cuerpo",
+     "w": 211,
+     "h": 294
+    },
+    "sakura.variadas_26.sorpresa_exclamacion": {
+     "ruta": "assets/heroes_poses/sakura/variadas_26/06_sorpresa_exclamacion.webp",
+     "desc": "Sorprendida con marca de exclamación",
+     "tags": [
+      "cuerpo",
+      "exclamación",
+      "héroe",
+      "pose",
+      "sakura",
+      "sorpresa",
+      "variada",
+      "variadas_26"
+     ],
+     "hoja": "variadas_26",
+     "vista": "cuerpo",
+     "w": 201,
+     "h": 294
+    },
+    "sakura.variadas_26.enojada_puños": {
+     "ruta": "assets/heroes_poses/sakura/variadas_26/07_enojada_puños.webp",
+     "desc": "Enojada con los puños y símbolo de enojo",
+     "tags": [
+      "cuerpo",
+      "enojo",
+      "furia",
+      "héroe",
+      "pose",
+      "puños",
+      "sakura",
+      "variada",
+      "variadas_26"
+     ],
+     "hoja": "variadas_26",
+     "vista": "cuerpo",
+     "w": 203,
+     "h": 298
+    },
+    "sakura.variadas_26.brazos_cruzados_serena": {
+     "ruta": "assets/heroes_poses/sakura/variadas_26/08_brazos_cruzados_serena.webp",
+     "desc": "Arrodillada con los brazos cruzados, serena",
+     "tags": [
+      "cuerpo",
+      "esperar",
+      "héroe",
+      "pose",
+      "sakura",
+      "serena",
+      "seria",
+      "variada",
+      "variadas_26"
+     ],
+     "hoja": "variadas_26",
+     "vista": "cuerpo",
+     "w": 216,
+     "h": 282
+    },
+    "sakura.variadas_26.llorando_arrodillada": {
+     "ruta": "assets/heroes_poses/sakura/variadas_26/09_llorando_arrodillada.webp",
+     "desc": "Llorando arrodillada con las manos en la cara",
+     "tags": [
+      "cuerpo",
+      "héroe",
+      "llorar",
+      "pose",
+      "sakura",
+      "triste",
+      "variada",
+      "variadas_26"
+     ],
+     "hoja": "variadas_26",
+     "vista": "cuerpo",
+     "w": 209,
+     "h": 253
+    },
+    "sakura.variadas_26.sorprendida_manos_mejillas": {
+     "ruta": "assets/heroes_poses/sakura/variadas_26/10_sorprendida_manos_mejillas.webp",
+     "desc": "Sorprendida con las manos en las mejillas",
+     "tags": [
+      "asombro",
+      "cuerpo",
+      "héroe",
+      "pose",
+      "sakura",
+      "sorpresa",
+      "susto",
+      "variada",
+      "variadas_26"
+     ],
+     "hoja": "variadas_26",
+     "vista": "cuerpo",
+     "w": 214,
+     "h": 282
+    },
+    "sakura.variadas_26.asustada_temblando": {
+     "ruta": "assets/heroes_poses/sakura/variadas_26/11_asustada_temblando.webp",
+     "desc": "Asustada temblando",
+     "tags": [
+      "asustada",
+      "cuerpo",
+      "héroe",
+      "miedo",
+      "pose",
+      "sakura",
+      "temblar",
+      "variada",
+      "variadas_26"
+     ],
+     "hoja": "variadas_26",
+     "vista": "cuerpo",
+     "w": 203,
+     "h": 264
+    },
+    "sakura.variadas_26.pulgar_guino_estrella": {
+     "ruta": "assets/heroes_poses/sakura/variadas_26/12_pulgar_guino_estrella.webp",
+     "desc": "Pulgar arriba con guiño y estrella",
+     "tags": [
+      "aprobar",
+      "bien",
+      "correcto",
+      "cuerpo",
+      "guiño",
+      "héroe",
+      "pose",
+      "sakura",
+      "variada",
+      "variadas_26"
+     ],
+     "hoja": "variadas_26",
+     "vista": "cuerpo",
+     "w": 218,
+     "h": 283
+    },
+    "sakura.variadas_26.senala_marcas_azules": {
+     "ruta": "assets/heroes_poses/sakura/variadas_26/13_senala_marcas_azules.webp",
+     "desc": "Señalando con marcas azules de énfasis",
+     "tags": [
+      "atención",
+      "cuerpo",
+      "héroe",
+      "importante",
+      "pose",
+      "sakura",
+      "señalar",
+      "variada",
+      "variadas_26",
+      "énfasis"
+     ],
+     "hoja": "variadas_26",
+     "vista": "cuerpo",
+     "w": 235,
+     "h": 282
+    },
+    "sakura.variadas_26.meditando": {
+     "ruta": "assets/heroes_poses/sakura/variadas_26/14_meditando.webp",
+     "desc": "Meditando sentada con las manos juntas",
+     "tags": [
+      "calma",
+      "cierre",
+      "cuerpo",
+      "gracias",
+      "héroe",
+      "meditar",
+      "pose",
+      "sakura",
+      "variada",
+      "variadas_26"
+     ],
+     "hoja": "variadas_26",
+     "vista": "cuerpo",
+     "w": 190,
+     "h": 267
+    },
+    "sakura.variadas_26.correr_humo": {
+     "ruta": "assets/heroes_poses/sakura/variadas_26/15_correr_humo.webp",
+     "desc": "Corriendo agachada con una nube de humo",
+     "tags": [
+      "acción",
+      "correr",
+      "cuerpo",
+      "humo",
+      "héroe",
+      "pose",
+      "sakura",
+      "variada",
+      "variadas_26",
+      "velocidad"
+     ],
+     "hoja": "variadas_26",
+     "vista": "cuerpo",
+     "w": 308,
+     "h": 232
+    },
+    "sakura.variadas_26.patada_voladora": {
+     "ruta": "assets/heroes_poses/sakura/variadas_26/16_patada_voladora.webp",
+     "desc": "Patada voladora",
+     "tags": [
+      "acción",
+      "ataque",
+      "cuerpo",
+      "héroe",
+      "patada",
+      "pose",
+      "sakura",
+      "variada",
+      "variadas_26"
+     ],
+     "hoja": "variadas_26",
+     "vista": "cuerpo",
+     "w": 250,
+     "h": 238
+    },
+    "sakura.variadas_26.giro_estela_azul": {
+     "ruta": "assets/heroes_poses/sakura/variadas_26/17_giro_estela_azul.webp",
+     "desc": "Giro con estela azul",
+     "tags": [
+      "ataque",
+      "cuerpo",
+      "energía",
+      "estela",
+      "giro",
+      "héroe",
+      "pose",
+      "sakura",
+      "variada",
+      "variadas_26"
+     ],
+     "hoja": "variadas_26",
+     "vista": "cuerpo",
+     "w": 265,
+     "h": 235
+    },
+    "sakura.variadas_26.lee_libro_aura": {
+     "ruta": "assets/heroes_poses/sakura/variadas_26/18_lee_libro_aura.webp",
+     "desc": "Leyendo un libro azul con aura",
+     "tags": [
+      "conocimiento",
+      "cuerpo",
+      "héroe",
+      "leer",
+      "libro",
+      "magia",
+      "pose",
+      "sakura",
+      "variada",
+      "variadas_26"
+     ],
+     "hoja": "variadas_26",
+     "vista": "cuerpo",
+     "w": 216,
+     "h": 238
+    },
+    "sakura.variadas_26.pergamino_flor": {
+     "ruta": "assets/heroes_poses/sakura/variadas_26/19_pergamino_flor.webp",
+     "desc": "Mostrando un pergamino con una flor de cerezo",
+     "tags": [
+      "cuerpo",
+      "héroe",
+      "mensaje",
+      "misión",
+      "mostrar",
+      "pergamino",
+      "pose",
+      "sakura",
+      "variada",
+      "variadas_26"
+     ],
+     "hoja": "variadas_26",
+     "vista": "cuerpo",
+     "w": 237,
+     "h": 234
+    },
+    "sakura.variadas_26.celebrando_exclamacion": {
+     "ruta": "assets/heroes_poses/sakura/variadas_26/20_celebrando_exclamacion.webp",
+     "desc": "Celebrando con los brazos arriba y exclamación",
+     "tags": [
+      "alegría",
+      "celebrar",
+      "cuerpo",
+      "héroe",
+      "logro",
+      "pose",
+      "sakura",
+      "variada",
+      "variadas_26"
+     ],
+     "hoja": "variadas_26",
+     "vista": "cuerpo",
+     "w": 228,
+     "h": 236
+    },
+    "sakura.variadas_26.resopla_espiral": {
+     "ruta": "assets/heroes_poses/sakura/variadas_26/21_resopla_espiral.webp",
+     "desc": "Arrodillada resoplando con espiral de cansancio",
+     "tags": [
+      "cansada",
+      "cuerpo",
+      "esfuerzo",
+      "héroe",
+      "pose",
+      "resoplar",
+      "sakura",
+      "variada",
+      "variadas_26"
+     ],
+     "hoja": "variadas_26",
+     "vista": "cuerpo",
+     "w": 250,
+     "h": 233
+    },
+    "sakura.variadas_26.ruborizada_corazon": {
+     "ruta": "assets/heroes_poses/sakura/variadas_26/22_ruborizada_corazon.webp",
+     "desc": "Ruborizada con corazón",
+     "tags": [
+      "amor",
+      "corazón",
+      "cuerpo",
+      "héroe",
+      "pose",
+      "sakura",
+      "variada",
+      "variadas_26",
+      "vergüenza"
+     ],
+     "hoja": "variadas_26",
+     "vista": "cuerpo",
+     "w": 241,
+     "h": 234
+    },
+    "sakura.variadas_26.abraza_corazon": {
+     "ruta": "assets/heroes_poses/sakura/variadas_26/23_abraza_corazon.webp",
+     "desc": "Abrazando un corazón grande",
+     "tags": [
+      "amor",
+      "cariño",
+      "corazón",
+      "cuerpo",
+      "gracias",
+      "héroe",
+      "pose",
+      "sakura",
+      "variada",
+      "variadas_26"
+     ],
+     "hoja": "variadas_26",
+     "vista": "cuerpo",
+     "w": 237,
+     "h": 238
+    },
+    "sakura.variadas_26.confeti": {
+     "ruta": "assets/heroes_poses/sakura/variadas_26/24_confeti.webp",
+     "desc": "Celebrando con confeti",
+     "tags": [
+      "celebrar",
+      "confeti",
+      "cuerpo",
+      "fiesta",
+      "final",
+      "héroe",
+      "logro",
+      "pose",
+      "sakura",
+      "variada",
+      "variadas_26"
+     ],
+     "hoja": "variadas_26",
+     "vista": "cuerpo",
+     "w": 248,
+     "h": 238
+    },
+    "sakura.variadas_26.tajo_agachada": {
+     "ruta": "assets/heroes_poses/sakura/variadas_26/25_tajo_agachada.webp",
+     "desc": "Tajo de katana agachada",
+     "tags": [
+      "ataque",
+      "cuerpo",
+      "héroe",
+      "katana",
+      "pose",
+      "sakura",
+      "tajo",
+      "variada",
+      "variadas_26"
+     ],
+     "hoja": "variadas_26",
+     "vista": "cuerpo",
+     "w": 316,
+     "h": 236
+    },
+    "sakura.variadas_26.celebra_estrella": {
+     "ruta": "assets/heroes_poses/sakura/variadas_26/26_celebra_estrella.webp",
+     "desc": "Celebrando con puños y estrella",
+     "tags": [
+      "celebrar",
+      "cuerpo",
+      "estrella",
+      "héroe",
+      "logro",
+      "pose",
+      "sakura",
+      "variada",
+      "variadas_26"
+     ],
+     "hoja": "variadas_26",
+     "vista": "cuerpo",
+     "w": 227,
+     "h": 230
+    }
+   },
+   "caras": {
+    "sakura.caras.boca_cerrada_sonrisa": {
+     "ruta": "assets/heroes_poses/sakura/caras/01_boca_cerrada_sonrisa.webp",
+     "desc": "Busto con sonrisa suave y boca cerrada (reposo)",
+     "tags": [
+      "boca_cerrada",
+      "busto",
+      "cara",
+      "caras",
+      "héroe",
+      "neutral",
+      "pose",
+      "reposo",
+      "sakura",
+      "sonrisa",
+      "variada"
+     ],
+     "hoja": "caras",
+     "vista": "busto",
+     "w": 251,
+     "h": 261
+    },
+    "sakura.caras.boca_o_pequena": {
+     "ruta": "assets/heroes_poses/sakura/caras/02_boca_o_pequena.webp",
+     "desc": "Busto con boca pequeña en o",
+     "tags": [
+      "boca_pequena",
+      "busto",
+      "cara",
+      "caras",
+      "habla",
+      "héroe",
+      "pose",
+      "sakura",
+      "sorpresa_leve",
+      "variada"
+     ],
+     "hoja": "caras",
+     "vista": "busto",
+     "w": 250,
+     "h": 261
+    },
+    "sakura.caras.habla_media_a": {
+     "ruta": "assets/heroes_poses/sakura/caras/03_habla_media_a.webp",
+     "desc": "Busto hablando con la boca medio abierta",
+     "tags": [
+      "boca_media",
+      "busto",
+      "cara",
+      "caras",
+      "habla",
+      "héroe",
+      "pose",
+      "sakura",
+      "variada"
+     ],
+     "hoja": "caras",
+     "vista": "busto",
+     "w": 250,
+     "h": 261
+    },
+    "sakura.caras.habla_amplia_a": {
+     "ruta": "assets/heroes_poses/sakura/caras/04_habla_amplia_a.webp",
+     "desc": "Busto hablando con la boca bien abierta",
+     "tags": [
+      "boca_grande",
+      "busto",
+      "cara",
+      "caras",
+      "habla",
+      "héroe",
+      "pose",
+      "sakura",
+      "variada"
+     ],
+     "hoja": "caras",
+     "vista": "busto",
+     "w": 254,
+     "h": 261
+    },
+    "sakura.caras.habla_mano_abierta": {
+     "ruta": "assets/heroes_poses/sakura/caras/05_habla_mano_abierta.webp",
+     "desc": "Busto hablando con boca abierta y mano abierta",
+     "tags": [
+      "boca_grande",
+      "busto",
+      "cara",
+      "caras",
+      "explicar",
+      "habla",
+      "héroe",
+      "pose",
+      "sakura",
+      "variada"
+     ],
+     "hoja": "caras",
+     "vista": "busto",
+     "w": 267,
+     "h": 261
+    },
+    "sakura.caras.feliz_mano": {
+     "ruta": "assets/heroes_poses/sakura/caras/06_feliz_mano.webp",
+     "desc": "Busto feliz con ojos cerrados y mano",
+     "tags": [
+      "boca_media",
+      "busto",
+      "cara",
+      "caras",
+      "feliz",
+      "héroe",
+      "pose",
+      "risa",
+      "sakura",
+      "variada"
+     ],
+     "hoja": "caras",
+     "vista": "busto",
+     "w": 253,
+     "h": 261
+    },
+    "sakura.caras.risa_puno": {
+     "ruta": "assets/heroes_poses/sakura/caras/07_risa_puno.webp",
+     "desc": "Busto riendo con ojos cerrados y puño",
+     "tags": [
+      "boca_grande",
+      "busto",
+      "cara",
+      "caras",
+      "feliz",
+      "héroe",
+      "pose",
+      "risa",
+      "sakura",
+      "variada"
+     ],
+     "hoja": "caras",
+     "vista": "busto",
+     "w": 252,
+     "h": 264
+    },
+    "sakura.caras.guino": {
+     "ruta": "assets/heroes_poses/sakura/caras/08_guino.webp",
+     "desc": "Busto con guiño y sonrisa",
+     "tags": [
+      "boca_media",
+      "busto",
+      "cara",
+      "caras",
+      "guiño",
+      "héroe",
+      "pose",
+      "sakura",
+      "simpática",
+      "variada"
+     ],
+     "hoja": "caras",
+     "vista": "busto",
+     "w": 252,
+     "h": 262
+    },
+    "sakura.caras.sorpresa_marcas": {
+     "ruta": "assets/heroes_poses/sakura/caras/09_sorpresa_marcas.webp",
+     "desc": "Busto sorprendida con marcas de asombro",
+     "tags": [
+      "boca_pequena",
+      "busto",
+      "cara",
+      "caras",
+      "exclamación",
+      "héroe",
+      "pose",
+      "sakura",
+      "sorpresa",
+      "variada"
+     ],
+     "hoja": "caras",
+     "vista": "busto",
+     "w": 266,
+     "h": 261
+    },
+    "sakura.caras.duda_boca_pequena": {
+     "ruta": "assets/heroes_poses/sakura/caras/10_duda_boca_pequena.webp",
+     "desc": "Busto con ojos grandes y boca pequeña de duda",
+     "tags": [
+      "boca_pequena",
+      "busto",
+      "cara",
+      "caras",
+      "duda",
+      "héroe",
+      "pose",
+      "sakura",
+      "variada"
+     ],
+     "hoja": "caras",
+     "vista": "busto",
+     "w": 251,
+     "h": 264
+    },
+    "sakura.caras.seria_ceno": {
+     "ruta": "assets/heroes_poses/sakura/caras/11_seria_ceno.webp",
+     "desc": "Busto serio con el ceño fruncido",
+     "tags": [
+      "boca_cerrada",
+      "busto",
+      "cara",
+      "caras",
+      "determinada",
+      "héroe",
+      "pose",
+      "sakura",
+      "seria",
+      "variada"
+     ],
+     "hoja": "caras",
+     "vista": "busto",
+     "w": 251,
+     "h": 263
+    },
+    "sakura.caras.enojada_simbolo": {
+     "ruta": "assets/heroes_poses/sakura/caras/12_enojada_simbolo.webp",
+     "desc": "Busto enojado con símbolo de enojo",
+     "tags": [
+      "boca_grande",
+      "busto",
+      "cara",
+      "caras",
+      "enojo",
+      "héroe",
+      "pose",
+      "sakura",
+      "variada"
+     ],
+     "hoja": "caras",
+     "vista": "busto",
+     "w": 256,
+     "h": 263
+    },
+    "sakura.caras.triste_lagrima": {
+     "ruta": "assets/heroes_poses/sakura/caras/13_triste_lagrima.webp",
+     "desc": "Busto triste con una lágrima",
+     "tags": [
+      "boca_pequena",
+      "busto",
+      "cara",
+      "caras",
+      "héroe",
+      "lágrima",
+      "pose",
+      "sakura",
+      "triste",
+      "variada"
+     ],
+     "hoja": "caras",
+     "vista": "busto",
+     "w": 252,
+     "h": 264
+    },
+    "sakura.caras.llorando_fuerte": {
+     "ruta": "assets/heroes_poses/sakura/caras/14_llorando_fuerte.webp",
+     "desc": "Busto llorando fuerte",
+     "tags": [
+      "boca_grande",
+      "busto",
+      "cara",
+      "caras",
+      "héroe",
+      "llorar",
+      "pose",
+      "sakura",
+      "triste",
+      "variada"
+     ],
+     "hoja": "caras",
+     "vista": "busto",
+     "w": 251,
+     "h": 264
+    },
+    "sakura.caras.asustada": {
+     "ruta": "assets/heroes_poses/sakura/caras/15_asustada.webp",
+     "desc": "Busto asustado con ojos muy abiertos",
+     "tags": [
+      "boca_pequena",
+      "busto",
+      "cara",
+      "caras",
+      "héroe",
+      "miedo",
+      "pose",
+      "sakura",
+      "variada"
+     ],
+     "hoja": "caras",
+     "vista": "busto",
+     "w": 252,
+     "h": 263
+    },
+    "sakura.caras.pensando_pregunta": {
+     "ruta": "assets/heroes_poses/sakura/caras/16_pensando_pregunta.webp",
+     "desc": "Busto pensando con la mano y signo de interrogación",
+     "tags": [
+      "boca_cerrada",
+      "busto",
+      "cara",
+      "caras",
+      "héroe",
+      "pensar",
+      "pose",
+      "pregunta",
+      "sakura",
+      "variada"
+     ],
+     "hoja": "caras",
+     "vista": "busto",
+     "w": 252,
+     "h": 262
+    },
+    "sakura.caras.ojos_cerrados_serena": {
+     "ruta": "assets/heroes_poses/sakura/caras/17_ojos_cerrados_serena.webp",
+     "desc": "Busto sereno con los ojos cerrados",
+     "tags": [
+      "boca_cerrada",
+      "busto",
+      "calma",
+      "cara",
+      "caras",
+      "héroe",
+      "pose",
+      "sakura",
+      "serena",
+      "variada"
+     ],
+     "hoja": "caras",
+     "vista": "busto",
+     "w": 250,
+     "h": 263
+    },
+    "sakura.caras.ruborizada": {
+     "ruta": "assets/heroes_poses/sakura/caras/18_ruborizada.webp",
+     "desc": "Busto ruborizado con los ojos cerrados",
+     "tags": [
+      "boca_cerrada",
+      "busto",
+      "cara",
+      "caras",
+      "héroe",
+      "pose",
+      "ruborizada",
+      "sakura",
+      "variada",
+      "vergüenza"
+     ],
+     "hoja": "caras",
+     "vista": "busto",
+     "w": 251,
+     "h": 264
+    },
+    "sakura.caras.seria_desconforme": {
+     "ruta": "assets/heroes_poses/sakura/caras/19_seria_desconforme.webp",
+     "desc": "Busto serio y desconforme",
+     "tags": [
+      "boca_cerrada",
+      "busto",
+      "cara",
+      "caras",
+      "héroe",
+      "molesta",
+      "pose",
+      "sakura",
+      "seria",
+      "variada"
+     ],
+     "hoja": "caras",
+     "vista": "busto",
+     "w": 252,
+     "h": 258
+    },
+    "sakura.caras.si_puno": {
+     "ruta": "assets/heroes_poses/sakura/caras/20_si_puno.webp",
+     "desc": "Busto con ¡sí! y puño levantado",
+     "tags": [
+      "boca_grande",
+      "busto",
+      "cara",
+      "caras",
+      "celebrar",
+      "héroe",
+      "pose",
+      "puño",
+      "sakura",
+      "variada"
+     ],
+     "hoja": "caras",
+     "vista": "busto",
+     "w": 251,
+     "h": 257
+    },
+    "sakura.caras.contenta_estrellas": {
+     "ruta": "assets/heroes_poses/sakura/caras/21_contenta_estrellas.webp",
+     "desc": "Busto contento con estrellas",
+     "tags": [
+      "boca_grande",
+      "busto",
+      "cara",
+      "caras",
+      "contenta",
+      "estrellas",
+      "héroe",
+      "pose",
+      "sakura",
+      "variada"
+     ],
+     "hoja": "caras",
+     "vista": "busto",
+     "w": 270,
+     "h": 257
+    },
+    "sakura.caras.habla_oh": {
+     "ruta": "assets/heroes_poses/sakura/caras/22_habla_oh.webp",
+     "desc": "Busto hablando con la boca en o amplia",
+     "tags": [
+      "boca_media",
+      "busto",
+      "cara",
+      "caras",
+      "habla",
+      "héroe",
+      "pose",
+      "sakura",
+      "variada"
+     ],
+     "hoja": "caras",
+     "vista": "busto",
+     "w": 251,
+     "h": 257
+    },
+    "sakura.caras.senala_dedo": {
+     "ruta": "assets/heroes_poses/sakura/caras/23_senala_dedo.webp",
+     "desc": "Busto señalando con el dedo y la boca abierta",
+     "tags": [
+      "boca_media",
+      "busto",
+      "cara",
+      "caras",
+      "habla",
+      "héroe",
+      "pose",
+      "sakura",
+      "señalar",
+      "variada"
+     ],
+     "hoja": "caras",
+     "vista": "busto",
+     "w": 253,
+     "h": 257
+    },
+    "sakura.caras.sonrisa_ojos_cerrados": {
+     "ruta": "assets/heroes_poses/sakura/caras/24_sonrisa_ojos_cerrados.webp",
+     "desc": "Busto con sonrisa suave y ojos cerrados",
+     "tags": [
+      "boca_cerrada",
+      "busto",
+      "calma",
+      "cara",
+      "caras",
+      "héroe",
+      "pose",
+      "sakura",
+      "sonrisa",
+      "variada"
+     ],
+     "hoja": "caras",
+     "vista": "busto",
+     "w": 252,
+     "h": 257
+    }
+   }
+  },
+  "kage": {
+   "nombre": "Kage",
+   "poses": {
+    "kage.comunicacion.neutral": {
+     "ruta": "assets/heroes_poses/kage/comunicacion/01_neutral.webp",
+     "desc": "De pie con los brazos cruzados, serio",
+     "tags": [
+      "comunicacion",
+      "cuerpo",
+      "esperar",
+      "frente",
+      "héroe",
+      "idle",
+      "kage",
+      "neutral",
+      "pose",
+      "quieto"
+     ],
+     "hoja": "comunicacion",
+     "vista": "cuerpo",
+     "w": 265,
+     "h": 485
+    },
+    "kage.comunicacion.saludar": {
+     "ruta": "assets/heroes_poses/kage/comunicacion/02_saludar.webp",
+     "desc": "Saludando con una mano levantada, sonriente",
+     "tags": [
+      "bienvenida",
+      "comunicacion",
+      "cuerpo",
+      "frente",
+      "hola",
+      "héroe",
+      "inicio",
+      "kage",
+      "pose",
+      "saludar"
+     ],
+     "hoja": "comunicacion",
+     "vista": "cuerpo",
+     "w": 262,
+     "h": 487
+    },
+    "kage.comunicacion.senalar_camara": {
+     "ruta": "assets/heroes_poses/kage/comunicacion/03_senalar_camara.webp",
+     "desc": "Señalando hacia la cámara con el dedo índice",
+     "tags": [
+      "atención",
+      "comunicacion",
+      "cuerpo",
+      "frente",
+      "héroe",
+      "kage",
+      "pose",
+      "pregunta",
+      "señalar",
+      "tú"
+     ],
+     "hoja": "comunicacion",
+     "vista": "cuerpo",
+     "w": 272,
+     "h": 488
+    },
+    "kage.comunicacion.explicar": {
+     "ruta": "assets/heroes_poses/kage/comunicacion/04_explicar.webp",
+     "desc": "Explicando con la mano abierta, hablando",
+     "tags": [
+      "comunicacion",
+      "cuerpo",
+      "explicar",
+      "frente",
+      "hablar",
+      "héroe",
+      "kage",
+      "mostrar",
+      "pose",
+      "presentar"
+     ],
+     "hoja": "comunicacion",
+     "vista": "cuerpo",
+     "w": 260,
+     "h": 490
+    },
+    "kage.comunicacion.pensar": {
+     "ruta": "assets/heroes_poses/kage/comunicacion/05_pensar.webp",
+     "desc": "Pensando con la mano en la barbilla",
+     "tags": [
+      "comunicacion",
+      "cuerpo",
+      "duda",
+      "frente",
+      "héroe",
+      "kage",
+      "pensar",
+      "pose",
+      "pregunta",
+      "reflexión"
+     ],
+     "hoja": "comunicacion",
+     "vista": "cuerpo",
+     "w": 285,
+     "h": 489
+    },
+    "kage.comunicacion.sorpresa": {
+     "ruta": "assets/heroes_poses/kage/comunicacion/06_sorpresa.webp",
+     "desc": "Sorpresa con los ojos muy abiertos",
+     "tags": [
+      "asombro",
+      "comunicacion",
+      "cuerpo",
+      "descubrimiento",
+      "frente",
+      "héroe",
+      "kage",
+      "pose",
+      "sorpresa"
+     ],
+     "hoja": "comunicacion",
+     "vista": "cuerpo",
+     "w": 311,
+     "h": 482
+    },
+    "kage.comunicacion.confundido": {
+     "ruta": "assets/heroes_poses/kage/comunicacion/07_confundido.webp",
+     "desc": "Confundido, mano en la cabeza y gota de sudor",
+     "tags": [
+      "comunicacion",
+      "confusión",
+      "cuerpo",
+      "duda",
+      "error",
+      "frente",
+      "héroe",
+      "kage",
+      "nervios",
+      "pose"
+     ],
+     "hoja": "comunicacion",
+     "vista": "cuerpo",
+     "w": 262,
+     "h": 490
+    },
+    "kage.comunicacion.feliz": {
+     "ruta": "assets/heroes_poses/kage/comunicacion/08_feliz.webp",
+     "desc": "Divertido, ojos entrecerrados sonrientes y puño en la cadera",
+     "tags": [
+      "alegría",
+      "celebrar",
+      "comunicacion",
+      "cuerpo",
+      "feliz",
+      "frente",
+      "héroe",
+      "kage",
+      "pose",
+      "risa"
+     ],
+     "hoja": "comunicacion",
+     "vista": "cuerpo",
+     "w": 266,
+     "h": 486
+    },
+    "kage.comunicacion.preocupado": {
+     "ruta": "assets/heroes_poses/kage/comunicacion/09_preocupado.webp",
+     "desc": "Preocupado, gesto de nervios",
+     "tags": [
+      "comunicacion",
+      "cuerpo",
+      "frente",
+      "héroe",
+      "kage",
+      "nervios",
+      "pose",
+      "preocupación",
+      "problema"
+     ],
+     "hoja": "comunicacion",
+     "vista": "cuerpo",
+     "w": 267,
+     "h": 487
+    },
+    "kage.comunicacion.aprobar": {
+     "ruta": "assets/heroes_poses/kage/comunicacion/10_aprobar.webp",
+     "desc": "Pulgar arriba con guiño",
+     "tags": [
+      "aprobar",
+      "bien",
+      "comunicacion",
+      "correcto",
+      "cuerpo",
+      "frente",
+      "guiño",
+      "héroe",
+      "kage",
+      "ok",
+      "pose"
+     ],
+     "hoja": "comunicacion",
+     "vista": "cuerpo",
+     "w": 249,
+     "h": 489
+    }
+   },
+   "caras": {}
+  },
+  "antarez_azul": {
+   "nombre": "Antarez (pelo azul con mechón rojo)",
+   "poses": {
+    "antarez_azul.comunicacion.neutral": {
+     "ruta": "assets/heroes_poses/antarez_azul/comunicacion/01_neutral.webp",
+     "desc": "De pie, neutral, mirada tranquila",
+     "tags": [
+      "antarez",
+      "antarez_azul",
+      "azul",
+      "comunicacion",
+      "cuerpo",
+      "esperar",
+      "frente",
+      "héroe",
+      "idle",
+      "neutral",
+      "pose",
+      "quieto"
+     ],
+     "hoja": "comunicacion",
+     "vista": "cuerpo",
+     "w": 270,
+     "h": 499
+    },
+    "antarez_azul.comunicacion.saludar": {
+     "ruta": "assets/heroes_poses/antarez_azul/comunicacion/02_saludar.webp",
+     "desc": "Saludando con una mano levantada, sonriente",
+     "tags": [
+      "antarez",
+      "antarez_azul",
+      "azul",
+      "bienvenida",
+      "comunicacion",
+      "cuerpo",
+      "frente",
+      "hola",
+      "héroe",
+      "inicio",
+      "pose",
+      "saludar"
+     ],
+     "hoja": "comunicacion",
+     "vista": "cuerpo",
+     "w": 279,
+     "h": 499
+    },
+    "antarez_azul.comunicacion.senalar_camara": {
+     "ruta": "assets/heroes_poses/antarez_azul/comunicacion/03_senalar_camara.webp",
+     "desc": "Señalando hacia la cámara con el dedo índice",
+     "tags": [
+      "antarez",
+      "antarez_azul",
+      "atención",
+      "azul",
+      "comunicacion",
+      "cuerpo",
+      "frente",
+      "héroe",
+      "pose",
+      "pregunta",
+      "señalar",
+      "tú"
+     ],
+     "hoja": "comunicacion",
+     "vista": "cuerpo",
+     "w": 271,
+     "h": 498
+    },
+    "antarez_azul.comunicacion.explicar": {
+     "ruta": "assets/heroes_poses/antarez_azul/comunicacion/04_explicar.webp",
+     "desc": "Explicando con la mano abierta, hablando",
+     "tags": [
+      "antarez",
+      "antarez_azul",
+      "azul",
+      "comunicacion",
+      "cuerpo",
+      "explicar",
+      "frente",
+      "hablar",
+      "héroe",
+      "mostrar",
+      "pose",
+      "presentar"
+     ],
+     "hoja": "comunicacion",
+     "vista": "cuerpo",
+     "w": 262,
+     "h": 499
+    },
+    "antarez_azul.comunicacion.pensar": {
+     "ruta": "assets/heroes_poses/antarez_azul/comunicacion/05_pensar.webp",
+     "desc": "Pensando con la mano en la barbilla",
+     "tags": [
+      "antarez",
+      "antarez_azul",
+      "azul",
+      "comunicacion",
+      "cuerpo",
+      "duda",
+      "frente",
+      "héroe",
+      "pensar",
+      "pose",
+      "pregunta",
+      "reflexión"
+     ],
+     "hoja": "comunicacion",
+     "vista": "cuerpo",
+     "w": 278,
+     "h": 499
+    },
+    "antarez_azul.comunicacion.sorpresa": {
+     "ruta": "assets/heroes_poses/antarez_azul/comunicacion/06_sorpresa.webp",
+     "desc": "Sorpresa con los ojos muy abiertos",
+     "tags": [
+      "antarez",
+      "antarez_azul",
+      "asombro",
+      "azul",
+      "comunicacion",
+      "cuerpo",
+      "descubrimiento",
+      "frente",
+      "héroe",
+      "pose",
+      "sorpresa"
+     ],
+     "hoja": "comunicacion",
+     "vista": "cuerpo",
+     "w": 291,
+     "h": 498
+    },
+    "antarez_azul.comunicacion.confundido": {
+     "ruta": "assets/heroes_poses/antarez_azul/comunicacion/07_confundido.webp",
+     "desc": "Confundido, mano en la cabeza y gota de sudor",
+     "tags": [
+      "antarez",
+      "antarez_azul",
+      "azul",
+      "comunicacion",
+      "confusión",
+      "cuerpo",
+      "duda",
+      "error",
+      "frente",
+      "héroe",
+      "nervios",
+      "pose"
+     ],
+     "hoja": "comunicacion",
+     "vista": "cuerpo",
+     "w": 279,
+     "h": 499
+    },
+    "antarez_azul.comunicacion.feliz": {
+     "ruta": "assets/heroes_poses/antarez_azul/comunicacion/08_feliz.webp",
+     "desc": "Alegre, ríe con un puño arriba",
+     "tags": [
+      "alegría",
+      "antarez",
+      "antarez_azul",
+      "azul",
+      "celebrar",
+      "comunicacion",
+      "cuerpo",
+      "feliz",
+      "frente",
+      "héroe",
+      "pose",
+      "risa"
+     ],
+     "hoja": "comunicacion",
+     "vista": "cuerpo",
+     "w": 270,
+     "h": 504
+    },
+    "antarez_azul.comunicacion.preocupado": {
+     "ruta": "assets/heroes_poses/antarez_azul/comunicacion/09_preocupado.webp",
+     "desc": "Serio y molesto con los brazos cruzados",
+     "tags": [
+      "antarez",
+      "antarez_azul",
+      "azul",
+      "comunicacion",
+      "cuerpo",
+      "frente",
+      "héroe",
+      "nervios",
+      "pose",
+      "preocupación",
+      "problema"
+     ],
+     "hoja": "comunicacion",
+     "vista": "cuerpo",
+     "w": 255,
+     "h": 499
+    },
+    "antarez_azul.comunicacion.aprobar": {
+     "ruta": "assets/heroes_poses/antarez_azul/comunicacion/10_aprobar.webp",
+     "desc": "Pulgar arriba con guiño",
+     "tags": [
+      "antarez",
+      "antarez_azul",
+      "aprobar",
+      "azul",
+      "bien",
+      "comunicacion",
+      "correcto",
+      "cuerpo",
+      "frente",
+      "guiño",
+      "héroe",
+      "ok",
+      "pose"
+     ],
+     "hoja": "comunicacion",
+     "vista": "cuerpo",
+     "w": 273,
+     "h": 500
+    },
+    "antarez_azul.variadas.neutral": {
+     "ruta": "assets/heroes_poses/antarez_azul/variadas/01_neutral.webp",
+     "desc": "De pie, neutral, serio",
+     "tags": [
+      "antarez",
+      "antarez_azul",
+      "azul",
+      "cuerpo",
+      "héroe",
+      "neutral",
+      "pose",
+      "quieto",
+      "variada",
+      "variadas"
+     ],
+     "hoja": "variadas",
+     "vista": "cuerpo",
+     "w": 216,
+     "h": 306
+    },
+    "antarez_azul.variadas.saludar": {
+     "ruta": "assets/heroes_poses/antarez_azul/variadas/02_saludar.webp",
+     "desc": "Saludando con la mano levantada",
+     "tags": [
+      "antarez",
+      "antarez_azul",
+      "azul",
+      "cuerpo",
+      "hola",
+      "héroe",
+      "pose",
+      "saludar",
+      "variada",
+      "variadas"
+     ],
+     "hoja": "variadas",
+     "vista": "cuerpo",
+     "w": 230,
+     "h": 306
+    },
+    "antarez_azul.variadas.pulgar_arriba": {
+     "ruta": "assets/heroes_poses/antarez_azul/variadas/03_pulgar_arriba.webp",
+     "desc": "Pulgar arriba",
+     "tags": [
+      "antarez",
+      "antarez_azul",
+      "aprobar",
+      "azul",
+      "bien",
+      "cuerpo",
+      "héroe",
+      "ok",
+      "pose",
+      "variada",
+      "variadas"
+     ],
+     "hoja": "variadas",
+     "vista": "cuerpo",
+     "w": 210,
+     "h": 303
+    },
+    "antarez_azul.variadas.senalar": {
+     "ruta": "assets/heroes_poses/antarez_azul/variadas/04_senalar.webp",
+     "desc": "Señalando al frente con el dedo",
+     "tags": [
+      "antarez",
+      "antarez_azul",
+      "atención",
+      "azul",
+      "cuerpo",
+      "héroe",
+      "pose",
+      "señalar",
+      "variada",
+      "variadas"
+     ],
+     "hoja": "variadas",
+     "vista": "cuerpo",
+     "w": 250,
+     "h": 310
+    },
+    "antarez_azul.variadas.libro_aura_azul": {
+     "ruta": "assets/heroes_poses/antarez_azul/variadas/05_libro_aura_azul.webp",
+     "desc": "Leyendo un libro con aura azul",
+     "tags": [
+      "antarez",
+      "antarez_azul",
+      "aura",
+      "azul",
+      "cuerpo",
+      "héroe",
+      "leer",
+      "libro",
+      "magia",
+      "pose",
+      "variada",
+      "variadas"
+     ],
+     "hoja": "variadas",
+     "vista": "cuerpo",
+     "w": 199,
+     "h": 307
+    },
+    "antarez_azul.variadas.katana_guardia": {
+     "ruta": "assets/heroes_poses/antarez_azul/variadas/06_katana_guardia.webp",
+     "desc": "Guardia con la katana desenvainada",
+     "tags": [
+      "antarez",
+      "antarez_azul",
+      "azul",
+      "combate",
+      "cuerpo",
+      "guardia",
+      "héroe",
+      "katana",
+      "pose",
+      "variada",
+      "variadas"
+     ],
+     "hoja": "variadas",
+     "vista": "cuerpo",
+     "w": 288,
+     "h": 309
+    },
+    "antarez_azul.variadas.correr_humo": {
+     "ruta": "assets/heroes_poses/antarez_azul/variadas/07_correr_humo.webp",
+     "desc": "Corriendo veloz con humo",
+     "tags": [
+      "acción",
+      "antarez",
+      "antarez_azul",
+      "azul",
+      "correr",
+      "cuerpo",
+      "humo",
+      "héroe",
+      "pose",
+      "variada",
+      "variadas",
+      "velocidad"
+     ],
+     "hoja": "variadas",
+     "vista": "cuerpo",
+     "w": 288,
+     "h": 264
+    },
+    "antarez_azul.variadas.salto_puno": {
+     "ruta": "assets/heroes_poses/antarez_azul/variadas/08_salto_puno.webp",
+     "desc": "Salto con el puño en alto",
+     "tags": [
+      "antarez",
+      "antarez_azul",
+      "ataque",
+      "azul",
+      "cuerpo",
+      "héroe",
+      "pose",
+      "puño",
+      "salto",
+      "variada",
+      "variadas"
+     ],
+     "hoja": "variadas",
+     "vista": "cuerpo",
+     "w": 246,
+     "h": 264
+    },
+    "antarez_azul.variadas.giro_estela_azul": {
+     "ruta": "assets/heroes_poses/antarez_azul/variadas/09_giro_estela_azul.webp",
+     "desc": "Giro con estela azul de energía",
+     "tags": [
+      "antarez",
+      "antarez_azul",
+      "ataque",
+      "azul",
+      "cuerpo",
+      "energía",
+      "estela",
+      "giro",
+      "héroe",
+      "pose",
+      "variada",
+      "variadas"
+     ],
+     "hoja": "variadas",
+     "vista": "cuerpo",
+     "w": 258,
+     "h": 257
+    },
+    "antarez_azul.variadas.agachado_ataque": {
+     "ruta": "assets/heroes_poses/antarez_azul/variadas/10_agachado_ataque.webp",
+     "desc": "Agachado listo para atacar",
+     "tags": [
+      "agachado",
+      "antarez",
+      "antarez_azul",
+      "ataque",
+      "azul",
+      "cuerpo",
+      "héroe",
+      "listo",
+      "pose",
+      "variada",
+      "variadas"
+     ],
+     "hoja": "variadas",
+     "vista": "cuerpo",
+     "w": 254,
+     "h": 259
+    },
+    "antarez_azul.variadas.poder_aura_azul": {
+     "ruta": "assets/heroes_poses/antarez_azul/variadas/11_poder_aura_azul.webp",
+     "desc": "Concentrando poder con aura azul",
+     "tags": [
+      "antarez",
+      "antarez_azul",
+      "aura",
+      "azul",
+      "concentración",
+      "cuerpo",
+      "energía",
+      "héroe",
+      "poder",
+      "pose",
+      "variada",
+      "variadas"
+     ],
+     "hoja": "variadas",
+     "vista": "cuerpo",
+     "w": 246,
+     "h": 270
+    },
+    "antarez_azul.variadas.grito_aura_azul": {
+     "ruta": "assets/heroes_poses/antarez_azul/variadas/12_grito_aura_azul.webp",
+     "desc": "Grito de poder con aura azul",
+     "tags": [
+      "antarez",
+      "antarez_azul",
+      "aura",
+      "azul",
+      "cuerpo",
+      "grito",
+      "héroe",
+      "poder",
+      "pose",
+      "variada",
+      "variadas"
+     ],
+     "hoja": "variadas",
+     "vista": "cuerpo",
+     "w": 204,
+     "h": 274
+    },
+    "antarez_azul.variadas.sorpresa": {
+     "ruta": "assets/heroes_poses/antarez_azul/variadas/13_sorpresa.webp",
+     "desc": "Sorpresa con marcas de exclamación",
+     "tags": [
+      "antarez",
+      "antarez_azul",
+      "azul",
+      "cuerpo",
+      "exclamación",
+      "héroe",
+      "pose",
+      "sorpresa",
+      "variada",
+      "variadas"
+     ],
+     "hoja": "variadas",
+     "vista": "cuerpo",
+     "w": 247,
+     "h": 256
+    },
+    "antarez_azul.variadas.pensando_pregunta": {
+     "ruta": "assets/heroes_poses/antarez_azul/variadas/14_pensando_pregunta.webp",
+     "desc": "Pensando con signo de interrogación",
+     "tags": [
+      "antarez",
+      "antarez_azul",
+      "azul",
+      "cuerpo",
+      "duda",
+      "héroe",
+      "pensar",
+      "pose",
+      "pregunta",
+      "variada",
+      "variadas"
+     ],
+     "hoja": "variadas",
+     "vista": "cuerpo",
+     "w": 220,
+     "h": 249
+    },
+    "antarez_azul.variadas.celebrando": {
+     "ruta": "assets/heroes_poses/antarez_azul/variadas/15_celebrando.webp",
+     "desc": "Celebrando con los brazos arriba",
+     "tags": [
+      "alegría",
+      "antarez",
+      "antarez_azul",
+      "azul",
+      "celebrar",
+      "cuerpo",
+      "héroe",
+      "pose",
+      "variada",
+      "variadas",
+      "victoria"
+     ],
+     "hoja": "variadas",
+     "vista": "cuerpo",
+     "w": 231,
+     "h": 256
+    },
+    "antarez_azul.variadas.llorando": {
+     "ruta": "assets/heroes_poses/antarez_azul/variadas/16_llorando.webp",
+     "desc": "Llorando sentado",
+     "tags": [
+      "antarez",
+      "antarez_azul",
+      "azul",
+      "cuerpo",
+      "héroe",
+      "llorar",
+      "pose",
+      "triste",
+      "variada",
+      "variadas"
+     ],
+     "hoja": "variadas",
+     "vista": "cuerpo",
+     "w": 220,
+     "h": 231
+    },
+    "antarez_azul.variadas.enamorado": {
+     "ruta": "assets/heroes_poses/antarez_azul/variadas/17_enamorado.webp",
+     "desc": "Enamorado con corazones",
+     "tags": [
+      "amor",
+      "antarez",
+      "antarez_azul",
+      "azul",
+      "corazones",
+      "cuerpo",
+      "héroe",
+      "pose",
+      "variada",
+      "variadas",
+      "vergüenza"
+     ],
+     "hoja": "variadas",
+     "vista": "cuerpo",
+     "w": 216,
+     "h": 251
+    },
+    "antarez_azul.variadas.enojado_fuego": {
+     "ruta": "assets/heroes_poses/antarez_azul/variadas/18_enojado_fuego.webp",
+     "desc": "Enojado rodeado de llamas",
+     "tags": [
+      "antarez",
+      "antarez_azul",
+      "azul",
+      "cuerpo",
+      "enojo",
+      "fuego",
+      "furia",
+      "héroe",
+      "pose",
+      "variada",
+      "variadas"
+     ],
+     "hoja": "variadas",
+     "vista": "cuerpo",
+     "w": 236,
+     "h": 254
+    },
+    "antarez_azul.variadas.escudo_energia": {
+     "ruta": "assets/heroes_poses/antarez_azul/variadas/19_escudo_energia.webp",
+     "desc": "Invocando un escudo de energía azul",
+     "tags": [
+      "antarez",
+      "antarez_azul",
+      "azul",
+      "cuerpo",
+      "defensa",
+      "energía",
+      "escudo",
+      "héroe",
+      "pose",
+      "variada",
+      "variadas"
+     ],
+     "hoja": "variadas",
+     "vista": "cuerpo",
+     "w": 285,
+     "h": 220
+    },
+    "antarez_azul.variadas.flecha_energia": {
+     "ruta": "assets/heroes_poses/antarez_azul/variadas/20_flecha_energia.webp",
+     "desc": "Lanzando una flecha de energía",
+     "tags": [
+      "antarez",
+      "antarez_azul",
+      "ataque",
+      "azul",
+      "cuerpo",
+      "energía",
+      "flecha",
+      "héroe",
+      "pose",
+      "variada",
+      "variadas"
+     ],
+     "hoja": "variadas",
+     "vista": "cuerpo",
+     "w": 276,
+     "h": 220
+    },
+    "antarez_azul.variadas.orbe_energia": {
+     "ruta": "assets/heroes_poses/antarez_azul/variadas/21_orbe_energia.webp",
+     "desc": "Sosteniendo un orbe de energía azul",
+     "tags": [
+      "antarez",
+      "antarez_azul",
+      "azul",
+      "cuerpo",
+      "energía",
+      "héroe",
+      "magia",
+      "orbe",
+      "pose",
+      "variada",
+      "variadas"
+     ],
+     "hoja": "variadas",
+     "vista": "cuerpo",
+     "w": 211,
+     "h": 220
+    },
+    "antarez_azul.variadas.pergamino_mapa": {
+     "ruta": "assets/heroes_poses/antarez_azul/variadas/22_pergamino_mapa.webp",
+     "desc": "Mostrando un pergamino con un mapa",
+     "tags": [
+      "antarez",
+      "antarez_azul",
+      "azul",
+      "cuerpo",
+      "héroe",
+      "mapa",
+      "misión",
+      "mostrar",
+      "pergamino",
+      "pose",
+      "variada",
+      "variadas"
+     ],
+     "hoja": "variadas",
+     "vista": "cuerpo",
+     "w": 240,
+     "h": 220
+    },
+    "antarez_azul.variadas.relajado_sentado": {
+     "ruta": "assets/heroes_poses/antarez_azul/variadas/23_relajado_sentado.webp",
+     "desc": "Relajado sentado, sonriendo",
+     "tags": [
+      "antarez",
+      "antarez_azul",
+      "azul",
+      "cuerpo",
+      "descanso",
+      "héroe",
+      "pose",
+      "relajado",
+      "sonrisa",
+      "variada",
+      "variadas"
+     ],
+     "hoja": "variadas",
+     "vista": "cuerpo",
+     "w": 241,
+     "h": 211
+    },
+    "antarez_azul.variadas.saludo_estrellas": {
+     "ruta": "assets/heroes_poses/antarez_azul/variadas/24_saludo_estrellas.webp",
+     "desc": "Saludo con guiño y estrellas",
+     "tags": [
+      "antarez",
+      "antarez_azul",
+      "azul",
+      "cuerpo",
+      "estrellas",
+      "guiño",
+      "héroe",
+      "pose",
+      "saludar",
+      "simpático",
+      "variada",
+      "variadas"
+     ],
+     "hoja": "variadas",
+     "vista": "cuerpo",
+     "w": 215,
+     "h": 220
+    }
+   },
+   "caras": {}
+  },
+  "mago_del_caos": {
+   "nombre": "Mago del Caos",
+   "poses": {
+    "mago_del_caos.poses.amenazante_libro": {
+     "ruta": "assets/heroes_poses/mago_del_caos/poses/01_amenazante_libro.webp",
+     "desc": "De pie, amenazante, con el grimorio",
+     "tags": [
+      "amenaza",
+      "caos",
+      "cuerpo",
+      "del",
+      "frente",
+      "grimorio",
+      "héroe",
+      "mago",
+      "mago_del_caos",
+      "neutral",
+      "pose",
+      "poses",
+      "villano"
+     ],
+     "hoja": "poses",
+     "vista": "cuerpo",
+     "w": 289,
+     "h": 467
+    },
+    "mago_del_caos.poses.risa_malvada": {
+     "ruta": "assets/heroes_poses/mago_del_caos/poses/02_risa_malvada.webp",
+     "desc": "Risa malvada con el grimorio",
+     "tags": [
+      "caos",
+      "cuerpo",
+      "del",
+      "frente",
+      "héroe",
+      "mago",
+      "mago_del_caos",
+      "malvado",
+      "pose",
+      "poses",
+      "risa",
+      "villano"
+     ],
+     "hoja": "poses",
+     "vista": "cuerpo",
+     "w": 297,
+     "h": 451
+    },
+    "mago_del_caos.poses.senalar_acusador": {
+     "ruta": "assets/heroes_poses/mago_del_caos/poses/03_senalar_acusador.webp",
+     "desc": "Señalando con un dedo acusador",
+     "tags": [
+      "acusar",
+      "caos",
+      "cuerpo",
+      "del",
+      "frente",
+      "héroe",
+      "mago",
+      "mago_del_caos",
+      "pose",
+      "poses",
+      "señalar",
+      "villano"
+     ],
+     "hoja": "poses",
+     "vista": "cuerpo",
+     "w": 294,
+     "h": 460
+    },
+    "mago_del_caos.poses.hechizo_orbe": {
+     "ruta": "assets/heroes_poses/mago_del_caos/poses/04_hechizo_orbe.webp",
+     "desc": "Lanzando un hechizo con un orbe de energía púrpura",
+     "tags": [
+      "ataque",
+      "caos",
+      "cuerpo",
+      "del",
+      "frente",
+      "hechizo",
+      "héroe",
+      "magia",
+      "mago",
+      "mago_del_caos",
+      "orbe",
+      "pose",
+      "poses"
+     ],
+     "hoja": "poses",
+     "vista": "cuerpo",
+     "w": 332,
+     "h": 463
+    },
+    "mago_del_caos.poses.abre_grimorio": {
+     "ruta": "assets/heroes_poses/mago_del_caos/poses/05_abre_grimorio.webp",
+     "desc": "Abriendo el grimorio con luz púrpura",
+     "tags": [
+      "caos",
+      "cuerpo",
+      "del",
+      "frente",
+      "grimorio",
+      "héroe",
+      "leer",
+      "libro",
+      "magia",
+      "mago",
+      "mago_del_caos",
+      "pose",
+      "poses"
+     ],
+     "hoja": "poses",
+     "vista": "cuerpo",
+     "w": 267,
+     "h": 457
+    },
+    "mago_del_caos.poses.invoca_brazos_arriba": {
+     "ruta": "assets/heroes_poses/mago_del_caos/poses/06_invoca_brazos_arriba.webp",
+     "desc": "Invocando con los brazos arriba y llamas púrpura",
+     "tags": [
+      "caos",
+      "cuerpo",
+      "del",
+      "frente",
+      "héroe",
+      "invocar",
+      "llamas",
+      "mago",
+      "mago_del_caos",
+      "poder",
+      "pose",
+      "poses"
+     ],
+     "hoja": "poses",
+     "vista": "cuerpo",
+     "w": 347,
+     "h": 455
+    },
+    "mago_del_caos.poses.asustado": {
+     "ruta": "assets/heroes_poses/mago_del_caos/poses/07_asustado.webp",
+     "desc": "Asustado con el grimorio contra el pecho",
+     "tags": [
+      "asustado",
+      "caos",
+      "cuerpo",
+      "cómico",
+      "del",
+      "frente",
+      "héroe",
+      "mago",
+      "mago_del_caos",
+      "miedo",
+      "pose",
+      "poses",
+      "villano_ridiculo"
+     ],
+     "hoja": "poses",
+     "vista": "cuerpo",
+     "w": 272,
+     "h": 420
+    },
+    "mago_del_caos.poses.enojado_golpea_suelo": {
+     "ruta": "assets/heroes_poses/mago_del_caos/poses/08_enojado_golpea_suelo.webp",
+     "desc": "Enojado golpeando el suelo",
+     "tags": [
+      "caos",
+      "cuerpo",
+      "del",
+      "enojo",
+      "frente",
+      "furia",
+      "golpe",
+      "héroe",
+      "mago",
+      "mago_del_caos",
+      "pose",
+      "poses"
+     ],
+     "hoja": "poses",
+     "vista": "cuerpo",
+     "w": 314,
+     "h": 412
+    },
+    "mago_del_caos.poses.cubierto_capa": {
+     "ruta": "assets/heroes_poses/mago_del_caos/poses/09_cubierto_capa.webp",
+     "desc": "Cubierto con la capa, solo se ven los ojos",
+     "tags": [
+      "caos",
+      "capa",
+      "cuerpo",
+      "del",
+      "frente",
+      "héroe",
+      "mago",
+      "mago_del_caos",
+      "misterio",
+      "ocultarse",
+      "pose",
+      "poses"
+     ],
+     "hoja": "poses",
+     "vista": "cuerpo",
+     "w": 301,
+     "h": 439
+    },
+    "mago_del_caos.poses.derrotado": {
+     "ruta": "assets/heroes_poses/mago_del_caos/poses/10_derrotado.webp",
+     "desc": "Derrotado de rodillas con el grimorio caído",
+     "tags": [
+      "caos",
+      "cuerpo",
+      "del",
+      "derrota",
+      "final",
+      "frente",
+      "héroe",
+      "mago",
+      "mago_del_caos",
+      "pose",
+      "poses",
+      "vencido"
+     ],
+     "hoja": "poses",
+     "vista": "cuerpo",
+     "w": 303,
+     "h": 317
+    }
+   },
+   "caras": {}
+  },
+  "antarez": {
+   "nombre": "Antarez (pelo plateado)",
+   "poses": {
+    "antarez.katanas.guardia_katana": {
+     "ruta": "assets/heroes_poses/antarez/katanas/01_guardia_katana.webp",
+     "desc": "Guardia con la katana desenvainada al frente",
+     "tags": [
+      "antarez",
+      "combate",
+      "cuerpo",
+      "frente",
+      "guardia",
+      "héroe",
+      "katana",
+      "katanas",
+      "pose"
+     ],
+     "hoja": "katanas",
+     "vista": "cuerpo",
+     "w": 308,
+     "h": 463
+    },
+    "antarez.katanas.fuego_guardia": {
+     "ruta": "assets/heroes_poses/antarez/katanas/02_fuego_guardia.webp",
+     "desc": "Katana de fuego en guardia",
+     "tags": [
+      "antarez",
+      "cuerpo",
+      "frente",
+      "fuego",
+      "guardia",
+      "héroe",
+      "katana",
+      "katanas",
+      "llamas",
+      "pose"
+     ],
+     "hoja": "katanas",
+     "vista": "cuerpo",
+     "w": 291,
+     "h": 461
+    },
+    "antarez.katanas.fuego_tajo": {
+     "ruta": "assets/heroes_poses/antarez/katanas/03_fuego_tajo.webp",
+     "desc": "Tajo con la katana de fuego",
+     "tags": [
+      "antarez",
+      "ataque",
+      "cuerpo",
+      "frente",
+      "fuego",
+      "héroe",
+      "katanas",
+      "pose",
+      "tajo"
+     ],
+     "hoja": "katanas",
+     "vista": "cuerpo",
+     "w": 307,
+     "h": 467
+    },
+    "antarez.katanas.viento_giro": {
+     "ruta": "assets/heroes_poses/antarez/katanas/04_viento_giro.webp",
+     "desc": "Giro con la katana de viento y estela verde",
+     "tags": [
+      "antarez",
+      "cuerpo",
+      "frente",
+      "giro",
+      "héroe",
+      "katana",
+      "katanas",
+      "pose",
+      "verde",
+      "viento"
+     ],
+     "hoja": "katanas",
+     "vista": "cuerpo",
+     "w": 331,
+     "h": 459
+    },
+    "antarez.katanas.rayo_guardia": {
+     "ruta": "assets/heroes_poses/antarez/katanas/05_rayo_guardia.webp",
+     "desc": "Katana de rayo en guardia",
+     "tags": [
+      "antarez",
+      "cuerpo",
+      "eléctrico",
+      "frente",
+      "guardia",
+      "héroe",
+      "katana",
+      "katanas",
+      "pose",
+      "rayo"
+     ],
+     "hoja": "katanas",
+     "vista": "cuerpo",
+     "w": 279,
+     "h": 460
+    },
+    "antarez.katanas.rayo_tajo": {
+     "ruta": "assets/heroes_poses/antarez/katanas/06_rayo_tajo.webp",
+     "desc": "Tajo con la katana de rayo",
+     "tags": [
+      "antarez",
+      "ataque",
+      "cuerpo",
+      "eléctrico",
+      "frente",
+      "héroe",
+      "katanas",
+      "pose",
+      "rayo",
+      "tajo"
+     ],
+     "hoja": "katanas",
+     "vista": "cuerpo",
+     "w": 297,
+     "h": 449
+    },
+    "antarez.katanas.salto_katana": {
+     "ruta": "assets/heroes_poses/antarez/katanas/07_salto_katana.webp",
+     "desc": "Salto frontal con la katana en alto",
+     "tags": [
+      "acción",
+      "antarez",
+      "cuerpo",
+      "frente",
+      "héroe",
+      "katana",
+      "katanas",
+      "pose",
+      "salto"
+     ],
+     "hoja": "katanas",
+     "vista": "cuerpo",
+     "w": 322,
+     "h": 400
+    },
+    "antarez.katanas.correr_frente": {
+     "ruta": "assets/heroes_poses/antarez/katanas/08_correr_frente.webp",
+     "desc": "Corriendo de frente hacia la cámara",
+     "tags": [
+      "antarez",
+      "carrera",
+      "correr",
+      "cuerpo",
+      "frente",
+      "héroe",
+      "katanas",
+      "pose",
+      "urgencia"
+     ],
+     "hoja": "katanas",
+     "vista": "cuerpo",
+     "w": 297,
+     "h": 467
+    },
+    "antarez.katanas.defensa_katana": {
+     "ruta": "assets/heroes_poses/antarez/katanas/09_defensa_katana.webp",
+     "desc": "Defensa con las katanas cruzadas",
+     "tags": [
+      "antarez",
+      "cuerpo",
+      "defensa",
+      "frente",
+      "héroe",
+      "katana",
+      "katanas",
+      "pose",
+      "proteger"
+     ],
+     "hoja": "katanas",
+     "vista": "cuerpo",
+     "w": 310,
+     "h": 457
+    },
+    "antarez.katanas.victoria_puno": {
+     "ruta": "assets/heroes_poses/antarez/katanas/10_victoria_puno.webp",
+     "desc": "Victoria con el puño al aire y sonrisa",
+     "tags": [
+      "antarez",
+      "celebrar",
+      "cuerpo",
+      "final",
+      "frente",
+      "ganar",
+      "héroe",
+      "katanas",
+      "pose",
+      "victoria"
+     ],
+     "hoja": "katanas",
+     "vista": "cuerpo",
+     "w": 281,
+     "h": 469
+    }
+   },
+   "caras": {}
+  }
+ }
+}

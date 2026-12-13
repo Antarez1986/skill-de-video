@@ -468,6 +468,7 @@ class Render:
         return zoom, rot, fx, fy, ox, oy, ab
 
     def escena(self, i, t_abs):
+        self._t_abs = t_abs
         e = self.sb['escenas'][i]; t = t_abs - e['_ini']; dur = e['_fin'] - e['_ini']
         cm = self.cam_cfg(e)
         cam = (valor(cm.get('x'), t, dur, 0.0), valor(cm.get('y'), t, dur, 0.0))
@@ -723,6 +724,10 @@ def main():
     W, H = int(W0 * esc) // 2 * 2, int(H0 * esc) // 2 * 2
     R = Render(sb, W, H, tiempos, a.borrador)
     fps = 24 if a.borrador else sb.get('fps', 30); R.fps = fps
+    R.img = img; R.env = None
+    _vz = a.voz or sb.get('voz')
+    if _vz and os.path.exists(_vz):
+        from capas_mates import cargar_envolvente; R.env = cargar_envolvente(_vz)   # volumen de la voz → boca de la presentadora
     os.makedirs(os.path.dirname(os.path.abspath(a.salida)), exist_ok=True)
     if a.solo_fotograma is not None:
         R.fotograma(a.solo_fotograma).save(a.salida); print('fotograma →', a.salida); return
