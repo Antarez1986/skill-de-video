@@ -1,0 +1,12 @@
+{
+  "name": "estudio-shorts",
+  "version": "1.0.0",
+  "description": "Videos cortos educativos 9:16 con historia, voz latina natural, presentadora animada y gráficos didácticos.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "estudio-shorts": {
+      "command": "python3",
+      "args": ["${extensionPath}/scripts/servidor_mcp.py"]
+    }
+  }
+}

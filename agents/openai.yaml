@@ -1,0 +1,7 @@
+# Metadatos para Codex (OpenAI). Formato del estándar Agent Skills; si tu versión lo ignora, la skill funciona igual con SKILL.md.
+interface:
+  display_name: "Estudio Shorts"
+  short_description: "Crea videos cortos educativos con historia, voz latina natural y presentadora animada"
+  default_prompt: "Crea un video corto para niños de 4.º de primaria que explique las partes de la división con una historia entretenida."
+policy:
+  allow_implicit_invocation: true

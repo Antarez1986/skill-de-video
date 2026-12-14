@@ -42,3 +42,6 @@
 
 ## v1
 Primera versión: 5 pasos, renderizador, sonidos propios, revisión y banco de arte.
+
+## Multiplataforma
+- AGENTS.md, GEMINI.md, CLAUDE.md, agents/openai.yaml, gemini-extension.json; servidor MCP (8 herramientas, probado por stdio); empaquetar_skill.py (completa/ligera); descargar_arte.py; guía 24.

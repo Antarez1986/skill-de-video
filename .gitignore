@@ -9,3 +9,4 @@ assets_propios/
 *_audio.wav
 .DS_Store
 ejemplos/*/storyboard_presentadora.json
+dist/
