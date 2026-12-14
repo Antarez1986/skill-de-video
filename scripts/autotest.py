@@ -86,6 +86,45 @@ def t_laboratorio():
     return 'index.html con reproductores'
 
 
+def t_edicion_pro():
+    d = tempfile.mkdtemp(); out = os.path.join(d, 'f.png')
+    for seg in (1.0, 6.0, 9.5):
+        r = subprocess.run([sys.executable, os.path.join(AQUI, 'render_short.py'), '--storyboard', os.path.join(RAIZ, 'plantillas', 'demo-edicion-pro.json'), '--tiempos', os.path.join(RAIZ, 'plantillas', 'tiempos-demo-pro.json'),
+                            '--borrador', '--solo-fotograma', str(seg), '--salida', out], capture_output=True, text=True)
+        if r.returncode or not os.path.exists(out) or 'No encuentro' in r.stdout: raise RuntimeError((r.stderr or r.stdout)[-300:])
+    return 'cinta, círculo, etiqueta, flecha, subtítulos en caja, color cine'
+
+
+def t_autopulir():
+    d = tempfile.mkdtemp(); sb = json.load(open(os.path.join(RAIZ, 'plantillas', 'demo-edicion-pro.json'), encoding='utf-8'))
+    for e in sb['escenas']:
+        for k in ('camara', 'golpes', 'transicion'): e.pop(k, None)
+        for c in e['capas']: c.pop('entrada', None)
+    sb.pop('look', None); p = os.path.join(d, 'sb.json'); json.dump(sb, open(p, 'w'))
+    r = subprocess.run([sys.executable, os.path.join(AQUI, 'autopulir.py'), '-s', p, '-t', os.path.join(RAIZ, 'plantillas', 'tiempos-demo-pro.json'), '-o', os.path.join(d, 'out.json')], capture_output=True, text=True)
+    if r.returncode: raise RuntimeError((r.stdout + r.stderr)[-300:])
+    o = json.load(open(os.path.join(d, 'out.json'))); assert o['look']['preset'] and all(e['camara'].get('preset') for e in o['escenas']), 'faltan cambios'
+    return r.stdout.split('## ')[1].split('\n')[0]
+
+
+def t_beats_y_pack():
+    import generar_sfx as g, sincronizar_beats as sbts, exportar_pack as ep
+    d = tempfile.mkdtemp(); m = os.path.join(d, 'm.wav'); g.guardar(g.musica('epico', 12, 100), m)
+    bpm, beats = sbts.beats_de(m); assert abs(bpm - 100) < 3 and len(beats) > 15, (bpm, len(beats))
+    cs = ep.cues([{'t': 'Hola', 'ini': 0.0, 'fin': .4}, {'t': 'mundo.', 'ini': .5, 'fin': 1.0}, {'t': 'Otra', 'ini': 1.4, 'fin': 1.7}, {'t': 'frase.', 'ini': 1.8, 'fin': 2.2}])
+    assert len(cs) == 2 and ep.tc(3661.5) == '01:01:01,500'
+    return f'{bpm} BPM, {len(beats)} beats; subtítulos SRT'
+
+
+def t_ritmo_visual():
+    import analisis_visual as av
+    d = tempfile.mkdtemp(); v = os.path.join(d, 'v.mp4')
+    r = subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'lavfi', '-i', 'testsrc2=size=320x568:rate=15:duration=4', '-pix_fmt', 'yuv420p', v], capture_output=True)
+    if r.returncode: raise RuntimeError('ffmpeg no pudo crear el video de prueba')
+    res = av.analizar(v); assert res and res['dur'] > 3; av.grafica(res, os.path.join(d, 'r.png'))
+    return f"{res['dur']:.0f} s analizados"
+
+
 def render_un_fotograma(plantilla, seg):
     d = tempfile.mkdtemp(); out = os.path.join(d, 'f.png')
     r = subprocess.run([sys.executable, os.path.join(AQUI, 'render_short.py'), '--storyboard', os.path.join(RAIZ, 'plantillas', plantilla), '--borrador', '--solo-fotograma', str(seg), '--salida', out], capture_output=True, text=True)
@@ -98,6 +137,7 @@ if __name__ == '__main__':
     prueba('dependencias', t_deps); prueba('banco de imágenes', t_imagenes); prueba('normalizador de texto para voz', t_tts)
     prueba('sonidos propios', t_sfx); prueba('generar voz + tiempos (espeak)', t_voz)
     prueba('motores de voz carpeta y comando', t_voz_motores); prueba('limpieza de ruido con IA', t_ruido_ia); prueba('laboratorio de voces', t_laboratorio)
+    prueba('edición profesional (capas, subtítulos, color)', t_edicion_pro); prueba('autopulido', t_autopulir); prueba('beats musicales y subtítulos .srt', t_beats_y_pack); prueba('análisis de ritmo visual', t_ritmo_visual)
     prueba('render: historia de ejemplo', lambda: render_un_fotograma('historia-ejemplo.json', 3.0))
     prueba('render: lección de Pitágoras', lambda: render_un_fotograma('leccion-pitagoras.json', 20.0))
     prueba('render: efectos de cámara', lambda: render_un_fotograma('demo-camara.json', 11.0))

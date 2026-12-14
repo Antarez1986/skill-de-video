@@ -1,5 +1,15 @@
 # Cambios
 
+## v2.2 — edición profesional automática
+- **`edicion_pro.py`** (nuevo): animaciones `entrada`/`salida` para cualquier capa (pop, zoom, desliza, sube, rebote, giro…); 6 estilos de subtítulo (clásico, caja, karaoke, pop, neón, cómic) con énfasis automático de cifras y **ajuste al ancho garantizado** (arregla un desborde del estilo clásico con palabras largas); capas `flecha`, `circulo` (dibujado a mano), `subrayado`, `resaltador`, `etiqueta`, `cinta`, `ondas`, `ambiente` (lluvia, bokeh, estrellas, hojas, brasas); 9 presets de color + fuga de luz + nitidez.
+- **`autopulir.py`** (nuevo): acabado profesional automático de un storyboard con informe de cambios; rompe la monotonía de cámara y puede acercar golpes al beat musical.
+- **`sincronizar_beats.py`** (nuevo) y `generar_sfx.py --bpm`: música con pulso y detección de tempo/beats (en pruebas: <0,5 BPM de error y 98-100 % de beats a <60 ms con pulso nítido).
+- **`exportar_pack.py`** (nuevo): `.srt/.vtt`, portada (mejor fotograma), miniatura 1280×720 con título, versiones 1:1 y 16:9 con fondo desenfocado, `publicacion.md`.
+- **`revisar_short.py`**: gráfica de energía visual (`ritmo.png`), cambios bruscos por minuto y zonas muertas.
+- **`render_short.py`**: `--procesos N|auto` (render en paralelo), cámara en una sola pasada afín, rayos y bloom más rápidos (≈ −18 % de tiempo por fotograma), **codificación de plataforma BT.709** (colores correctos), AAC 48 kHz.
+- **`lote.py`**: autopulido, `--procesos`, `--pack`; corrige rutas relativas al ejecutar el render dentro de la carpeta del short.
+- Guía `23-edicion-profesional.md`; demo `plantillas/demo-edicion-pro.json`.
+
 ## v2.1 — voz al máximo
 - `probar_voces.py`: laboratorio que genera la misma frase con todas las voces disponibles y crea `muestras/index.html` para escuchar y elegir (con fragmento de `voz.json`).
 - `generar_voz.py`: motores nuevos **kokoro** (local, fonética latina es-419), **google** (Chirp 3 HD, es-US), **azure** (SSML), **chatterbox** (clonar tu voz, local), **carpeta** (audios hechos en cualquier web de IA) y **comando** (cualquier programa); fundidos de 12 ms entre frases y tono de sala (−62 dBFS); error claro si falla la conexión.
