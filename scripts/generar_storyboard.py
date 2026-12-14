@@ -93,6 +93,8 @@ def elegir_plano(beat, previos, per, rnd, tiene_objeto, tiene_antag):
     return rnd.choice([p for p in per if p != ult and ok(p)])
 
 
+LOOKS = {'alegre': dict(vineta=.18, grano=.01, brillo_bloom=.28, saturacion=1.22), 'cine': dict(vineta=.5, grano=.04, brillo_bloom=.15, saturacion=.96),
+         'limpio': dict(vineta=.08, grano=0.0, brillo_bloom=.1, saturacion=1.08), 'suave': dict(vineta=.25, grano=.02, brillo_bloom=.4, saturacion=1.05)}
 INTENTOS = [('pregunta', r'¿|\bpregunt'), ('celebrar', r'¡|cuadra|lo lograste|felicidades'), ('idea', r'\bidea\b|truco|descubr|\bentonces\b|\bregla\b'),
             ('confusión', r'\bpero\b|sobr|problema|error|difícil|enred'), ('sorpresa', r'sorpr|nadie|secreto|increíble'),
             ('pizarra', r'comprobar|multiplica|\bsuma|resta|\bpor\b|dividendo|divisor|cociente|residuo'), ('aprobar', r'\bbien\b|correcto|perfecto|excelente')]
@@ -125,7 +127,7 @@ def capas_presentadora(pers, i, n_esc, b, texto, dur, mate, ult_modo):
     elif i > 0 and ult_modo != 'cara' and (b['id'] in ('gancho', 'giro') or i % 3 == 1): modo = 'cara'
     if modo == 'cara':
         emo = EMO_CARA.get(it, 'neutral')
-        return ([dict(tipo='cara', personaje=pers, emocion=emo, habla=emo in ('neutral', 'feliz'), x=.5, y=1.0, altura=.70)], {'zoom': [1.0, 1.08], 'foco': [.5, .5]}, modo)
+        return ([dict(tipo='cara', personaje=pers, emocion=emo, habla=emo in ('neutral', 'feliz'), x=.5, y=1.0, altura=.58)], {'zoom': [1.0, 1.06], 'foco': [.5, .5]}, modo)
     primero = 'saludar' if i == 0 else ('celebrar' if i == n_esc - 1 else it)
     segundo = 'gracias' if i == n_esc - 1 else ROTA[(i + 1) % len(ROTA)] if primero in ROTA else 'explicar'
     seq = poses_ok(pers, [primero, segundo])
@@ -165,6 +167,8 @@ def main():
     ap.add_argument('--intro', metavar='"TITULO|SUBTITULO"', help='tarjeta de título animada sobre la primera escena (con logo del juego)')
     ap.add_argument('--cierre', metavar='"PREGUNTA|PIE"', help='tarjeta de cierre con confeti sobre la última escena (alarga la cola del video)')
     ap.add_argument('--rotulo', metavar='"NOMBRE|DETALLE"', help='rótulo de presentadora (tercio inferior) tras el título')
+    ap.add_argument('--aula', nargs='?', const='calido', choices=['calido', 'frio'], help='fondo de aula ilustrado en vez del escenario ninja')
+    ap.add_argument('--look', choices=['alegre', 'cine', 'limpio', 'suave'], help='etiqueta de color del canal (viñeta, grano, saturación, brillo)')
     ap.add_argument('--sin-mates', action='store_true', help='no añadir operación/matriz/fracción automáticas')
     ap.add_argument('--salida', default='storyboard.json'); ap.add_argument('--escena-objetivo', type=int, default=6, help='palabras por escena (≈ 2,6 palabras/s)')
     a = ap.parse_args()
@@ -222,6 +226,7 @@ def main():
                 for ruta, x, h in esc.get('props', [])[:2]:
                     if '/sky/' in ruta: capas.append(dict(tipo='imagen', ruta=ruta, ancho=.3, x=x, y=h, parallax=.03))
                     else: capas.append(dict(tipo='imagen', ruta=ruta, altura=h, x=x, y=.80, ancla='abajo', parallax=.6))
+        if a.aula: capas = [c for c in capas if c['tipo'] == 'rayos'] + [dict(tipo='aula', estilo=a.aula)]   # fondo de aula en lugar del escenario
         # objeto de la palabra clave
         if tiene_obj:
             ruta, tam, y = pal[k]; usadas_pal.add(k)
@@ -300,6 +305,7 @@ def main():
     if a.cierre:
         pq, _, pie = a.cierre.partition('|'); sb['cola'] = max(sb.get('cola', .9), 3.2)
         resultado[-1]['capas'] = [c for c in resultado[-1]['capas'] if c['tipo'] not in ('tarjeta',)] + [dict(tipo='cierre', pregunta=pq, pie=pie or None, desde_fin=3.0, y=.34)]
+    if a.look: sb['look'] = dict(sb.get('look', {}), **LOOKS[a.look])
     if a.barra_progreso: sb['barra_progreso'] = True
     if a.presentadora: sb['subtitulos'] = dict(sb.get('subtitulos', {}), y=.80)
     os.makedirs(os.path.dirname(os.path.abspath(a.salida)), exist_ok=True)

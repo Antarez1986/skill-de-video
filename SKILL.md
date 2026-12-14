@@ -49,7 +49,7 @@ python3 scripts/autotest.py
 # voz latina natural + tiempos por palabra (reemplaza grabar y alinear a mano)
 python3 scripts/voz.py --guion shorts/x/guion.txt --salida shorts/x/public/voz.wav --tiempos shorts/x/tiempos.json --perfil ninos --beats shorts/x/beats.json
 # presentadora animada (poses + cara con labios) y recortar hojas de sprites nuevas
-python3 scripts/generar_storyboard.py --guion g.txt --beats b.json --presentadora --intro "Título|Subtítulo" --rotulo "Profe Sakura|Tema" --cierre "¿Pregunta?|Pie" --salida sb.json
+python3 scripts/generar_storyboard.py --guion g.txt --beats b.json --presentadora --intro "Título|Subtítulo" --rotulo "Profe Sakura|Tema" --cierre "¿Pregunta?|Pie" --aula --look alegre --salida sb.json
 python3 scripts/recortar_hoja.py hoja.png --filas 5,5 --salida recortes/x
 # guardar el video terminado en un repo (privado) y subirlo
 python3 scripts/guardar_en_repo.py --carpeta shorts/x --repo ../mis-videos --push      # o lote.py … --guardar-en ../mis-videos --push

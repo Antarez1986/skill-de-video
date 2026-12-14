@@ -13,3 +13,15 @@ Capas para que el video se vea terminado, no «de borrador». Se usan en `capas`
 - **Automático:** `generar_storyboard.py … --intro "Título|Subtítulo" --rotulo "Profe Sakura|División · 4.º" --cierre "¿Y si fuera 20 ÷ 6?|¡Inténtalo en tu cuaderno!"`. `--cierre` alarga la cola del video (≈3 s) para que la tarjeta se lea después de la voz.
 - **Reglas:** el título dura 2–2,5 s y no se pone sobre una operación que aparezca en ese segundo; un solo gráfico grande a la vez; el cierre siempre con una pregunta que invite a **hacer algo** (resolver, dibujar, contar).
 - Rótulos y títulos usan la tipografía del juego (Lilita One) con borde oscuro: legible en celular.
+
+## Más capas (v2)
+| Capa | Para qué | Ejemplo |
+|---|---|---|
+| `aula` | fondo de aula ilustrado (pared, ventana, corcho, estante, piso de madera); `"estilo":"calido"` o `"frio"` | `{"tipo":"aula","estilo":"calido"}` (va primero) |
+| `globo` | globo de diálogo o de pensamiento, con cola que apunta al personaje | `{"tipo":"globo","texto":"¡Dividir es\\nrepartir!","x":.5,"y":.12,"cola":[.58,.5],"estilo":"habla","ini":.3}` (`"pensar"` = nubecitas) |
+| `marcador` | se **dibuja** un círculo, subrayado o flecha sobre lo importante | `{"tipo":"marcador","forma":"circulo","x":.3,"y":.28,"ancho":.3,"alto":.07,"color":"#ff4d6d","ini":.8}` |
+| `sello` | sello de acierto (`check`), error (`cruz`) o `estrella` | `{"tipo":"sello","simbolo":"check","x":.82,"y":.22,"tam":110,"ini":.8}` |
+
+- **Generador:** `--aula [calido|frio]` pone el aula en lugar del escenario ninja; `--look alegre|cine|limpio|suave` fija el color del canal (viñeta, grano, saturación, brillo). Usa **un look para todo el canal**.
+- **Uso didáctico:** `marcador` + la cifra que dice la voz en ese segundo; `sello check` al comprobar un resultado; `globo pensar` para plantear la pregunta antes de resolverla.
+- Las capas con `fin` salen con un fundido corto; sin `fin` se quedan hasta que termina la escena.
