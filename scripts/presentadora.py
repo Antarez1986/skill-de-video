@@ -10,7 +10,7 @@
 """
 import json, math, os, subprocess
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 from lib_referencias import RAIZ_SKILL
 
 _CAT = None
@@ -60,15 +60,30 @@ def nivel(R, t_abs):
 
 
 # ───────────────────────── dibujo ─────────────────────────
-def _pegar(R, L, im, cx, base_y, altura_px, rot=0.0, squash=1.0, pop=1.0, espejo=False, sombra=True, opac=1.0):
+_BORDES = {}; _RECORTES = {}
+
+
+def _con_borde(im, color):
+    """Imagen con borde tipo sticker, calculada UNA vez por imagen y color (el filtro es lento)."""
+    k = (id(im), color)
+    if k not in _BORDES:
+        g = max(3, int(im.height * .013)); al = im.getchannel('A').filter(ImageFilter.MaxFilter(2 * g + 1))
+        ob = Image.new('RGBA', im.size, color + (255,)); ob.putalpha(al.point(lambda v: min(255, v * 2))); ob.alpha_composite(im)
+        _BORDES[k] = (ob, im)          # guarda im para que su id no se reutilice
+    return _BORDES[k][0]
+
+
+def _pegar(R, L, im, cx, base_y, altura_px, rot=0.0, squash=1.0, pop=1.0, espejo=False, sombra=True, opac=1.0, contorno=True):
+    if contorno:
+        im = _con_borde(im, tuple(int(contorno.lstrip('#')[i:i + 2], 16) for i in (0, 2, 4)) if isinstance(contorno, str) else (255, 255, 255))
     h = max(2, int(altura_px * pop * squash)); w = max(2, int(im.width * h / im.height * pop / squash))
-    s = im.resize((w, h), Image.LANCZOS)
+    s = im.resize((w, h), Image.BILINEAR if h < im.height else Image.LANCZOS)
     if espejo: s = s.transpose(Image.FLIP_LEFT_RIGHT)
     if sombra:
         d = ImageDraw.Draw(L); d.ellipse((cx - w * .38, base_y - h * .025, cx + w * .38, base_y + h * .035), fill=(0, 0, 0, 80))
     if abs(rot) > .02:
         pad = int(max(w, h) * .3); tmp = Image.new('RGBA', (w + 2 * pad, h + pad), (0, 0, 0, 0)); tmp.paste(s, (pad, pad), s)
-        s = tmp.rotate(rot, center=(tmp.width / 2, tmp.height - 1), resample=Image.BICUBIC)
+        s = tmp.rotate(rot, center=(tmp.width / 2, tmp.height - 1), resample=Image.BILINEAR)
         L.paste(s, (int(cx - s.width / 2), int(base_y - s.height)), s)
     else:
         if opac < 1: s.putalpha(s.getchannel('A').point(lambda v: int(v * opac)))
@@ -95,7 +110,7 @@ def pose(R, L, c, t, dur):
     ent = c.get('entrada')                                   # "izquierda" | "derecha": entra deslizando
     if ent and t < .4: x += (-1 if ent == 'izquierda' else 1) * (1 - t / .4) ** 2 * .5
     y = _valor(c.get('y'), t, dur, .93) * R.H - amp * abs(math.sin(2 * math.pi * .42 * ta)) * .004 * R.H
-    _pegar(R, L, im, x * R.W, y, c.get('altura', .5) * R.H, rot, sq, pop, c.get('espejo', False), c.get('sombra', True))
+    _pegar(R, L, im, x * R.W, y, c.get('altura', .5) * R.H, rot, sq, pop, c.get('espejo', False), c.get('sombra', True), contorno=c.get('contorno', True))
 
 
 VISEMAS = {'cerrada': 'boca_cerrada_sonrisa', 'pequena': 'boca_o_pequena', 'media': 'habla_media_a', 'grande': 'habla_amplia_a'}
@@ -124,10 +139,11 @@ def cara(R, L, c, t, dur):
         else: ruta = _cara_ruta(pers, EMOCION.get(emo, 'boca_cerrada_sonrisa'))
         im = R.img(ruta)
     else:   # héroes sin hoja de caras: recorte del busto de una pose (la boca no se mueve, rebota al hablar)
-        full = R.img(elegir(pers, c.get('pose_base', 'explicar'), 0)); im = full.crop((0, 0, full.width, int(full.height * .55)))
+        full = R.img(elegir(pers, c.get('pose_base', 'explicar'), 0))
+        im = _RECORTES.setdefault(id(full), (full.crop((0, 0, full.width, int(full.height * .55))), full))[0]
     pop = 1 + .018 * nv; x = _valor(c.get('x'), t, dur, .5); y = _valor(c.get('y'), t, dur, .98)
     rot = c.get('balanceo', 1.0) * .8 * math.sin(2 * math.pi * .5 * ta)
-    _pegar(R, L, im, x * R.W, y * R.H, c.get('altura', .62) * R.H, rot, 1 + .01 * math.sin(2 * math.pi * 1.1 * ta), pop, c.get('espejo', False), c.get('sombra', False))
+    _pegar(R, L, im, x * R.W, y * R.H, c.get('altura', .62) * R.H, rot, 1 + .01 * math.sin(2 * math.pi * 1.1 * ta), pop, c.get('espejo', False), c.get('sombra', False), contorno=c.get('contorno', True))
 
 
 CAPAS = {'pose': pose, 'cara': cara}

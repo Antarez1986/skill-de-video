@@ -214,3 +214,5 @@ CAPAS = {'operacion': operacion, 'matriz': matriz, 'fraccion': fraccion, 'recta'
 
 from presentadora import CAPAS as _CAPAS_PRES, cargar_envolvente   # noqa: E402  (poses y caras con sincronización de labios)
 CAPAS.update(_CAPAS_PRES)
+from graficos import CAPAS as _CAPAS_GRAF   # noqa: E402  (título, rótulo, cierre, pizarra)
+CAPAS.update(_CAPAS_GRAF)

@@ -162,6 +162,9 @@ def main():
     ap.add_argument('--transiciones', default='divertidas', choices=['sobrias', 'amigables', 'divertidas'], help='sobrias: solo corte/flash/fundido; amigables: deslizar/cortina; divertidas: iris, persiana, pop…')
     ap.add_argument('--barra-progreso', action='store_true', help='barrita de avance arriba (útil en clases)')
     ap.add_argument('--presentadora', nargs='?', const='sakura', metavar='PERSONAJE', help='modo presentadora: poses con movimiento, primeros planos con sincronización de labios (sakura por defecto)')
+    ap.add_argument('--intro', metavar='"TITULO|SUBTITULO"', help='tarjeta de título animada sobre la primera escena (con logo del juego)')
+    ap.add_argument('--cierre', metavar='"PREGUNTA|PIE"', help='tarjeta de cierre con confeti sobre la última escena (alarga la cola del video)')
+    ap.add_argument('--rotulo', metavar='"NOMBRE|DETALLE"', help='rótulo de presentadora (tercio inferior) tras el título')
     ap.add_argument('--sin-mates', action='store_true', help='no añadir operación/matriz/fracción automáticas')
     ap.add_argument('--salida', default='storyboard.json'); ap.add_argument('--escena-objetivo', type=int, default=6, help='palabras por escena (≈ 2,6 palabras/s)')
     a = ap.parse_args()
@@ -288,6 +291,15 @@ def main():
     base = json.load(open(os.path.join(RAIZ, 'plantillas', 'historia-ejemplo.json'), encoding='utf-8'))
     sb = {k: base[k] for k in base if k != 'escenas'}
     sb['titulo'] = a.titulo or hist.get('tema') or sb.get('titulo', 'Short'); sb['escenas'] = resultado
+    if a.intro:
+        tt, _, st = a.intro.partition('|')
+        resultado[0]['capas'].append(dict(tipo='titulo', titulo=tt, subtitulo=st or None, logo='assets/logo-ninja-x/logo_completo.webp', ini=.1, fin=2.5))
+    if a.rotulo:
+        nn, _, dd = a.rotulo.partition('|')
+        resultado[0]['capas'].append(dict(tipo='rotulo', nombre=nn, detalle=dd or None, ini=2.8 if a.intro else .6, fin=5.8 if a.intro else 4.0, y=.56))
+    if a.cierre:
+        pq, _, pie = a.cierre.partition('|'); sb['cola'] = max(sb.get('cola', .9), 3.2)
+        resultado[-1]['capas'] = [c for c in resultado[-1]['capas'] if c['tipo'] not in ('tarjeta',)] + [dict(tipo='cierre', pregunta=pq, pie=pie or None, desde_fin=3.0, y=.34)]
     if a.barra_progreso: sb['barra_progreso'] = True
     if a.presentadora: sb['subtitulos'] = dict(sb.get('subtitulos', {}), y=.80)
     os.makedirs(os.path.dirname(os.path.abspath(a.salida)), exist_ok=True)
