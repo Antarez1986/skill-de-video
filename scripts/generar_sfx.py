@@ -133,7 +133,7 @@ CLIMAS = {  # notas MIDI de acordes en bucle, tempo (s por acorde)
 }
 
 
-def musica(clima='misterio', dur=40.0):
+def musica(clima='misterio', dur=40.0, bpm=None):
     acordes, paso = CLIMAS.get(clima, CLIMAS['misterio'])
     n = int(SR * dur); t = np.arange(n) / SR; out = np.zeros(n)
     i = 0; k = 0
@@ -149,7 +149,19 @@ def musica(clima='misterio', dur=40.0):
         out[i:i + m] += seg * a
         i += m; k += 1
     lfo = 0.85 + 0.15 * np.sin(2 * np.pi * t / 7)
-    return norm(out * lfo, 0.5)
+    out = norm(out * lfo, 0.5)
+    if bpm:   # pulso rítmico: bombo en cada tiempo y hi-hat a contratiempo (la cuadrícula queda en beats.json)
+        paso = 60.0 / bpm; perc = np.zeros(n, np.float32)
+        kick = (np.sin(2 * np.pi * np.cumsum(120 * np.exp(-np.arange(int(.22 * SR)) / SR * 22) + 45) / SR) * np.exp(-np.arange(int(.22 * SR)) / SR * 14)).astype(np.float32)
+        hat = (lp_fast(rng.standard_normal(int(.05 * SR)), 9000) * np.exp(-np.arange(int(.05 * SR)) / SR * 70)).astype(np.float32)
+        k = 0
+        while k * paso < dur:
+            i = int(k * paso * SR); perc[i:i + len(kick)] += kick[:max(0, n - i)][:len(kick)] * (.55 if k % 4 == 0 else .38)
+            j = int((k + .5) * paso * SR)
+            if j < n: perc[j:j + len(hat)] += hat[:max(0, n - j)][:len(hat)] * .18
+            k += 1
+        out = norm(out * .75 + perc[:n], 0.5)
+    return out
 
 
 def guardar(x, ruta):
@@ -165,6 +177,7 @@ if __name__ == '__main__':
     ap.add_argument('--uno', choices=sorted(SFX))
     ap.add_argument('--musica', choices=sorted(CLIMAS))
     ap.add_argument('--dur', type=float, default=40)
+    ap.add_argument('--bpm', type=float, help='añade pulso rítmico (bombo + hi-hat) y escribe <archivo>.beats.json')
     ap.add_argument('--salida', default='public/sfx')
     a = ap.parse_args()
     if a.todos:
@@ -173,5 +186,9 @@ if __name__ == '__main__':
     if a.uno:
         guardar(SFX[a.uno](), os.path.join(a.salida, a.uno + '.wav')); print('✔', a.uno)
     if a.musica:
-        guardar(musica(a.musica, a.dur), a.salida if a.salida.endswith('.wav') else os.path.join(a.salida, f'musica_{a.musica}.wav'))
+        ruta_m = a.salida if a.salida.endswith('.wav') else os.path.join(a.salida, f'musica_{a.musica}.wav')
+        guardar(musica(a.musica, a.dur, a.bpm), ruta_m)
+        if a.bpm:
+            import json
+            json.dump({'bpm': a.bpm, 'beats': [round(k * 60.0 / a.bpm, 3) for k in range(int(a.dur * a.bpm / 60) + 1)]}, open(ruta_m[:-4] + '.beats.json', 'w'))
         print('✔ música', a.musica)

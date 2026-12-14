@@ -26,6 +26,8 @@ def main():
     ap.add_argument('--motor-voz', default='edge'); ap.add_argument('--perfil', default='ninos'); ap.add_argument('--voz')
     ap.add_argument('--borrador', action='store_true', help='render rápido 540x960 (revisar antes del final)')
     ap.add_argument('--guardar-en', metavar='REPO', help='tras renderizar, guarda cada video en <REPO>/videos/<slug>/ (commit)'); ap.add_argument('--push', action='store_true')
+    ap.add_argument('--sin-pulir', action='store_true', help='no aplicar el autopulido profesional (autopulir.py)'); ap.add_argument('--color', default='cine'); ap.add_argument('--subtitulos', default='caja')
+    ap.add_argument('--procesos', default='1', help='render en paralelo: N o «auto»'); ap.add_argument('--pack', action='store_true', help='tras renderizar, crea entrega/ (subtítulos .srt, portada, miniatura, formatos)')
     ap.add_argument('--sin-render', action='store_true'); ap.add_argument('--transiciones', default='divertidas'); ap.add_argument('--barra-progreso', action='store_true')
     a = ap.parse_args()
     temas = json.load(open(a.temas, encoding='utf-8'))
@@ -33,7 +35,7 @@ def main():
     for t in temas:
         slug = t.get('slug') or re.sub(r'[^a-z0-9]+', '-', t['tema'].lower()).strip('-')
         if a.solo and a.solo != slug: continue
-        d = os.path.join(a.salida, slug); os.makedirs(os.path.join(d, 'public', 'sfx'), exist_ok=True); os.makedirs(os.path.join(d, 'salida'), exist_ok=True)
+        d = os.path.abspath(os.path.join(a.salida, slug)); os.makedirs(os.path.join(d, 'public', 'sfx'), exist_ok=True); os.makedirs(os.path.join(d, 'salida'), exist_ok=True)
         print(f'\n▶ {slug}')
         try:
             args = ['--tema', t['tema'], '--arco', t.get('arco', 'mision_aprendiz'), '--escenario', t.get('escenario', 'noche'), '--lugar', t.get('lugar', ''),
@@ -54,13 +56,20 @@ def main():
                   '--escenario', t.get('escenario', 'noche'), '--transiciones', a.transiciones, '--salida', sb]
             if a.barra_progreso: gs.append('--barra-progreso')
             print('  ' + correr(*gs).splitlines()[0])
+            if not a.sin_pulir:
+                ap_ = correr(os.path.join(AQUI, 'autopulir.py'), '--storyboard', sb, '--tiempos', os.path.join(d, 'tiempos.json'), '--color', a.color, '--subtitulos', a.subtitulos, '--salida', sb)
+                print('  ✨ autopulido:', next((x for x in ap_.splitlines() if x.startswith('## ')), '').replace('## ', ''))
             sfx = os.path.join(d, 'public', 'sfx')
             if not os.listdir(sfx): correr(os.path.join(AQUI, 'generar_sfx.py'), '--salida', sfx)
             if not a.sin_render:
                 rs = [os.path.join(AQUI, 'render_short.py'), '--storyboard', sb, '--voz', os.path.join(d, 'public', 'voz.wav'), '--tiempos', os.path.join(d, 'tiempos.json'),
                       '--salida', os.path.join(d, 'salida', 'borrador.mp4' if a.borrador else 'video.mp4')]
                 if a.borrador: rs.append('--borrador')
-                correr(*rs, cwd=d); print('  ✔ video:', rs[-1] if not a.borrador else rs[-2])
+                if str(a.procesos) != '1': rs += ['--procesos', str(a.procesos)]
+                correr(*rs, cwd=d); print('  ✔ video:', rs[rs.index('--salida') + 1])
+                if a.pack and not a.borrador:
+                    correr(os.path.join(AQUI, 'exportar_pack.py'), '--video', rs[rs.index('--salida') + 1], '--tiempos', os.path.join(d, 'tiempos.json'), '--salida', os.path.join(d, 'entrega'), '--titulo', t.get('tema', slug), '--formatos', '1x1,16x9')
+                    print('  ✔ pack de entrega en', os.path.join(d, 'entrega'))
                 if a.guardar_en: print('  ' + correr(os.path.join(AQUI, 'guardar_en_repo.py'), '--carpeta', d, '--repo', a.guardar_en, '--slug', slug, '--incluir-borrador' if a.borrador else '--incluir-borrador').splitlines()[0])
             ok.append(slug)
         except Exception as ex:

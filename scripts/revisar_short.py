@@ -59,6 +59,18 @@ def main():
     if cong: avisos.append('Imagen congelada ≥1.2 s desde: ' + ', '.join(f'{float(x):.1f}s' for x in cong) + ' → añade cámara/animación')
     else: ok.append('Sin tramos congelados')
 
+    # 2b) ritmo visual: cortes, zonas sin movimiento
+    try:
+        import analisis_visual as AV
+        rv = AV.analizar(a.video)
+        if rv:
+            AV.grafica(rv, os.path.join(a.salida, 'ritmo.png'))
+            (ok if 14 <= rv['planos_por_min'] <= 50 else avisos).append(f"Pulso de montaje: {len(rv['cortes'])} cambios bruscos (cortes, golpes de cámara, flashes) = {rv['planos_por_min']:.0f}/min; ideal 14-50 en un short narrado")
+            if rv['zonas_muertas']: avisos.append('Zonas con poco movimiento (≥1,8 s): ' + ', '.join(f'{x:.1f}-{y:.1f}s' for x, y in rv['zonas_muertas']) + ' → añade cámara, entrada animada o cambia de plano')
+            else: ok.append('Sin zonas muertas: siempre pasa algo en pantalla')
+    except Exception as ex:
+        avisos.append(f'No pude analizar el ritmo visual ({type(ex).__name__})')
+
     # 3) guion
     if a.guion and os.path.exists(a.guion):
         t = open(a.guion, encoding='utf-8').read().strip(); pal = t.split()
@@ -124,6 +136,7 @@ def main():
     # informe
     L = ['# Informe de revisión', '', f'Video: `{a.video}` · {dur:.1f} s', '']
     L += [f'- ✅ {x}' for x in ok] + [f'- ⚠ {x}' for x in avisos] + [f'- ❌ {x}' for x in errores]
+    L += ['', '## Ritmo visual', 'Gráfica: `' + os.path.join(a.salida, 'ritmo.png') + '` (amarillo = movimiento, verde = cortes, rojo = zonas muertas).']
     L += ['', '## Revisión visual (obligatoria)', 'Abre estas hojas y comprueba: personajes con los pies en el suelo, nada cortado, subtítulos legibles y dentro de la zona segura, '
           'sin objetos tapando la cara, cambios de plano con sentido, ningún fondo repetido seguido.', ''] + [f'- `{h}`' for h in hojas]
     open(os.path.join(a.salida, 'informe.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
