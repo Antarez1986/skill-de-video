@@ -17,6 +17,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from lib_referencias import resolver, leer_manifest, RAIZ_SKILL, normalizar
 from capas_mates import CAPAS as CAPAS_MATES
 from transiciones import TIPOS as TRANS_EXTRA, aplicar as TRANS_EXTRA_FN
+from efectos_video import aplicar as aplicar_efectos, PRESETS_NUEVOS
 from edicion_pro import CAPAS as CAPAS_PRO, anim_capa, subtitulos_pro, look_pro, componer
 
 FUENTE = os.path.join(RAIZ_SKILL, 'fuentes', 'LilitaOne-Regular.ttf')
@@ -91,6 +92,7 @@ PRESETS_CAMARA = {  # "camara": {"preset": "empuje"} → se pueden sobreescribir
     'suspenso':   {'zoom': [1.0, 1.12], 'mano': .0025, 'profundidad': .6},
     'impacto':    {'zoom': [1.12, 1.0], 'aberracion': 10, 'motion_blur': .5},
 }
+PRESETS_CAMARA.update(PRESETS_NUEVOS)   # paneos, grúa, holandés, planos clásicos (efectos_video.py)
 
 
 def foco_en(spec, t, dur):
@@ -796,6 +798,7 @@ class Render:
             elif tipo in TRANS_EXTRA:   # cortina, deslizar, subir, iris, persiana, pixelar, pop (transiciones.py)
                 prev, _, _ = self.escena(i - 1, min(t, self.sb['escenas'][i - 1]['_fin'] - 1e-3))
                 im = TRANS_EXTRA_FN(tipo, prev, im, u, tuple(int(tr.get('color', '#ffe14a').lstrip('#')[k:k + 2], 16) for k in (0, 2, 4)))
+        if e.get('efectos'): im = aplicar_efectos(self, im, e['efectos'], t - e['_ini'], e['_fin'] - e['_ini'])
         lk = {**self.sb.get('look', {}), **e.get('look', {})}
         ab = max(ab, lk.get('aberracion', 0.0))
         if ab: im = self.aberracion(im, ab)

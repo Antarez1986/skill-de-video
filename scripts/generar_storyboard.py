@@ -95,6 +95,7 @@ def elegir_plano(beat, previos, per, rnd, tiene_objeto, tiene_antag):
 
 LOOKS = {'alegre': dict(vineta=.18, grano=.01, brillo_bloom=.28, saturacion=1.22), 'cine': dict(vineta=.5, grano=.04, brillo_bloom=.15, saturacion=.96),
          'limpio': dict(vineta=.08, grano=0.0, brillo_bloom=.1, saturacion=1.08), 'suave': dict(vineta=.25, grano=.02, brillo_bloom=.4, saturacion=1.05)}
+TOMAS = {'gancho': ['revelacion', 'empuje'], 'giro': ['impacto', 'reaccion'], 'remate': ['retirada', 'grua'], 'default': ['empuje', 'deriva', 'paneo_der', 'paneo_izq', 'grua', 'seguimiento']}
 INTENTOS = [('pregunta', r'¿|\bpregunt'), ('celebrar', r'¡|cuadra|lo lograste|felicidades'), ('idea', r'\bidea\b|truco|descubr|\bentonces\b|\bregla\b'),
             ('confusión', r'\bpero\b|sobr|problema|error|difícil|enred'), ('sorpresa', r'sorpr|nadie|secreto|increíble'),
             ('pizarra', r'comprobar|multiplica|\bsuma|resta|\bpor\b|dividendo|divisor|cociente|residuo'), ('aprobar', r'\bbien\b|correcto|perfecto|excelente')]
@@ -169,6 +170,8 @@ def main():
     ap.add_argument('--rotulo', metavar='"NOMBRE|DETALLE"', help='rótulo de presentadora (tercio inferior) tras el título')
     ap.add_argument('--aula', nargs='?', const='calido', choices=['calido', 'frio'], help='fondo de aula ilustrado en vez del escenario ninja')
     ap.add_argument('--look', choices=['alegre', 'cine', 'limpio', 'suave'], help='etiqueta de color del canal (viñeta, grano, saturación, brillo)')
+    ap.add_argument('--camara', choices=['auto', 'estatica'], default='estatica', help='auto: tomas de cámara variadas por momento de la historia (empuje, paneo, grúa, revelación…)')
+    ap.add_argument('--efectos', choices=['auto', 'ninguno'], default='ninguno', help='auto: onda/líneas de velocidad en el giro, glitch en el error, destello en el cierre')
     ap.add_argument('--sin-mates', action='store_true', help='no añadir operación/matriz/fracción automáticas')
     ap.add_argument('--salida', default='storyboard.json'); ap.add_argument('--escena-objetivo', type=int, default=6, help='palabras por escena (≈ 2,6 palabras/s)')
     a = ap.parse_args()
@@ -198,7 +201,7 @@ def main():
     escenas = cortar_escenas(fs, bs, a.escena_objetivo)
     beat_por_id = {b['id']: b for b in arco['beats']}
     rnd = random.Random(a.semilla)
-    avisos = []; previos = []; usadas_pal = set(); resultado = []; plan = []; ult_modo = None
+    avisos = []; previos = []; usadas_pal = set(); resultado = []; plan = []; ult_modo = None; tomas_prev = None
     vil = resolver('assets/characters/villain/portrait.png') if antag == 'mago_del_caos' else None
 
     for i, e in enumerate(escenas):
@@ -266,6 +269,11 @@ def main():
         if pres_cam: cam = pres_cam
         elif mm or fr_m: cam = {'zoom': [1.0, 1.03], 'foco': [.5, .5]}   # las capas de mates no deben desplazarse con un zoom fuerte
         if b['energia'] == 'alta': cam['shake'] = max(cam.get('shake', 0), .006)
+        if a.camara == 'auto' and not (mm or fr_m):
+            pool = [x for x in TOMAS.get(b['id'], TOMAS['default']) if x != tomas_prev] or TOMAS['default']
+            tomas_prev = pool[(i + len(previos)) % len(pool)]; cam = {'preset': tomas_prev}
+            if 'cara' in str(pres_cam) or (pres_cam and pres_cam.get('foco') == [.5, .5]): cam = {'preset': 'latido' if b['id'] != 'giro' else 'empuje'}
+        elif a.camara == 'auto': tomas_prev = None
         escena = dict(texto=t, dur=round(max(1.8, e['n'] / 2.6), 2), cielo=cielo, capas=capas, camara=cam)
         # primer escena de un momento: transición y sonido; giro: golpe
         primera_del_beat = i == 0 or escenas[i - 1]['beat'] != e['beat']
@@ -283,6 +291,12 @@ def main():
             if b['energia'] == 'alta': cam.setdefault('motion_blur', .3)      # golpes y giros con estela
             else: cam.setdefault('mano', .002)                                # leve respiración de cámara en calma
             if b['id'] in ('intento', 'prueba', 'leyenda'): cam.setdefault('profundidad', .35)   # fondo y primer plano ligeramente fuera de foco
+        if a.efectos == 'auto':
+            efs = []
+            if b['id'] == 'giro' and primera_del_beat: efs = [dict(tipo='onda', ini=.1, fin=.9, x=.5, y=.45), dict(tipo='lineas_velocidad', ini=0, fin=.45, fuerza=.8)]
+            elif intento(t, i) == 'confusión' and primera_del_beat: efs = [dict(tipo='glitch', ini=.1, fin=.5, fuerza=.7)]
+            elif i == len(escenas) - 1: efs = [dict(tipo='destello', ini=.3, fin=1.6, x=.8, y=.18)]
+            if efs: escena['efectos'] = efs
         resultado.append(escena)
         plan.append((i + 1, e['beat'], pid, p['tamano'], round(e['n'] / 2.6, 1), t))
 

@@ -46,3 +46,4 @@ Primera versión: 5 pasos, renderizador, sonidos propios, revisión y banco de a
 ## Multiplataforma
 - AGENTS.md, GEMINI.md, CLAUDE.md, agents/openai.yaml, gemini-extension.json; servidor MCP (8 herramientas, probado por stdio); empaquetar_skill.py (completa/ligera); descargar_arte.py; guía 24.
 - Capa `clip` (recuadro o fondo con .mp4/.webm/.mov), `preparar_clip.py`, guía 25.
+- Tomas de cámara nuevas (paneos, tilt, grúa, holandés, reacción, seguimiento, planos clásicos) y 12 efectos de video (efectos_video.py); --camara auto / --efectos auto; guía 26.
