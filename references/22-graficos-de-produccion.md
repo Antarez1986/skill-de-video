@@ -25,3 +25,5 @@ Capas para que el video se vea terminado, no «de borrador». Se usan en `capas`
 - **Generador:** `--aula [calido|frio]` pone el aula en lugar del escenario ninja; `--look alegre|cine|limpio|suave` fija el color del canal (viñeta, grano, saturación, brillo). Usa **un look para todo el canal**.
 - **Uso didáctico:** `marcador` + la cifra que dice la voz en ese segundo; `sello check` al comprobar un resultado; `globo pensar` para plantear la pregunta antes de resolverla.
 - Las capas con `fin` salen con un fundido corto; sin `fin` se quedan hasta que termina la escena.
+
+- **`clip`** (video dentro del video): ver `references/25-clips-de-video.md`.

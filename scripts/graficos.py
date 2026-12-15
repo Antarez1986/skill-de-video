@@ -7,7 +7,7 @@
   cierre   {"tipo":"cierre","pregunta":"¿Y si fuera 7 × 6?","pie":"Sigue practicando","ini":0,"confeti":true}
   pizarra  {"tipo":"pizarra","lineas":["17 ÷ 5 = 3","sobran 2"],"x":.5,"y":.30,"ancho":.84,"alto":.26,"ini":.3,"cps":14,"colores":["#ffffff","#ffe14a"]}
 """
-import math, random
+import math, os, random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -247,4 +247,63 @@ def aula(R, L, c, t, dur):
     L.paste(_AULA[k], (0, 0))
 
 
-CAPAS = {'titulo': titulo, 'rotulo': rotulo, 'cierre': cierre, 'pizarra': pizarra, 'globo': globo, 'marcador': marcador, 'sello': sello, 'aula': aula}
+# ───────────────────────── clip de video ─────────────────────────
+import hashlib, glob, subprocess, tempfile
+_CLIPS = {}
+
+
+def _ruta_clip(r):
+    for c in (r, os.path.join(os.getcwd(), r), os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', r)):
+        if os.path.exists(c): return os.path.abspath(c)
+    raise FileNotFoundError(f'No encuentro el clip: {r} (ponlo en public/clips/ del proyecto)')
+
+
+def _frames_clip(ruta, ancho_px, fps, alfa):
+    k = (ruta, ancho_px, fps, alfa)
+    if k in _CLIPS: return _CLIPS[k]
+    h = hashlib.md5(f'{ruta}|{os.path.getmtime(ruta)}|{ancho_px}|{fps}|{alfa}'.encode()).hexdigest()[:12]
+    d = os.path.join(tempfile.gettempdir(), 'estudio_clips', h); ext = 'png' if alfa else 'jpg'
+    if not glob.glob(os.path.join(d, f'*.{ext}')):
+        os.makedirs(d, exist_ok=True)
+        cmd = ['ffmpeg', '-v', 'error', '-i', ruta, '-vf', f'fps={fps},scale={ancho_px}:-2', '-an'] + (['-c:v', 'png'] if alfa else ['-q:v', '3']) + [os.path.join(d, f'%05d.{ext}')]
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        if r.returncode: raise RuntimeError('ffmpeg no pudo leer el clip: ' + r.stderr[-300:])
+    fr = sorted(glob.glob(os.path.join(d, f'*.{ext}'))); _CLIPS[k] = fr; return fr
+
+
+_ULT = {}
+
+
+def clip(R, L, c, t, dur):
+    """Inserta un clip .mp4/.webm/.mov (Veo, Sora, grabación de pantalla, tuyo). ajuste: 'caber' (recuadro) o 'cubrir' (pantalla completa)."""
+    ini = c.get('ini', 0.0); fin = c.get('fin')
+    if t < ini or (fin is not None and t > fin + .3): return
+    W, H = R.W, R.H; cubrir = c.get('ajuste', 'caber') == 'cubrir'
+    ancho_px = int(W if cubrir else c.get('ancho', .8) * W); FPS = c.get('fps', 15)
+    fr = _frames_clip(_ruta_clip(c['ruta']), ancho_px, FPS, bool(c.get('alfa')))
+    if not fr: return
+    rec = c.get('recorte', [0, None]); tl = (t - ini) * c.get('velocidad', 1.0) + rec[0]
+    n = len(fr); fin_n = int((rec[1] * FPS)) if rec[1] else n; i0 = int(rec[0] * FPS); i = int(tl * FPS)
+    if c.get('bucle', True): i = i0 + (i - i0) % max(1, fin_n - i0)
+    i = max(0, min(i, min(n, fin_n) - 1))
+    im = _ULT.get(fr[i]) or Image.open(fr[i]).convert('RGBA')
+    if len(_ULT) > 24: _ULT.clear()
+    _ULT[fr[i]] = im
+    a = min(1.0, (t - ini) / .25) if not (fin is not None and t > fin) else max(0, 1 - (t - fin) / .3)
+    if cubrir:
+        k = max(W / im.width, H / im.height); im = im.resize((int(im.width * k) + 1, int(im.height * k) + 1), Image.BILINEAR)
+        im = im.crop(((im.width - W) // 2, (im.height - H) // 2, (im.width - W) // 2 + W, (im.height - H) // 2 + H)); px, py = 0, 0
+    else:
+        k = _salto((t - ini) / .35) if c.get('entrada', True) else 1.0; w2 = max(2, int(im.width * k)); h2 = max(2, int(im.height * k)); im = im.resize((w2, h2), Image.BILINEAR)
+        px = int(c.get('x', .5) * W - w2 / 2); py = int(c.get('y', .4) * H - h2 / 2)
+        rad = int(c.get('radio', 36) * R.s)
+        if rad and not c.get('alfa'):
+            m = Image.new('L', im.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, im.width - 1, im.height - 1), radius=rad, fill=255); im.putalpha(m)
+        if c.get('marco', True):
+            d = ImageDraw.Draw(L); d.rounded_rectangle((px - 10, py - 10, px + w2 + 10, py + h2 + 10), radius=rad + 8, fill=(255, 255, 255, int(255 * a)), outline=OSCURO + (int(255 * a),), width=max(3, int(5 * R.s)))
+            d.rounded_rectangle((px + 8, py + 14, px + w2 + 8, py + h2 + 14), radius=rad, fill=(0, 0, 0, int(80 * a)))
+    if a < 1: im.putalpha(im.getchannel('A').point(lambda v: int(v * a)))
+    L.paste(im, (px, py), im)
+
+
+CAPAS = {'clip': clip, 'titulo': titulo, 'rotulo': rotulo, 'cierre': cierre, 'pizarra': pizarra, 'globo': globo, 'marcador': marcador, 'sello': sello, 'aula': aula}
