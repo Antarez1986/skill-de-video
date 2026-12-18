@@ -190,6 +190,96 @@
    "assets/environment/props/structures/cave_torch_d.png",
    0.25,
    0.8
+  ],
+  "regla": [
+   "assets/props_didacticos/regla.webp",
+   0.42,
+   0.8
+  ],
+  "lápiz": [
+   "assets/props_didacticos/lapiz.webp",
+   0.42,
+   0.8
+  ],
+  "borrador": [
+   "assets/props_didacticos/borrador.webp",
+   0.42,
+   0.8
+  ],
+  "cuaderno": [
+   "assets/props_didacticos/cuaderno.webp",
+   0.42,
+   0.8
+  ],
+  "calculadora": [
+   "assets/props_didacticos/calculadora.webp",
+   0.42,
+   0.8
+  ],
+  "reloj": [
+   "assets/props_didacticos/reloj.webp",
+   0.42,
+   0.8
+  ],
+  "bombilla": [
+   "assets/props_didacticos/bombilla.webp",
+   0.42,
+   0.8
+  ],
+  "cohete": [
+   "assets/props_didacticos/cohete.webp",
+   0.42,
+   0.8
+  ],
+  "trofeo": [
+   "assets/props_didacticos/trofeo.webp",
+   0.42,
+   0.8
+  ],
+  "medalla": [
+   "assets/props_didacticos/medalla.webp",
+   0.42,
+   0.8
+  ],
+  "libro": [
+   "assets/props_didacticos/libro.webp",
+   0.42,
+   0.8
+  ],
+  "portátil": [
+   "assets/props_didacticos/laptop.webp",
+   0.42,
+   0.8
+  ],
+  "computador": [
+   "assets/props_didacticos/monitor_pc.webp",
+   0.42,
+   0.8
+  ],
+  "mouse": [
+   "assets/props_didacticos/mouse.webp",
+   0.42,
+   0.8
+  ],
+  "candado": [
+   "assets/props_didacticos/candado.webp",
+   0.42,
+   0.8
+  ],
+  "wifi": [
+   "assets/props_didacticos/wifi.webp",
+   0.42,
+   0.8
+  ],
+  "manzana": [
+   "assets/props_didacticos/manzana.webp",
+   0.42,
+   0.8
+  ],
+  "pizza": [
+   "assets/props_didacticos/pizza.webp",
+   0.42,
+   0.8
   ]
  }
 }

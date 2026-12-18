@@ -778,6 +778,14 @@ class Render:
         return im
 
     # ----- fotograma final con transiciones -----
+    def guias(self, im):
+        """Guías de revisión (NO para el video final): zonas seguras de Shorts/Reels/TikTok y regla de tercios."""
+        W, H = self.W, self.H; ov = Image.new('RGBA', im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
+        d.rectangle((0, 0, W, int(H * .10)), fill=(255, 0, 60, 70)); d.rectangle((0, int(H * .80), W, H), fill=(255, 0, 60, 70)); d.rectangle((0, 0, int(W * .06), H), fill=(255, 0, 60, 45)); d.rectangle((int(W * .94), 0, W, H), fill=(255, 0, 60, 45))
+        for k in (1, 2): d.line([(W * k / 3, 0), (W * k / 3, H)], fill=(255, 255, 255, 110), width=2); d.line([(0, H * k / 3), (W, H * k / 3)], fill=(255, 255, 255, 110), width=2)
+        d.line([(W / 2, 0), (W / 2, H)], fill=(0, 255, 200, 90), width=1); d.text((10, int(H * .102)), 'zona segura (títulos/subtítulos/caras dentro)', fill=(255, 255, 255, 220))
+        o = im.convert('RGBA'); o.alpha_composite(ov); return o.convert('RGB')
+
     def fotograma(self, t):
         i = self.escena_en(t); e = self.sb['escenas'][i]
         im, _, ab = self.escena(i, t)
@@ -804,6 +812,7 @@ class Render:
         if ab: im = self.aberracion(im, ab)
         im = self.look(im, e, t)
         im = self.subtitulos(im, t)
+        if self.sb.get('guias'): im = self.guias(im)
         bp = self.sb.get('barra_progreso')
         if bp:   # barrita de avance arriba (ayuda a los niños a ver cuánto falta)
             d = ImageDraw.Draw(im); h = max(6, int(self.H * .007)); y = int(self.H * (bp.get('y', .045) if isinstance(bp, dict) else .045))
@@ -876,7 +885,7 @@ def mezclar_audio(sb, R, voz, salida_wav):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--storyboard', required=True)
-    ap.add_argument('--voz'); ap.add_argument('--tiempos')
+    ap.add_argument('--voz'); ap.add_argument('--tiempos'); ap.add_argument('--guias', action='store_true', help='dibuja zonas seguras y tercios (solo para revisar)')
     ap.add_argument('--salida', default='salida/short.mp4')
     ap.add_argument('--borrador', action='store_true')
     ap.add_argument('--solo-fotograma', type=float)
@@ -890,6 +899,7 @@ def main():
     W0, H0 = sb.get('ancho', 1080), sb.get('alto', 1920)
     esc = 0.5 if a.borrador else 1.0
     W, H = int(W0 * esc) // 2 * 2, int(H0 * esc) // 2 * 2
+    if a.guias: sb['guias'] = True
     R = Render(sb, W, H, tiempos, a.borrador)
     fps = 24 if a.borrador else sb.get('fps', 30); R.fps = fps
     R.img = img; R.env = None

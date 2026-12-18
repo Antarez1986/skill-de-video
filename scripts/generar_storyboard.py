@@ -162,7 +162,7 @@ def main():
     ap.add_argument('--guion', required=True); ap.add_argument('--historia'); ap.add_argument('--beats')
     ap.add_argument('--arco'); ap.add_argument('--escenario'); ap.add_argument('--protagonista'); ap.add_argument('--antagonista')
     ap.add_argument('--titulo'); ap.add_argument('--semilla', type=int, default=7)
-    ap.add_argument('--transiciones', default='divertidas', choices=['sobrias', 'amigables', 'divertidas'], help='sobrias: solo corte/flash/fundido; amigables: deslizar/cortina; divertidas: iris, persiana, pop…')
+    ap.add_argument('--transiciones', default='divertidas', choices=['sobrias', 'amigables', 'divertidas', 'cine'], help='sobrias: solo corte/flash/fundido; amigables: deslizar/cortina; divertidas: iris, persiana, pop…')
     ap.add_argument('--barra-progreso', action='store_true', help='barrita de avance arriba (útil en clases)')
     ap.add_argument('--presentadora', nargs='?', const='sakura', metavar='PERSONAJE', help='modo presentadora: poses con movimiento, primeros planos con sincronización de labios (sakura por defecto)')
     ap.add_argument('--intro', metavar='"TITULO|SUBTITULO"', help='tarjeta de título animada sobre la primera escena (con logo del juego)')
@@ -280,7 +280,7 @@ def main():
         if i > 0:
             if primera_del_beat:
                 tr = b['transicion']
-                if tr == 'corte' and a.transiciones != 'sobrias': tr = rnd.choice(('cortina', 'deslizar', 'iris', 'persiana', 'pop') if a.transiciones == 'divertidas' else ('deslizar', 'cortina'))
+                if tr == 'corte' and a.transiciones != 'sobrias': tr = rnd.choice(('cortina', 'deslizar', 'iris', 'persiana', 'pop') if a.transiciones == 'divertidas' else ('cruce_zoom', 'luz', 'diagonal', 'tinta', 'reloj', 'estrellas') if a.transiciones == 'cine' else ('deslizar', 'cortina'))
             else: tr = 'latigazo' if b['energia'] == 'alta' and i % 2 == 0 else 'corte'
             dur_t = {'corte': 0.0, 'latigazo': .18, 'flash': .2, 'fundido': .45}.get(tr, .42)
             escena['transicion'] = dict(tipo=tr, dur=dur_t, sfx=tr in ('latigazo', 'flash', 'cortina', 'deslizar', 'iris', 'persiana', 'pop'))

@@ -216,35 +216,170 @@ def sello(R, L, c, t, dur):
 _AULA = {}
 
 
+def _grad(d, w, h, c0, c1, y0=0, y1=None):
+    y1 = h if y1 is None else y1
+    for y in range(y0, y1): g = (y - y0) / max(1, y1 - y0); d.line([(0, y), (w, y)], fill=tuple(int(c0[i] + (c1[i] - c0[i]) * g) for i in range(3)))
+
+
+def _libros(d, x0, x1, base, alto, cols, seed=1):
+    rng = random.Random(seed); x = x0
+    while x < x1 - 8:
+        bw = rng.randint(10, 20); bh = int(alto * rng.uniform(.62, .98)); c = cols[rng.randrange(len(cols))]
+        d.rectangle((x, base - bh, x + bw, base), fill=c, outline=(60, 34, 20)); d.line([(x + 3, base - bh + 6), (x + 3, base - 6)], fill=(255, 255, 255), width=1); x += bw + 1
+
+
+def _fondo_aula(w, h, estilo):
+    im = Image.new('RGBA', (w, h)); d = ImageDraw.Draw(im); cols = [(255, 120, 140), (255, 214, 90), (120, 200, 255), (150, 230, 160), (200, 160, 255), (255, 160, 90)]
+    if estilo in ('calido', 'frio'): return None
+    if estilo == 'sala_pc':
+        _grad(d, w, h, (205, 222, 240), (178, 198, 222), 0, int(h * .66)); d.rectangle((0, int(h * .66), w, h), fill=(120, 126, 142))
+        for x in range(0, w, int(w * .12)): d.line([(x, int(h * .66)), (x - int(w * .1), h)], fill=(104, 110, 126), width=2)
+        for i in range(3): d.rounded_rectangle((int(w * (.08 + i * .30)), int(h * .06), int(w * (.30 + i * .30)), int(h * .09)), radius=6, fill=(255, 255, 240))
+        d.rectangle((int(w * .06), int(h * .16), int(w * .40), int(h * .40)), fill=(30, 60, 90), outline=(240, 240, 245), width=5)
+        for r in range(7):
+            for c in range(16): d.text((int(w * .075) + c * 11, int(h * .18) + r * 15), random.Random(r * 16 + c).choice('01'), fill=(110, 255, 160))
+        for k in range(3):
+            x0 = int(w * (.05 + k * .31)); d.rectangle((x0, int(h * .56), x0 + int(w * .28), int(h * .60)), fill=(150, 112, 70), outline=(90, 62, 36), width=3)
+            d.rectangle((x0 + 6, int(h * .60), x0 + 14, int(h * .68)), fill=(90, 62, 36)); d.rectangle((x0 + int(w * .28) - 14, int(h * .60), x0 + int(w * .28) - 6, int(h * .68)), fill=(90, 62, 36))
+            for m in range(2):
+                mx = x0 + 10 + m * int(w * .135); d.rounded_rectangle((mx, int(h * .43), mx + int(w * .12), int(h * .555)), radius=6, fill=(60, 66, 90), outline=(30, 34, 50), width=3)
+                d.rectangle((mx + 5, int(h * .445), mx + int(w * .12) - 5, int(h * .535)), fill=[(110, 210, 255), (130, 230, 180), (255, 214, 120)][(k + m) % 3])
+        return im
+    if estilo == 'biblioteca':
+        _grad(d, w, h, (120, 84, 56), (96, 64, 42), 0, int(h * .68)); d.rectangle((0, int(h * .68), w, h), fill=(150, 98, 60))
+        for x in range(0, w, int(w * .09)): d.line([(x, int(h * .68)), (x - int(w * .08), h)], fill=(124, 78, 46), width=2)
+        for bx in (int(w * .03), int(w * .52)):
+            d.rectangle((bx, int(h * .08), bx + int(w * .45), int(h * .66)), fill=(86, 54, 32), outline=(58, 34, 20), width=5)
+            for r in range(4):
+                base = int(h * (.20 + r * .14)); _libros(d, bx + 8, bx + int(w * .45) - 8, base, int(h * .11), cols, seed=r + bx); d.rectangle((bx + 4, base, bx + int(w * .45) - 4, base + 7), fill=(120, 80, 48))
+        d.ellipse((int(w * .24), int(h * .78), int(w * .76), int(h * .96)), fill=(150, 60, 80)); d.ellipse((int(w * .30), int(h * .81), int(w * .70), int(h * .93)), fill=(190, 90, 110))
+        d.rounded_rectangle((int(w * .28), int(h * .66), int(w * .72), int(h * .72)), radius=8, fill=(166, 112, 64), outline=(100, 66, 36), width=4)
+        return im
+    if estilo == 'laboratorio':
+        d.rectangle((0, 0, w, h), fill=(232, 240, 244))
+        for x in range(0, w, 34): d.line([(x, 0), (x, int(h * .68))], fill=(210, 222, 230), width=1)
+        for y in range(0, int(h * .68), 34): d.line([(0, y), (w, y)], fill=(210, 222, 230), width=1)
+        d.rectangle((0, int(h * .68), w, h), fill=(150, 168, 180))
+        d.rectangle((int(w * .08), int(h * .08), int(w * .50), int(h * .36)), fill=(255, 255, 255), outline=(60, 70, 90), width=5)
+        for r in range(4):
+            for c in range(8): d.rectangle((int(w * .09) + c * int(w * .05), int(h * .09) + r * int(h * .065), int(w * .09) + c * int(w * .05) + int(w * .045), int(h * .09) + r * int(h * .065) + int(h * .058)), fill=cols[(r + c) % 6])
+        d.rectangle((int(w * .04), int(h * .56), int(w * .96), int(h * .62)), fill=(120, 128, 140), outline=(70, 76, 90), width=4); d.rectangle((int(w * .04), int(h * .62), int(w * .96), int(h * .78)), fill=(96, 104, 118))
+        for i, c in enumerate(((255, 100, 130), (120, 220, 160), (110, 180, 255), (255, 210, 90))):
+            x = int(w * (.14 + i * .20)); d.polygon([(x - 6, int(h * .44)), (x + 6, int(h * .44)), (x + 28, int(h * .56)), (x - 28, int(h * .56))], fill=(235, 245, 250), outline=(60, 70, 90)); d.polygon([(x - 18, int(h * .50)), (x + 18, int(h * .50)), (x + 28, int(h * .56)), (x - 28, int(h * .56))], fill=c)
+        mx = int(w * .80); d.rectangle((mx - 10, int(h * .40), mx + 10, int(h * .56)), fill=(70, 76, 96)); d.arc((mx - 30, int(h * .36), mx + 30, int(h * .52)), 200, 340, fill=(70, 76, 96), width=8)
+        return im
+    if estilo == 'patio':
+        _grad(d, w, h, (120, 195, 245), (225, 240, 255), 0, int(h * .62)); d.ellipse((int(w * .78), int(h * .06), int(w * .92), int(h * .13)), fill=(255, 235, 120))
+        for cx, cy in ((.2, .12), (.55, .2)): d.ellipse((w * cx, h * cy, w * (cx + .22), h * (cy + .06)), fill=(255, 255, 255)); d.ellipse((w * (cx + .06), h * (cy - .03), w * (cx + .18), h * (cy + .05)), fill=(255, 255, 255))
+        d.rectangle((int(w * .08), int(h * .30), int(w * .92), int(h * .60)), fill=(240, 130, 90), outline=(150, 70, 50), width=4); d.polygon([(int(w * .05), int(h * .30)), (int(w * .5), int(h * .18)), (int(w * .95), int(h * .30))], fill=(190, 80, 70))
+        for r in range(2):
+            for c in range(6): d.rectangle((int(w * .12) + c * int(w * .13), int(h * .35) + r * int(h * .10), int(w * .12) + c * int(w * .13) + int(w * .08), int(h * .35) + r * int(h * .10) + int(h * .07)), fill=(170, 220, 250), outline=(255, 255, 255), width=3)
+        d.rectangle((int(w * .44), int(h * .48), int(w * .56), int(h * .60)), fill=(130, 84, 50)); d.rectangle((0, int(h * .60), w, h), fill=(110, 190, 90))
+        d.rectangle((int(w * .06), int(h * .46), int(w * .10), int(h * .64)), fill=(120, 80, 44)); d.ellipse((int(w * .0), int(h * .30), int(w * .17), int(h * .50)), fill=(70, 160, 80))
+        for x in range(0, w, int(w * .05)): d.rectangle((x, int(h * .62), x + 5, int(h * .70)), fill=(240, 240, 235))
+        d.rectangle((0, int(h * .66), w, int(h * .68)), fill=(240, 240, 235))
+        return im
+    if estilo == 'espacio':
+        _grad(d, w, h, (10, 6, 34), (36, 14, 70)); rng = random.Random(4)
+        for _ in range(int(w * h / 900)): x, y = rng.randrange(w), rng.randrange(h); r = rng.choice((1, 1, 1, 2)); d.ellipse((x, y, x + r, y + r), fill=(255, 255, rng.choice((255, 200))))
+        neb = Image.new('RGBA', (w, h), (0, 0, 0, 0)); nd = ImageDraw.Draw(neb)
+        for cx, cy, r, c in ((.2, .3, .3, (150, 60, 200, 90)), (.8, .6, .35, (60, 120, 220, 80)), (.5, .85, .3, (230, 80, 150, 70))): nd.ellipse((w * (cx - r), h * (cy - r * .6), w * (cx + r), h * (cy + r * .6)), fill=c)
+        im.alpha_composite(neb.filter(ImageFilter.GaussianBlur(w * .06)))
+        d = ImageDraw.Draw(im); d.ellipse((int(w * .62), int(h * .10), int(w * .92), int(h * .10) + int(w * .30)), fill=(255, 170, 90)); d.arc((int(w * .56), int(h * .14), int(w * .98), int(h * .24)), 195, 345, fill=(255, 230, 170), width=8)
+        d.ellipse((int(w * .08), int(h * .62), int(w * .30), int(h * .62) + int(w * .22)), fill=(120, 180, 255)); d.ellipse((int(w * .13), int(h * .65), int(w * .20), int(h * .69)), fill=(170, 215, 255))
+        d.ellipse((int(w * .66), int(h * .72), int(w * .76), int(h * .72) + int(w * .10)), fill=(210, 210, 225))
+        return im
+    return None
+
+
 def aula(R, L, c, t, dur):
-    """Fondo de aula ilustrado (pared, ventana con luz, corcho, estantes, piso de madera). Se dibuja una vez y se reutiliza."""
-    W, H = R.W, R.H; k = (W, H, c.get('estilo', 'calido'))
+    """Fondo ilustrado: estilos calido | frio (aula), sala_pc (informática), biblioteca, laboratorio, patio, espacio. Se dibuja una vez y se reutiliza."""
+    W, H = R.W, R.H; estilo = c.get('estilo', 'calido'); k = (W, H, estilo)
     if k not in _AULA:
-        S = 2; w, h = W // S, H // S; im = Image.new('RGBA', (w, h)); d = ImageDraw.Draw(im)
-        cal = c.get('estilo', 'calido') == 'calido'
-        for y in range(h): g = y / h; d.line([(0, y), (w, y)], fill=(int(250 - 28 * g), int(228 - 30 * g), int(190 - 24 * g)) if cal else (int(214 - 20 * g), int(232 - 18 * g), int(244 - 12 * g)), width=1)
-        d.rectangle((0, int(h * .66), w, h), fill=(168, 118, 70)); [d.line([(x, int(h * .66)), (x - int(w * .12), h)], fill=(140, 94, 52), width=2) for x in range(0, w + int(w * .3), int(w * .1))]
-        d.rectangle((0, int(h * .64), w, int(h * .665)), fill=(120, 80, 44))                                   # zócalo
-        vx0, vy0, vx1, vy1 = int(w * .56), int(h * .10), int(w * .94), int(h * .38)                            # ventana
-        d.rounded_rectangle((vx0 - 10, vy0 - 10, vx1 + 10, vy1 + 10), radius=12, fill=(250, 250, 245)); d.rectangle((vx0, vy0, vx1, vy1), fill=(150, 210, 245))
-        for yy in range(vy0, vy1): d.line([(vx0, yy), (vx1, yy)], fill=(int(150 + 80 * (yy - vy0) / (vy1 - vy0)), int(210 + 30 * (yy - vy0) / (vy1 - vy0)), 245))
-        d.line([((vx0 + vx1) // 2, vy0), ((vx0 + vx1) // 2, vy1)], fill=(250, 250, 245), width=8); d.line([(vx0, (vy0 + vy1) // 2), (vx1, (vy0 + vy1) // 2)], fill=(250, 250, 245), width=8)
-        d.ellipse((vx0 + 20, vy0 + 18, vx0 + 90, vy0 + 58), fill=(255, 255, 255)); d.ellipse((vx1 - 110, vy0 + 50, vx1 - 40, vy0 + 86), fill=(255, 255, 255))
-        cx0, cy0, cx1, cy1 = int(w * .06), int(h * .12), int(w * .46), int(h * .36)                           # corcho
-        d.rounded_rectangle((cx0 - 8, cy0 - 8, cx1 + 8, cy1 + 8), radius=10, fill=(140, 90, 48)); d.rectangle((cx0, cy0, cx1, cy1), fill=(214, 164, 104))
-        rng = np.random.default_rng(5); cols = [(255, 120, 140), (255, 214, 90), (120, 200, 255), (150, 230, 160), (200, 160, 255)]
-        for i in range(7):
-            px_ = cx0 + 14 + (i % 4) * int((cx1 - cx0) / 4.1); py_ = cy0 + 14 + (i // 4) * int((cy1 - cy0) / 2.1); pw, ph = int((cx1 - cx0) * .2), int((cy1 - cy0) * .38)
-            d.rectangle((px_, py_, px_ + pw, py_ + ph), fill=cols[i % 5]); d.ellipse((px_ + pw // 2 - 4, py_ + 2, px_ + pw // 2 + 4, py_ + 10), fill=(220, 40, 60))
-        sy = int(h * .50)                                                                                       # estante con libros
-        d.rectangle((int(w * .56), sy, int(w * .96), sy + 10), fill=(120, 80, 44))
-        x = int(w * .58)
-        for i in range(9):
-            bw = int(w * .026) + (i % 3) * 4; bh = int(h * .06) + (i % 4) * 8; d.rectangle((x, sy - bh, x + bw, sy), fill=cols[i % 5], outline=(70, 40, 20)); x += bw + 3
-        d.rectangle((int(w * .05), int(h * .40), int(w * .50), int(h * .43)), fill=(200, 150, 90))             # repisa con plantas
-        d.ellipse((int(w * .09), int(h * .35), int(w * .15), int(h * .40)), fill=(90, 180, 90)); d.rectangle((int(w * .10), int(h * .395), int(w * .14), int(h * .43)), fill=(190, 90, 60))
+        S = 2; w, h = W // S, H // S; im = _fondo_aula(w, h, estilo)
+        if im is None:
+            im = Image.new('RGBA', (w, h)); d = ImageDraw.Draw(im); cal = estilo == 'calido'
+            for y in range(h): g = y / h; d.line([(0, y), (w, y)], fill=(int(250 - 28 * g), int(228 - 30 * g), int(190 - 24 * g)) if cal else (int(214 - 20 * g), int(232 - 18 * g), int(244 - 12 * g)), width=1)
+            d.rectangle((0, int(h * .66), w, h), fill=(168, 118, 70)); [d.line([(x, int(h * .66)), (x - int(w * .12), h)], fill=(140, 94, 52), width=2) for x in range(0, w + int(w * .3), int(w * .1))]
+            d.rectangle((0, int(h * .64), w, int(h * .665)), fill=(120, 80, 44))
+            vx0, vy0, vx1, vy1 = int(w * .56), int(h * .10), int(w * .94), int(h * .38)
+            d.rounded_rectangle((vx0 - 10, vy0 - 10, vx1 + 10, vy1 + 10), radius=12, fill=(250, 250, 245)); d.rectangle((vx0, vy0, vx1, vy1), fill=(150, 210, 245))
+            for yy in range(vy0, vy1): d.line([(vx0, yy), (vx1, yy)], fill=(int(150 + 80 * (yy - vy0) / (vy1 - vy0)), int(210 + 30 * (yy - vy0) / (vy1 - vy0)), 245))
+            d.line([((vx0 + vx1) // 2, vy0), ((vx0 + vx1) // 2, vy1)], fill=(250, 250, 245), width=8); d.line([(vx0, (vy0 + vy1) // 2), (vx1, (vy0 + vy1) // 2)], fill=(250, 250, 245), width=8)
+            d.ellipse((vx0 + 20, vy0 + 18, vx0 + 90, vy0 + 58), fill=(255, 255, 255)); d.ellipse((vx1 - 110, vy0 + 50, vx1 - 40, vy0 + 86), fill=(255, 255, 255))
+            cx0, cy0, cx1, cy1 = int(w * .06), int(h * .12), int(w * .46), int(h * .36)
+            d.rounded_rectangle((cx0 - 8, cy0 - 8, cx1 + 8, cy1 + 8), radius=10, fill=(140, 90, 48)); d.rectangle((cx0, cy0, cx1, cy1), fill=(214, 164, 104))
+            cols = [(255, 120, 140), (255, 214, 90), (120, 200, 255), (150, 230, 160), (200, 160, 255)]
+            for i in range(7):
+                px_ = cx0 + 14 + (i % 4) * int((cx1 - cx0) / 4.1); py_ = cy0 + 14 + (i // 4) * int((cy1 - cy0) / 2.1); pw, ph = int((cx1 - cx0) * .2), int((cy1 - cy0) * .38)
+                d.rectangle((px_, py_, px_ + pw, py_ + ph), fill=cols[i % 5]); d.ellipse((px_ + pw // 2 - 4, py_ + 2, px_ + pw // 2 + 4, py_ + 10), fill=(220, 40, 60))
+            sy = int(h * .50); d.rectangle((int(w * .56), sy, int(w * .96), sy + 10), fill=(120, 80, 44)); x = int(w * .58)
+            for i in range(9):
+                bw = int(w * .026) + (i % 3) * 4; bh = int(h * .06) + (i % 4) * 8; d.rectangle((x, sy - bh, x + bw, sy), fill=cols[i % 5], outline=(70, 40, 20)); x += bw + 3
+            d.rectangle((int(w * .05), int(h * .40), int(w * .50), int(h * .43)), fill=(200, 150, 90))
+            d.ellipse((int(w * .09), int(h * .35), int(w * .15), int(h * .40)), fill=(90, 180, 90)); d.rectangle((int(w * .10), int(h * .395), int(w * .14), int(h * .43)), fill=(190, 90, 60))
         im = im.resize((W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(c.get('desenfoque', 2.2) * R.s)); _AULA[k] = im
     L.paste(_AULA[k], (0, 0))
+
+
+# ───────────────────────── quiz, cuenta regresiva, comparador ─────────────────────────
+def quiz(R, L, c, t, dur):
+    """Pregunta con opciones A/B/C; en «revelar» (s) la correcta se pone verde con check y las demás se apagan."""
+    ini = c.get('ini', 0.0)
+    if t < ini: return
+    W, H = R.W, R.H; d = ImageDraw.Draw(L); ops = c['opciones']; k = _salto((t - ini) / .4); cy = c.get('y', .30) * H; cx = W / 2
+    f, px = _ajustar(d, R, c['pregunta'], W * .78, c.get('tam', 84) * R.s); fo = R.fuente(px * .85); bh = px * 1.5; gap = px * .35; ph = px * 1.8 + len(ops) * (bh + gap) + gap; w = W * .86 * min(1, k)
+    top = cy - ph / 2; d.rounded_rectangle((cx - w / 2 + 8 * R.s, top + 12 * R.s, cx + w / 2 + 8 * R.s, top + ph + 12 * R.s), radius=46 * R.s, fill=(0, 0, 0, 100))
+    d.rounded_rectangle((cx - w / 2, top, cx + w / 2, top + ph), radius=46 * R.s, fill=OSCURO + (240,), outline=AMARILLO, width=max(5, int(9 * R.s)))
+    d.text((cx, top + px * 1.0), c['pregunta'], font=f, anchor='mm', fill=AMARILLO, stroke_width=max(3, int(7 * R.s)), stroke_fill=OSCURO)
+    rev = c.get('revelar'); revelado = rev is not None and t >= rev; ok = int(c.get('correcta', 0)); y = top + px * 1.8 + gap
+    for i, o in enumerate(ops):
+        ti = ini + .35 + i * .18
+        if t < ti: y += bh + gap; continue
+        kk = _salto((t - ti) / .3); wb = (w - 70 * R.s) * min(1, kk); x0 = cx - wb / 2
+        if revelado: col = (60, 200, 110) if i == ok else (90, 84, 110); txt = (255, 255, 255) if i == ok else (170, 165, 190)
+        else: col = (80, 120, 230); txt = (255, 255, 255)
+        d.rounded_rectangle((x0, y, x0 + wb, y + bh), radius=bh * .4, fill=col + (255,), outline=OSCURO, width=max(3, int(6 * R.s)))
+        d.ellipse((x0 + bh * .14, y + bh * .14, x0 + bh * .86, y + bh * .86), fill=(255, 255, 255, 255), outline=OSCURO, width=max(2, int(4 * R.s)))
+        d.text((x0 + bh * .5, y + bh * .5), 'ABCD'[i], font=R.fuente(px * .7), anchor='mm', fill=OSCURO)
+        d.text((x0 + bh * 1.2, y + bh * .5), str(o), font=fo, anchor='lm', fill=txt, stroke_width=max(2, int(4 * R.s)), stroke_fill=OSCURO if i == ok and revelado or not revelado else (60, 56, 80))
+        if revelado and i == ok:
+            r = bh * .32; cx2, cy2 = x0 + wb - bh * .6, y + bh * .5; d.ellipse((cx2 - r, cy2 - r, cx2 + r, cy2 + r), fill=(255, 255, 255, 255), outline=OSCURO, width=3)
+            d.line([(cx2 - r * .5, cy2), (cx2 - r * .1, cy2 + r * .45), (cx2 + r * .55, cy2 - r * .4)], fill=(60, 200, 110), width=max(5, int(r * .3)), joint='curve')
+        y += bh + gap
+
+
+def cuenta_regresiva(R, L, c, t, dur):
+    ini = c.get('ini', 0.0); desde = int(c.get('desde', 3))
+    if t < ini: return
+    tt = t - ini; n = desde - int(tt)
+    if n < 0 or (n == 0 and not c.get('texto_final')): return
+    W, H = R.W, R.H; d = ImageDraw.Draw(L); fr = tt - int(tt); cx, cy = c.get('x', .5) * W, c.get('y', .36) * H; r = c.get('tam', 150) * R.s
+    k = 1 + .25 * (1 - min(1, fr / .25)) ** 2; col = [(255, 90, 120), (255, 190, 60), (90, 215, 130)][min(2, max(0, desde - n)) % 3] if n > 0 else (90, 215, 130)
+    d.ellipse((cx - r * 1.25, cy - r * 1.25, cx + r * 1.25, cy + r * 1.25), fill=OSCURO + (225,), outline=(255, 255, 255), width=max(4, int(7 * R.s)))
+    if n > 0: d.arc((cx - r * 1.25, cy - r * 1.25, cx + r * 1.25, cy + r * 1.25), -90, -90 + 360 * (1 - fr), fill=col, width=max(10, int(24 * R.s)))
+    txt = str(n) if n > 0 else c.get('texto_final', '¡YA!'); f = R.fuente(r * (1.5 if n > 0 else .8) * k)
+    d.text((cx, cy), txt, font=f, anchor='mm', fill=col, stroke_width=max(4, int(11 * R.s)), stroke_fill=(255, 255, 255) if n == 0 else OSCURO)
+
+
+def comparar(R, L, c, t, dur):
+    """Dos imágenes con una barra que barre: ANTES / DESPUÉS, mal / bien, mito / verdad."""
+    ini = c.get('ini', 0.0)
+    if t < ini: return
+    W, H = R.W, R.H; w = int(c.get('ancho', .84) * W); h = int(c.get('alto', .30) * H); cx, cy = c.get('x', .5) * W, c.get('y', .36) * H; a = R.img(c['izquierda']); b = R.img(c['derecha'])
+    def cubrir(im):
+        k = max(w / im.width, h / im.height); im2 = im.resize((int(im.width * k) + 1, int(im.height * k) + 1), Image.BILINEAR); return im2.crop(((im2.width - w) // 2, (im2.height - h) // 2, (im2.width - w) // 2 + w, (im2.height - h) // 2 + h))
+    base = Image.new('RGBA', (w, h), (245, 245, 250, 255)); ia, ib = cubrir(a), cubrir(b); base.paste(ia, (0, 0), ia)
+    b0, b1 = c.get('barrido', [.8, 2.0]); u = min(1, max(0, (t - ini - b0) / max(.01, b1 - b0))); u = u * u * (3 - 2 * u); px = int(w * (1 - u))
+    if px < w: base.paste(ib.crop((px, 0, w, h)), (px, 0), ib.crop((px, 0, w, h)))
+    m = Image.new('L', (w, h), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, w - 1, h - 1), radius=int(36 * R.s), fill=255); base.putalpha(m)
+    d = ImageDraw.Draw(L); x0, y0 = cx - w / 2, cy - h / 2; d.rounded_rectangle((x0 - 10, y0 - 10, x0 + w + 10, y0 + h + 10), radius=int(44 * R.s), fill=(255, 255, 255, 255), outline=OSCURO, width=max(4, int(7 * R.s)))
+    L.paste(base, (int(x0), int(y0)), base); d = ImageDraw.Draw(L)
+    d.line([(x0 + px, y0), (x0 + px, y0 + h)], fill=(255, 255, 255), width=max(6, int(10 * R.s))); r = 28 * R.s; d.ellipse((x0 + px - r, cy - r, x0 + px + r, cy + r), fill=AMARILLO + (255,), outline=OSCURO, width=4)
+    et = c.get('etq', ['ANTES', 'DESPUÉS']); f = R.fuente(54 * R.s)
+    for i, (txt, xx, col) in enumerate(((et[0], x0 + 24 * R.s, (255, 90, 120)), (et[1], x0 + w - 24 * R.s, (90, 215, 130)))):
+        tw = d.textlength(txt, font=f) + 36 * R.s; xa = xx if i == 0 else xx - tw
+        d.rounded_rectangle((xa, y0 + 20 * R.s, xa + tw, y0 + 20 * R.s + 72 * R.s), radius=22 * R.s, fill=col + (255,), outline=OSCURO, width=4); d.text((xa + tw / 2, y0 + 56 * R.s), txt, font=f, anchor='mm', fill=(255, 255, 255), stroke_width=3, stroke_fill=OSCURO)
 
 
 # ───────────────────────── clip de video ─────────────────────────
@@ -306,4 +441,4 @@ def clip(R, L, c, t, dur):
     L.paste(im, (px, py), im)
 
 
-CAPAS = {'clip': clip, 'titulo': titulo, 'rotulo': rotulo, 'cierre': cierre, 'pizarra': pizarra, 'globo': globo, 'marcador': marcador, 'sello': sello, 'aula': aula}
+CAPAS = {'quiz': quiz, 'cuenta_regresiva': cuenta_regresiva, 'comparar': comparar, 'clip': clip, 'titulo': titulo, 'rotulo': rotulo, 'cierre': cierre, 'pizarra': pizarra, 'globo': globo, 'marcador': marcador, 'sello': sello, 'aula': aula}
