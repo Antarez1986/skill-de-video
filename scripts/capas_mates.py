@@ -154,7 +154,7 @@ def recta(R, L, c, t, dur):
         if xv > xe: break
         d.line((xv, y - 18 * R.s, xv, y + 18 * R.s), fill=(255, 255, 255), width=max(3, int(7 * R.s)))
         if n <= 21 or i % 5 == 0:
-            d.text((xv, y + 62 * R.s), f'{v:g}', font=f, anchor='mm', fill=(255, 255, 255), stroke_width=int(5 * R.s), stroke_fill=(26, 11, 46))
+            d.text((xv, y + 62 * R.s), (f'{v:.2f}'.rstrip('0').rstrip('.') if c.get('coma') else f'{v:g}').replace('.', ',' if c.get('coma') else '.'), font=f, anchor='mm', fill=(255, 255, 255), stroke_width=int(5 * R.s), stroke_fill=(26, 11, 46))
     for v in c.get('marcar', []):
         if t > ini + .4: d.ellipse((pos(v) - 22 * R.s, y - 22 * R.s, pos(v) + 22 * R.s, y + 22 * R.s), fill=_rgb('#ff5a7a'), outline=(26, 11, 46), width=int(5 * R.s))
     sal = c.get('saltos', [])

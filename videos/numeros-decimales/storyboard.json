@@ -1,0 +1,2084 @@
+{
+ "titulo": "Los números decimales (4.º primaria)",
+ "fps": 30,
+ "ancho": 1080,
+ "alto": 1920,
+ "subtitulos": {
+  "palabras_por_grupo": 3,
+  "y": 0.8
+ },
+ "musica": "public/musica.wav",
+ "volumen_musica": 0.2,
+ "carpeta_sfx": "public/sfx",
+ "look": {
+  "vineta": 0.4,
+  "grano": 0.03,
+  "brillo_bloom": 0.2,
+  "saturacion": 1.12
+ },
+ "anticipo": 0.06,
+ "cola": 0.9,
+ "barra_progreso": true,
+ "escenas": [
+  {
+   "texto": "¿Sabías que hay números que viven entre los números enteros?",
+   "cielo": [
+    "#3a1b4a",
+    "#c2566b",
+    "#ffb36b"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/nivel3/arte/mundos/pano_aldea.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#ffb893"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "color": "#4a2c1a",
+     "color_borde": "#d9a15f",
+     "estilo": "tablones"
+    },
+    {
+     "tipo": "tarjeta",
+     "titulo": "NÚMEROS ENTEROS",
+     "lineas": [
+      "0   1   2   3",
+      "¿y lo que hay en medio?"
+     ],
+     "x": 0.5,
+     "y": 0.36,
+     "ancho": 0.84,
+     "tam": 64,
+     "ini": 0.2,
+     "paso": 0.9
+    },
+    {
+     "tipo": "pose",
+     "personaje": "sakura",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "pregunta"
+      },
+      {
+       "t": 1.8,
+       "pose": "explicar"
+      }
+     ],
+     "x": 0.5,
+     "y": 0.97,
+     "altura": 0.3,
+     "semilla": 0
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "petalos",
+     "cantidad": 16,
+     "color": "#ffd0e8",
+     "semilla": 3
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.03
+    ],
+    "foco": [
+     0.5,
+     0.5
+    ]
+   },
+   "sfx": [
+    {
+     "t": 0.2,
+     "tipo": "riser",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "texto": "Sakura midió su cinta ninja: ¡mide más de 2 metros, pero menos de 3!",
+   "cielo": [
+    "#3a1b4a",
+    "#c2566b",
+    "#ffb36b"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/nivel3/arte/mundos/pano_aldea.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#ffb893"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "color": "#4a2c1a",
+     "color_borde": "#d9a15f",
+     "estilo": "tablones"
+    },
+    {
+     "tipo": "recta",
+     "coma": true,
+     "desde": 2,
+     "hasta": 3,
+     "paso_marca": 0.1,
+     "y": 0.4,
+     "ancho": 0.86,
+     "ini": 0.3,
+     "marcar": [
+      2.35
+     ],
+     "tam": 48
+    },
+    {
+     "tipo": "pose",
+     "personaje": "sakura",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "señalar"
+      },
+      {
+       "t": 1.8,
+       "pose": "sorpresa"
+      }
+     ],
+     "x": 0.5,
+     "y": 0.97,
+     "altura": 0.3,
+     "semilla": 1
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "petalos",
+     "cantidad": 16,
+     "color": "#ffd0e8",
+     "semilla": 4
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.03
+    ],
+    "foco": [
+     0.5,
+     0.5
+    ]
+   },
+   "transicion": {
+    "tipo": "iris",
+    "dur": 0.45,
+    "sfx": true
+   }
+  },
+  {
+   "texto": "Para medir ese pedacito necesitamos los números decimales.",
+   "cielo": [
+    "#3a1b4a",
+    "#c2566b",
+    "#ffb36b"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/nivel3/arte/mundos/pano_aldea.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#ffb893"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "color": "#4a2c1a",
+     "color_borde": "#d9a15f",
+     "estilo": "tablones"
+    },
+    {
+     "tipo": "tarjeta",
+     "titulo": "NÚMEROS DECIMALES",
+     "lineas": [
+      "Entre un entero",
+      "y el siguiente"
+     ],
+     "x": 0.5,
+     "y": 0.38,
+     "ancho": 0.84,
+     "tam": 68,
+     "ini": 0.2,
+     "paso": 0.9
+    },
+    {
+     "tipo": "pose",
+     "personaje": "sakura",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "idea"
+      },
+      {
+       "t": 1.8,
+       "pose": "explicar"
+      }
+     ],
+     "x": 0.5,
+     "y": 0.97,
+     "altura": 0.3,
+     "semilla": 2
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "petalos",
+     "cantidad": 16,
+     "color": "#ffd0e8",
+     "semilla": 5
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.03
+    ],
+    "foco": [
+     0.5,
+     0.5
+    ]
+   },
+   "transicion": {
+    "tipo": "deslizar",
+    "dur": 0.45,
+    "sfx": true
+   },
+   "sfx": [
+    {
+     "t": 0.2,
+     "tipo": "ding",
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "texto": "Un número decimal tiene una coma que separa dos partes.",
+   "cielo": [
+    "#3a1b4a",
+    "#c2566b",
+    "#ffb36b"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/nivel3/arte/mundos/pano_aldea.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#ffb893"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "color": "#4a2c1a",
+     "color_borde": "#d9a15f",
+     "estilo": "tablones"
+    },
+    {
+     "tipo": "operacion",
+     "tokens": [
+      "2",
+      ",",
+      "35"
+     ],
+     "x": 0.5,
+     "y": 0.24,
+     "tam": 150,
+     "ini": 0.2,
+     "paso": 0.5,
+     "resultado": 2,
+     "etiquetas": [],
+     "resaltar": null
+    },
+    {
+     "tipo": "pose",
+     "personaje": "sakura",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "explicar"
+      },
+      {
+       "t": 1.8,
+       "pose": "señalar"
+      }
+     ],
+     "x": 0.5,
+     "y": 0.97,
+     "altura": 0.3,
+     "semilla": 3
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "petalos",
+     "cantidad": 16,
+     "color": "#ffd0e8",
+     "semilla": 6
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.03
+    ],
+    "foco": [
+     0.5,
+     0.5
+    ]
+   },
+   "transicion": {
+    "tipo": "pop",
+    "dur": 0.45,
+    "sfx": true
+   },
+   "sfx": [
+    {
+     "t": 0.2,
+     "tipo": "ding",
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "texto": "A la izquierda está la parte entera: 2 metros completos.",
+   "cielo": [
+    "#3a1b4a",
+    "#c2566b",
+    "#ffb36b"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/nivel3/arte/mundos/pano_aldea.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#ffb893"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "color": "#4a2c1a",
+     "color_borde": "#d9a15f",
+     "estilo": "tablones"
+    },
+    {
+     "tipo": "operacion",
+     "tokens": [
+      "2",
+      ",",
+      "35"
+     ],
+     "x": 0.5,
+     "y": 0.24,
+     "tam": 150,
+     "ini": 0,
+     "paso": 0.05,
+     "resultado": 2,
+     "etiquetas": [
+      "ENTERA"
+     ],
+     "resaltar": 0
+    },
+    {
+     "tipo": "tarjeta",
+     "titulo": null,
+     "lineas": [
+      "2 metros completos"
+     ],
+     "x": 0.5,
+     "y": 0.46,
+     "ancho": 0.84,
+     "tam": 66,
+     "ini": 0.2,
+     "paso": 0.5
+    },
+    {
+     "tipo": "pose",
+     "personaje": "sakura",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "señalar"
+      },
+      {
+       "t": 1.8,
+       "pose": "explicar"
+      }
+     ],
+     "x": 0.5,
+     "y": 0.97,
+     "altura": 0.3,
+     "semilla": 4
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "petalos",
+     "cantidad": 16,
+     "color": "#ffd0e8",
+     "semilla": 7
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.03
+    ],
+    "foco": [
+     0.5,
+     0.5
+    ]
+   },
+   "sfx": [
+    {
+     "t": 0.2,
+     "tipo": "ding",
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "texto": "A la derecha está la parte decimal: un pedacito de metro.",
+   "cielo": [
+    "#3a1b4a",
+    "#c2566b",
+    "#ffb36b"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/nivel3/arte/mundos/pano_aldea.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#ffb893"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "color": "#4a2c1a",
+     "color_borde": "#d9a15f",
+     "estilo": "tablones"
+    },
+    {
+     "tipo": "operacion",
+     "tokens": [
+      "2",
+      ",",
+      "35"
+     ],
+     "x": 0.5,
+     "y": 0.24,
+     "tam": 150,
+     "ini": 0,
+     "paso": 0.05,
+     "resultado": 2,
+     "etiquetas": [
+      null,
+      null,
+      "DECIMAL"
+     ],
+     "resaltar": 2
+    },
+    {
+     "tipo": "tarjeta",
+     "titulo": null,
+     "lineas": [
+      "Un pedacito de metro"
+     ],
+     "x": 0.5,
+     "y": 0.46,
+     "ancho": 0.84,
+     "tam": 66,
+     "ini": 0.2,
+     "paso": 0.5
+    },
+    {
+     "tipo": "pose",
+     "personaje": "sakura",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "explicar"
+      },
+      {
+       "t": 1.8,
+       "pose": "señalar"
+      }
+     ],
+     "x": 0.5,
+     "y": 0.97,
+     "altura": 0.3,
+     "semilla": 5
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "petalos",
+     "cantidad": 16,
+     "color": "#ffd0e8",
+     "semilla": 8
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.03
+    ],
+    "foco": [
+     0.5,
+     0.5
+    ]
+   },
+   "sfx": [
+    {
+     "t": 0.2,
+     "tipo": "ding",
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "texto": "Imagina una barra de chocolate partida en diez trozos iguales.",
+   "cielo": [
+    "#3a1b4a",
+    "#c2566b",
+    "#ffb36b"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/nivel3/arte/mundos/pano_aldea.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#ffb893"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "color": "#4a2c1a",
+     "color_borde": "#d9a15f",
+     "estilo": "tablones"
+    },
+    {
+     "tipo": "fraccion",
+     "num": 10,
+     "den": 10,
+     "estilo": "barra",
+     "x": 0.5,
+     "y": 0.3,
+     "radio": 0.3,
+     "ini": 0.3,
+     "paso": 0.28,
+     "color": "#8b4a2b",
+     "color_vacio": "#ffe2b8",
+     "tam": 120
+    },
+    {
+     "tipo": "tarjeta",
+     "titulo": null,
+     "lineas": [
+      "10 trozos iguales"
+     ],
+     "x": 0.5,
+     "y": 0.6,
+     "ancho": 0.8,
+     "tam": 66,
+     "ini": 1.5,
+     "paso": 0.5
+    },
+    {
+     "tipo": "pose",
+     "personaje": "sakura",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "presenta_libro"
+      },
+      {
+       "t": 1.8,
+       "pose": "explicar"
+      }
+     ],
+     "x": 0.5,
+     "y": 0.97,
+     "altura": 0.3,
+     "semilla": 6
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "petalos",
+     "cantidad": 16,
+     "color": "#ffd0e8",
+     "semilla": 9
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.03
+    ],
+    "foco": [
+     0.5,
+     0.5
+    ]
+   },
+   "transicion": {
+    "tipo": "persiana",
+    "dur": 0.45,
+    "sfx": true
+   }
+  },
+  {
+   "texto": "Cada trozo es un décimo.",
+   "cielo": [
+    "#3a1b4a",
+    "#c2566b",
+    "#ffb36b"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/nivel3/arte/mundos/pano_aldea.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#ffb893"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "color": "#4a2c1a",
+     "color_borde": "#d9a15f",
+     "estilo": "tablones"
+    },
+    {
+     "tipo": "fraccion",
+     "num": 1,
+     "den": 10,
+     "estilo": "barra",
+     "x": 0.5,
+     "y": 0.3,
+     "radio": 0.3,
+     "ini": 0,
+     "paso": 0.02,
+     "color": "#8b4a2b",
+     "color_vacio": "#ffe2b8",
+     "tam": 120
+    },
+    {
+     "tipo": "operacion",
+     "tokens": [
+      "1/10",
+      "=",
+      "0,1"
+     ],
+     "x": 0.5,
+     "y": 0.6,
+     "tam": 110,
+     "ini": 0.3,
+     "paso": 0.5,
+     "resultado": 2,
+     "etiquetas": [],
+     "resaltar": null
+    },
+    {
+     "tipo": "pose",
+     "personaje": "sakura",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "señalar"
+      },
+      {
+       "t": 1.8,
+       "pose": "pensar"
+      }
+     ],
+     "x": 0.5,
+     "y": 0.97,
+     "altura": 0.3,
+     "semilla": 7
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "petalos",
+     "cantidad": 16,
+     "color": "#ffd0e8",
+     "semilla": 10
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.03
+    ],
+    "foco": [
+     0.5,
+     0.5
+    ]
+   },
+   "sfx": [
+    {
+     "t": 0.2,
+     "tipo": "ding",
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "texto": "Si comes cinco trozos, comiste cinco décimos, que se escribe cero coma cinco.",
+   "cielo": [
+    "#3a1b4a",
+    "#c2566b",
+    "#ffb36b"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/nivel3/arte/mundos/pano_aldea.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#ffb893"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "color": "#4a2c1a",
+     "color_borde": "#d9a15f",
+     "estilo": "tablones"
+    },
+    {
+     "tipo": "fraccion",
+     "num": 5,
+     "den": 10,
+     "estilo": "barra",
+     "x": 0.5,
+     "y": 0.28,
+     "radio": 0.3,
+     "ini": 0,
+     "paso": 0.02,
+     "color": "#8b4a2b",
+     "color_vacio": "#ffe2b8",
+     "tam": 120
+    },
+    {
+     "tipo": "operacion",
+     "tokens": [
+      "5/10",
+      "=",
+      "0,5"
+     ],
+     "x": 0.5,
+     "y": 0.6,
+     "tam": 130,
+     "ini": 1.0,
+     "paso": 0.6,
+     "resultado": 2,
+     "etiquetas": [],
+     "resaltar": null
+    },
+    {
+     "tipo": "pose",
+     "personaje": "sakura",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "pulgar_estrella"
+      },
+      {
+       "t": 1.8,
+       "pose": "explicar"
+      }
+     ],
+     "x": 0.5,
+     "y": 0.97,
+     "altura": 0.3,
+     "semilla": 8
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "petalos",
+     "cantidad": 16,
+     "color": "#ffd0e8",
+     "semilla": 11
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.03
+    ],
+    "foco": [
+     0.5,
+     0.5
+    ]
+   },
+   "transicion": {
+    "tipo": "deslizar",
+    "dur": 0.45,
+    "sfx": true
+   },
+   "sfx": [
+    {
+     "t": 2.2,
+     "tipo": "ding",
+     "vol": 0.45
+    }
+   ]
+  },
+  {
+   "texto": "¡Es justo la mitad de la barra!",
+   "cielo": [
+    "#3a1b4a",
+    "#c2566b",
+    "#ffb36b"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/nivel3/arte/mundos/pano_aldea.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#ffb893"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "color": "#4a2c1a",
+     "color_borde": "#d9a15f",
+     "estilo": "tablones"
+    },
+    {
+     "tipo": "fraccion",
+     "num": 5,
+     "den": 10,
+     "estilo": "barra",
+     "x": 0.5,
+     "y": 0.3,
+     "radio": 0.3,
+     "ini": 0,
+     "paso": 0.02,
+     "color": "#8b4a2b",
+     "color_vacio": "#ffe2b8",
+     "tam": 120
+    },
+    {
+     "tipo": "tarjeta",
+     "titulo": "¡MITAD!",
+     "lineas": [
+      "0,5 = la mitad"
+     ],
+     "x": 0.5,
+     "y": 0.62,
+     "ancho": 0.84,
+     "tam": 76,
+     "ini": 0.2,
+     "paso": 0.6
+    },
+    {
+     "tipo": "pose",
+     "personaje": "sakura",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "celebra_salto"
+      },
+      {
+       "t": 1.8,
+       "pose": "sorpresa"
+      }
+     ],
+     "x": 0.5,
+     "y": 0.97,
+     "altura": 0.3,
+     "semilla": 9
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "petalos",
+     "cantidad": 16,
+     "color": "#ffd0e8",
+     "semilla": 12
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.03
+    ],
+    "foco": [
+     0.5,
+     0.5
+    ]
+   },
+   "transicion": {
+    "tipo": "pop",
+    "dur": 0.45,
+    "sfx": true
+   },
+   "sfx": [
+    {
+     "t": 0.2,
+     "tipo": "pop",
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "texto": "Ahora parte un solo trozo en diez pedacitos más pequeños.",
+   "cielo": [
+    "#3a1b4a",
+    "#c2566b",
+    "#ffb36b"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/nivel3/arte/mundos/pano_aldea.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#ffb893"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "color": "#4a2c1a",
+     "color_borde": "#d9a15f",
+     "estilo": "tablones"
+    },
+    {
+     "tipo": "matriz",
+     "filas": 1,
+     "columnas": 10,
+     "x": 0.5,
+     "y": 0.26,
+     "ancho": 0.86,
+     "alto": 0.07,
+     "forma": "cuadrado",
+     "ini": 0,
+     "paso": 0.02,
+     "colores": [
+      "#ffe2b8"
+     ],
+     "color_por": "fila"
+    },
+    {
+     "tipo": "matriz",
+     "filas": 10,
+     "columnas": 10,
+     "x": 0.5,
+     "y": 0.46,
+     "ancho": 0.46,
+     "alto": 0.3,
+     "forma": "cuadrado",
+     "ini": 0.8,
+     "paso": 0.03,
+     "colores": [
+      "#8b4a2b",
+      "#c0763f"
+     ],
+     "color_por": "suma"
+    },
+    {
+     "tipo": "pose",
+     "personaje": "sakura",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "pensar"
+      },
+      {
+       "t": 1.8,
+       "pose": "señalar"
+      }
+     ],
+     "x": 0.5,
+     "y": 0.97,
+     "altura": 0.3,
+     "semilla": 10
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "petalos",
+     "cantidad": 16,
+     "color": "#ffd0e8",
+     "semilla": 13
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.03
+    ],
+    "foco": [
+     0.5,
+     0.5
+    ]
+   },
+   "transicion": {
+    "tipo": "cortina",
+    "dur": 0.45,
+    "sfx": true
+   }
+  },
+  {
+   "texto": "Cada pedacito es un centésimo, porque la barra entera quedó en cien partes.",
+   "cielo": [
+    "#3a1b4a",
+    "#c2566b",
+    "#ffb36b"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/nivel3/arte/mundos/pano_aldea.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#ffb893"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "color": "#4a2c1a",
+     "color_borde": "#d9a15f",
+     "estilo": "tablones"
+    },
+    {
+     "tipo": "matriz",
+     "filas": 10,
+     "columnas": 10,
+     "x": 0.5,
+     "y": 0.34,
+     "ancho": 0.62,
+     "alto": 0.4,
+     "forma": "cuadrado",
+     "ini": 0,
+     "paso": 0.005,
+     "colores": [
+      "#8b4a2b",
+      "#c0763f"
+     ],
+     "color_por": "suma"
+    },
+    {
+     "tipo": "operacion",
+     "tokens": [
+      "1/100",
+      "=",
+      "0,01"
+     ],
+     "x": 0.5,
+     "y": 0.6,
+     "tam": 100,
+     "ini": 1.2,
+     "paso": 0.5,
+     "resultado": 2,
+     "etiquetas": [],
+     "resaltar": null
+    },
+    {
+     "tipo": "pose",
+     "personaje": "sakura",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "explicar"
+      },
+      {
+       "t": 1.8,
+       "pose": "señalar"
+      }
+     ],
+     "x": 0.5,
+     "y": 0.97,
+     "altura": 0.3,
+     "semilla": 11
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "petalos",
+     "cantidad": 16,
+     "color": "#ffd0e8",
+     "semilla": 14
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.03
+    ],
+    "foco": [
+     0.5,
+     0.5
+    ]
+   },
+   "sfx": [
+    {
+     "t": 0.2,
+     "tipo": "ding",
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "texto": "Veinticinco centésimos se escribe cero coma veinticinco.",
+   "cielo": [
+    "#3a1b4a",
+    "#c2566b",
+    "#ffb36b"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/nivel3/arte/mundos/pano_aldea.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#ffb893"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "color": "#4a2c1a",
+     "color_borde": "#d9a15f",
+     "estilo": "tablones"
+    },
+    {
+     "tipo": "matriz",
+     "filas": 10,
+     "columnas": 10,
+     "x": 0.5,
+     "y": 0.3,
+     "ancho": 0.62,
+     "alto": 0.4,
+     "forma": "cuadrado",
+     "ini": 0,
+     "paso": 0.004,
+     "colores": [
+      "#ffe2b8"
+     ]
+    },
+    {
+     "tipo": "matriz",
+     "filas": 10,
+     "columnas": 10,
+     "total": 25,
+     "x": 0.5,
+     "y": 0.3,
+     "ancho": 0.62,
+     "alto": 0.4,
+     "forma": "cuadrado",
+     "ini": 0.4,
+     "paso": 0.05,
+     "colores": [
+      "#ff5a7a"
+     ]
+    },
+    {
+     "tipo": "operacion",
+     "tokens": [
+      "25/100",
+      "=",
+      "0,25"
+     ],
+     "x": 0.5,
+     "y": 0.56,
+     "tam": 104,
+     "ini": 1.6,
+     "paso": 0.6,
+     "resultado": 2,
+     "etiquetas": [],
+     "resaltar": null
+    },
+    {
+     "tipo": "pose",
+     "personaje": "sakura",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "grafico"
+      },
+      {
+       "t": 1.8,
+       "pose": "pulgar_estrella"
+      }
+     ],
+     "x": 0.5,
+     "y": 0.97,
+     "altura": 0.3,
+     "semilla": 12
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "petalos",
+     "cantidad": 16,
+     "color": "#ffd0e8",
+     "semilla": 15
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.03
+    ],
+    "foco": [
+     0.5,
+     0.5
+    ]
+   },
+   "transicion": {
+    "tipo": "iris",
+    "dur": 0.45,
+    "sfx": true
+   },
+   "sfx": [
+    {
+     "t": 2.5,
+     "tipo": "ding",
+     "vol": 0.45
+    }
+   ]
+  },
+  {
+   "texto": "Volvamos a la cinta: mide dos coma treinta y cinco metros.",
+   "cielo": [
+    "#3a1b4a",
+    "#c2566b",
+    "#ffb36b"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/nivel3/arte/mundos/pano_aldea.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#ffb893"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "color": "#4a2c1a",
+     "color_borde": "#d9a15f",
+     "estilo": "tablones"
+    },
+    {
+     "tipo": "operacion",
+     "tokens": [
+      "2",
+      ",",
+      "35",
+      "m"
+     ],
+     "x": 0.5,
+     "y": 0.24,
+     "tam": 140,
+     "ini": 0.2,
+     "paso": 0.45,
+     "resultado": 2,
+     "etiquetas": [],
+     "resaltar": null
+    },
+    {
+     "tipo": "pose",
+     "personaje": "sakura",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "presenta_libro"
+      },
+      {
+       "t": 1.8,
+       "pose": "señalar"
+      }
+     ],
+     "x": 0.5,
+     "y": 0.97,
+     "altura": 0.3,
+     "semilla": 13
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "petalos",
+     "cantidad": 16,
+     "color": "#ffd0e8",
+     "semilla": 16
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.03
+    ],
+    "foco": [
+     0.5,
+     0.5
+    ]
+   },
+   "transicion": {
+    "tipo": "latigazo",
+    "dur": 0.45,
+    "sfx": true
+   }
+  },
+  {
+   "texto": "Son 2 metros enteros y treinta y cinco centésimos.",
+   "cielo": [
+    "#3a1b4a",
+    "#c2566b",
+    "#ffb36b"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/nivel3/arte/mundos/pano_aldea.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#ffb893"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "color": "#4a2c1a",
+     "color_borde": "#d9a15f",
+     "estilo": "tablones"
+    },
+    {
+     "tipo": "operacion",
+     "tokens": [
+      "2",
+      ",",
+      "35"
+     ],
+     "x": 0.5,
+     "y": 0.24,
+     "tam": 130,
+     "ini": 0,
+     "paso": 0.05,
+     "resultado": 2,
+     "etiquetas": [
+      "ENTEROS",
+      null,
+      "CENTÉSIMOS"
+     ],
+     "resaltar": null
+    },
+    {
+     "tipo": "tarjeta",
+     "titulo": null,
+     "lineas": [
+      "2 metros",
+      "35 centésimos de metro"
+     ],
+     "x": 0.5,
+     "y": 0.48,
+     "ancho": 0.84,
+     "tam": 62,
+     "ini": 0.2,
+     "paso": 0.7
+    },
+    {
+     "tipo": "pose",
+     "personaje": "sakura",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "explicar"
+      },
+      {
+       "t": 1.8,
+       "pose": "aprobar"
+      }
+     ],
+     "x": 0.5,
+     "y": 0.97,
+     "altura": 0.3,
+     "semilla": 14
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "petalos",
+     "cantidad": 16,
+     "color": "#ffd0e8",
+     "semilla": 17
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.03
+    ],
+    "foco": [
+     0.5,
+     0.5
+    ]
+   },
+   "sfx": [
+    {
+     "t": 0.2,
+     "tipo": "ding",
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "texto": "Recuerda: la coma separa lo entero de lo que sobra.",
+   "cielo": [
+    "#3a1b4a",
+    "#c2566b",
+    "#ffb36b"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/nivel3/arte/mundos/pano_aldea.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#ffb893"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "color": "#4a2c1a",
+     "color_borde": "#d9a15f",
+     "estilo": "tablones"
+    },
+    {
+     "tipo": "tarjeta",
+     "titulo": "RECUERDA",
+     "lineas": [
+      "La coma separa",
+      "lo ENTERO",
+      "de lo que SOBRA"
+     ],
+     "x": 0.5,
+     "y": 0.34,
+     "ancho": 0.84,
+     "tam": 66,
+     "ini": 0.2,
+     "paso": 0.7
+    },
+    {
+     "tipo": "pose",
+     "personaje": "sakura",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "lee_puntero"
+      },
+      {
+       "t": 1.8,
+       "pose": "señalar"
+      }
+     ],
+     "x": 0.5,
+     "y": 0.97,
+     "altura": 0.3,
+     "semilla": 15
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "petalos",
+     "cantidad": 16,
+     "color": "#ffd0e8",
+     "semilla": 18
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.03
+    ],
+    "foco": [
+     0.5,
+     0.5
+    ]
+   },
+   "transicion": {
+    "tipo": "fundido",
+    "dur": 0.45,
+    "sfx": true
+   }
+  },
+  {
+   "texto": "El primer lugar después de la coma son los décimos, y el segundo, los centésimos.",
+   "cielo": [
+    "#3a1b4a",
+    "#c2566b",
+    "#ffb36b"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/nivel3/arte/mundos/pano_aldea.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#ffb893"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "color": "#4a2c1a",
+     "color_borde": "#d9a15f",
+     "estilo": "tablones"
+    },
+    {
+     "tipo": "operacion",
+     "tokens": [
+      "0",
+      ",",
+      "3",
+      "7"
+     ],
+     "x": 0.5,
+     "y": 0.26,
+     "tam": 130,
+     "ini": 0.2,
+     "paso": 0.4,
+     "resultado": 3,
+     "etiquetas": [
+      null,
+      null,
+      "DÉCIMOS",
+      "CENTÉSIMOS"
+     ],
+     "resaltar": null
+    },
+    {
+     "tipo": "tarjeta",
+     "titulo": null,
+     "lineas": [
+      "1.º lugar: décimos",
+      "2.º lugar: centésimos"
+     ],
+     "x": 0.5,
+     "y": 0.5,
+     "ancho": 0.84,
+     "tam": 60,
+     "ini": 2.0,
+     "paso": 1.2
+    },
+    {
+     "tipo": "pose",
+     "personaje": "sakura",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "pizarra_puntero"
+      },
+      {
+       "t": 1.8,
+       "pose": "explicar"
+      }
+     ],
+     "x": 0.5,
+     "y": 0.97,
+     "altura": 0.3,
+     "semilla": 16
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "petalos",
+     "cantidad": 16,
+     "color": "#ffd0e8",
+     "semilla": 19
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.03
+    ],
+    "foco": [
+     0.5,
+     0.5
+    ]
+   },
+   "transicion": {
+    "tipo": "deslizar",
+    "dur": 0.45,
+    "sfx": true
+   },
+   "sfx": [
+    {
+     "t": 0.2,
+     "tipo": "ding",
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "texto": "Ahora tú: ¿cómo se escribe siete décimos?",
+   "cielo": [
+    "#3a1b4a",
+    "#c2566b",
+    "#ffb36b"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/nivel3/arte/mundos/pano_aldea.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#ffb893"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "color": "#4a2c1a",
+     "color_borde": "#d9a15f",
+     "estilo": "tablones"
+    },
+    {
+     "tipo": "fraccion",
+     "num": 7,
+     "den": 10,
+     "estilo": "barra",
+     "x": 0.5,
+     "y": 0.32,
+     "radio": 0.3,
+     "ini": 0.2,
+     "paso": 0.12,
+     "color": "#ff5a7a",
+     "color_vacio": "#ffe2b8",
+     "tam": 120
+    },
+    {
+     "tipo": "pose",
+     "personaje": "sakura",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "pregunta"
+      },
+      {
+       "t": 1.8,
+       "pose": "pensar"
+      }
+     ],
+     "x": 0.5,
+     "y": 0.97,
+     "altura": 0.3,
+     "semilla": 17
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "petalos",
+     "cantidad": 16,
+     "color": "#ffd0e8",
+     "semilla": 20
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.03
+    ],
+    "foco": [
+     0.5,
+     0.5
+    ]
+   },
+   "transicion": {
+    "tipo": "iris",
+    "dur": 0.45,
+    "sfx": true
+   },
+   "sfx": [
+    {
+     "t": 0.2,
+     "tipo": "riser",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "texto": "¡Cero coma siete!",
+   "cielo": [
+    "#3a1b4a",
+    "#c2566b",
+    "#ffb36b"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/nivel3/arte/mundos/pano_aldea.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#ffb893"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "color": "#4a2c1a",
+     "color_borde": "#d9a15f",
+     "estilo": "tablones"
+    },
+    {
+     "tipo": "operacion",
+     "tokens": [
+      "7/10",
+      "=",
+      "0,7"
+     ],
+     "x": 0.5,
+     "y": 0.3,
+     "tam": 150,
+     "ini": 0.1,
+     "paso": 0.5,
+     "resultado": 2,
+     "etiquetas": [],
+     "resaltar": null
+    },
+    {
+     "tipo": "confeti",
+     "cantidad": 50,
+     "ini": 0.5
+    },
+    {
+     "tipo": "pose",
+     "personaje": "sakura",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "feliz"
+      },
+      {
+       "t": 1.8,
+       "pose": "celebra_salto"
+      }
+     ],
+     "x": 0.5,
+     "y": 0.97,
+     "altura": 0.3,
+     "semilla": 18
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "petalos",
+     "cantidad": 16,
+     "color": "#ffd0e8",
+     "semilla": 21
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.03
+    ],
+    "foco": [
+     0.5,
+     0.5
+    ]
+   },
+   "transicion": {
+    "tipo": "pop",
+    "dur": 0.45,
+    "sfx": true
+   },
+   "sfx": [
+    {
+     "t": 0.4,
+     "tipo": "ding",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "texto": "¡Ya eres un detective de decimales!",
+   "cielo": [
+    "#3a1b4a",
+    "#c2566b",
+    "#ffb36b"
+   ],
+   "capas": [
+    {
+     "tipo": "imagen",
+     "ruta": "assets/nivel3/arte/mundos/pano_aldea.png",
+     "ancho": 2.6,
+     "x": 0.5,
+     "y": 0.66,
+     "ancla": "abajo",
+     "parallax": 0.15
+    },
+    {
+     "tipo": "niebla",
+     "y": 0.62,
+     "alto": 0.18,
+     "opacidad": 0.3,
+     "color": "#ffb893"
+    },
+    {
+     "tipo": "suelo",
+     "y": 0.8,
+     "alto": 0.2,
+     "color": "#4a2c1a",
+     "color_borde": "#d9a15f",
+     "estilo": "tablones"
+    },
+    {
+     "tipo": "tarjeta",
+     "titulo": "DECIMALES",
+     "lineas": [
+      "Entero , décimos",
+      "centésimos"
+     ],
+     "x": 0.5,
+     "y": 0.32,
+     "ancho": 0.84,
+     "tam": 70,
+     "ini": 0.2,
+     "paso": 0.6
+    },
+    {
+     "tipo": "confeti",
+     "cantidad": 90,
+     "ini": 0.4
+    },
+    {
+     "tipo": "pose",
+     "personaje": "sakura",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "celebra_salto"
+      },
+      {
+       "t": 1.8,
+       "pose": "pulgar_estrella"
+      }
+     ],
+     "x": 0.5,
+     "y": 0.97,
+     "altura": 0.3,
+     "semilla": 19
+    },
+    {
+     "tipo": "particulas",
+     "estilo": "petalos",
+     "cantidad": 16,
+     "color": "#ffd0e8",
+     "semilla": 22
+    }
+   ],
+   "camara": {
+    "zoom": [
+     1.0,
+     1.03
+    ],
+    "foco": [
+     0.5,
+     0.5
+    ]
+   },
+   "transicion": {
+    "tipo": "iris",
+    "dur": 0.45,
+    "sfx": true
+   },
+   "sfx": [
+    {
+     "t": 0.8,
+     "tipo": "campana",
+     "vol": 0.4
+    }
+   ]
+  }
+ ]
+}
