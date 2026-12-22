@@ -1,0 +1,110 @@
+# -*- coding: utf-8 -*-
+"""Pruebas automáticas del nivel A (director, palitos, luz, gráficos, audio, ritmo, prompts). Uso: python3 scripts/prueba_nivel_a.py"""
+import copy, json, os, subprocess, sys, tempfile, wave
+import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from PIL import Image
+import palitos, luz_escena, graficos_paso, director, audio_pro, medidor_ritmo, prompts_ia
+from nivel_a import CAPAS, PRESETS_SUBS
+
+fallos = []
+def prueba(nombre, f):
+    try: f(); print('✔', nombre)
+    except Exception as ex:
+        fallos.append(nombre); print('✘', nombre, '→', type(ex).__name__, ex)
+
+class R:
+    W = 360; H = 640; s = .333; palabras = [{'ini': 0, 'fin': 9, 't': 'hola'}]; _t_abs = 0
+    def fuente(self, px):
+        from PIL import ImageFont
+        try: return ImageFont.truetype('DejaVuSans-Bold.ttf', max(8, int(px)))
+        except Exception: return ImageFont.load_default()
+
+def lienzo(): return Image.new('RGBA', (R.W, R.H), (200, 210, 230, 255))
+
+def t_palitos():
+    r = R()
+    for pose in palitos.POSES:
+        for ex in palitos.EXPR:
+            L = lienzo(); palitos.capa_palitos(r, L, dict(tipo='palitos', pose=pose, expresion=ex, habla=True, props=['lapiz'], accesorios=['gafas', 'birrete'], capa='#c0392b'), 1.3, 5)
+    for pr in ('lapiz', 'lupa', 'libro', 'regla', 'puntero', 'bombilla', 'calculadora', 'cinta_metrica', 'tiza'):
+        palitos.capa_palitos(r, lienzo(), dict(tipo='palitos', props=[pr]), 1.0, 5)
+    for ac in ('gafas', 'birrete', 'banda', 'gorro_pico', 'mochila', 'bigote'):
+        palitos.capa_palitos(r, lienzo(), dict(tipo='palitos', accesorios=[ac]), 1.0, 5)
+    L = lienzo(); palitos.capa_palitos(r, L, dict(tipo='palitos', secuencia=[{'t': 0, 'pose': 'saludar'}, {'t': 1, 'pose': 'celebrar', 'expresion': 'feliz'}]), 1.2, 5)
+    assert L.getbbox() and np.asarray(L).std() > 1, 'no dibujó nada'
+
+def t_graficos_luz():
+    r = R()
+    for tipo, c in [('tarjeta_paso', dict(numero=1, titulo='Hola', detalle='x')), ('pasos', dict(pasos=['a', 'b', 'c'], activo=1)),
+                    ('titulo_cine', dict(titulo='Un título largo para varias líneas de prueba', antetitulo='CAP', subtitulo='sub')),
+                    ('linea_tiempo', dict(pistas={'VIDEO': [1, 2], 'VOZ': 'onda'}, leyenda='ok')), ('luz_ambiente', dict(preset='noche_azul')), ('foco_luz', dict())]:
+        for t in (.1, 1.0, 2.5):
+            L = lienzo(); a = np.asarray(L).copy(); CAPAS[tipo](r, L, {**c, 'tipo': tipo}, t, 5)
+        assert (np.asarray(L) != a).any(), f'{tipo} no cambió la imagen'
+    for p in luz_escena.PRESETS_LUZ: CAPAS['luz_ambiente'](r, lienzo(), dict(preset=p), 1, 5)
+
+def sb_sintetico(n=12):
+    esc = []
+    for i in range(n):
+        capas = [dict(tipo='imagen', ruta='x.png'), dict(tipo='operacion', tokens=['1', '+', '1'], x=.5, y=.3) if i % 3 else dict(tipo='palitos', x=.5, y=.9, altura=.4)]
+        if i == n - 2: capas.append(dict(tipo='confeti'))
+        esc.append(dict(texto='palabra ' * 5, dur=2.0 + (i % 4), capas=capas))
+    return dict(escenas=esc)
+
+def t_director():
+    sb = sb_sintetico(14); director.dirigir(sb); pr = director.validar(sb); assert not pr, pr
+    assert sb['escenas'][0]['plano'] == 'general' and sb['escenas'][-1]['plano'] in ('medio', 'general')
+    assert {e['plano'] for e in sb['escenas']} == set(director.PLANOS), 'faltan tamaños de plano'
+    assert all('camara' in e and 'zoom' in e['camara'] for e in sb['escenas'])
+    roto = copy.deepcopy(sb); roto['escenas'][4]['plano'] = roto['escenas'][3]['plano']; assert director.validar(roto), 'no detectó plano repetido'
+    sb2 = sb_sintetico(8); director.dirigir(sb2, {'3': 'detalle', '5': 'primer_plano'}); assert sb2['escenas'][2]['plano'] == 'detalle' and sb2['escenas'][4]['plano'] == 'primer_plano'
+    for n in range(2, 40): s = sb_sintetico(n); director.dirigir(s); assert not director.validar(s), (n, director.validar(s))
+    man = sb_sintetico(5); man['escenas'][2]['camara'] = {'zoom': 1.9}; man['escenas'][2]['camara_manual'] = True; director.dirigir(man); assert man['escenas'][2]['camara'] == {'zoom': 1.9}
+
+def t_luz():
+    sb = sb_sintetico(10); inf = luz_escena.asignar_luz(sb, 'leccion'); assert len(inf) == 10
+    assert all(e.get('momento') and e['look']['preset'] for e in sb['escenas'])
+    e = sb['escenas'][0]; tipos = [c['tipo'] for c in e['capas']]
+    assert tipos.index('luz_ambiente') > tipos.index('imagen') and tipos.index('luz_ambiente') < tipos.index('operacion' if 'operacion' in tipos else 'palitos'), tipos
+    assert sb['escenas'][-2]['momento'] == 'celebra'
+    luz_escena.asignar_luz(sb, 'descubrimiento'); assert sum(1 for c in sb['escenas'][0]['capas'] if c['tipo'] == 'luz_ambiente') == 1, 'duplicó capas de luz'
+
+def t_audio():
+    pal = [{'ini': 1.0, 'fin': 1.5}, {'ini': 1.55, 'fin': 2.0}, {'ini': 5.0, 'fin': 5.5}]; sr = 24000
+    g = audio_pro.ganancia_ducking(pal, 8 * sr, sr, -12)
+    assert abs(g[int(1.2 * sr)] - 10 ** (-12 / 20)) < .02, 'no baja en la palabra'
+    assert g[int(.3 * sr)] > .99 and g[int(3.5 * sr)] > .97, 'no vuelve a subir en la pausa'
+    assert g[int(1.75 * sr)] < .3, 'bombea entre palabras seguidas'
+    sb = dict(escenas=[dict(_ini=0, capas=[dict(tipo='operacion')]), dict(_ini=3, capas=[dict(tipo='tarjeta', ini=.5)], transicion=dict(tipo='zoom'))])
+    ev = audio_pro.eventos_sfx_auto(sb); assert any(x[1] == 'pop' for x in ev) and any(x[1] == 'whoosh' for x in ev), ev
+    d = tempfile.mkdtemp(); w = os.path.join(d, 's.wav'); x = (np.sin(np.arange(3 * 24000) * 2 * np.pi * 440 / 24000) * 12000).astype('<i2')
+    with wave.open(w, 'wb') as f: f.setnchannels(1); f.setsampwidth(2); f.setframerate(24000); f.writeframes(x.tobytes())
+    m = audio_pro.medir(w); assert m['lufs'] is not None and m['pico'] is not None, m
+    ok, txt = audio_pro.veredicto(dict(lufs=-14.3, pico=-1.6, lra=3), -14); assert ok
+    ok, txt = audio_pro.veredicto(dict(lufs=-8.5, pico=-0.1, lra=3), -14); assert not ok and len(txt) == 3
+
+def t_ritmo():
+    sb = sb_sintetico(10); director.dirigir(sb); t = 0
+    for e in sb['escenas']: e['_ini'] = t; e['_fin'] = t + e['dur']; t = e['_fin']
+    p = medidor_ritmo.analizar_plan(sb); assert p['eventos'] > 10 and 0 <= p['puntaje'] <= 100
+    d = tempfile.mkdtemp(); v = os.path.join(d, 'v.mp4')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'testsrc2=size=270x480:rate=15:duration=4', v], check=True)
+    m = medidor_ritmo.medir_video(v); assert m and m['duracion'] >= 3.5 and m['movimiento'] > 0
+    tabla, con = medidor_ritmo.comparar(m, [dict(m, toma_media=m['toma_media'] * 3, archivo='ref.mp4')]); assert 'toma media' in tabla and any('toma media' in c for c in con)
+
+def t_prompts():
+    sb = sb_sintetico(5); director.dirigir(sb); luz_escena.asignar_luz(sb); d = tempfile.mkdtemp()
+    h1, h2 = prompts_ia.hojas({}); md, datos = prompts_ia.tomas(sb, {}); assert len(datos) == 5 and 'toma_05' in md and 'sin texto' in md
+    assert all(x['prompt_imagen'] and x['prompt_clip'] for x in datos) and 'hoja' in h1.lower()
+    os.makedirs(os.path.join(d, 'tomas')); Image.new('RGB', (64, 64)).save(os.path.join(d, 'tomas', 'toma_02.png'))
+    assert prompts_ia.importar(sb, os.path.join(d, 'tomas')) == 1 and sb['escenas'][1]['capas'][0]['tipo'] == 'imagen'
+    assert prompts_ia.importar(sb, os.path.join(d, 'tomas')) == 1 and sum(1 for c in sb['escenas'][1]['capas'] if c.get('_toma')) == 1, 'duplicó la toma'
+
+def t_subs():
+    assert PRESETS_SUBS['viral']['palabras_por_grupo'] == 1 and PRESETS_SUBS['viral']['color'] == '#ffffff' and PRESETS_SUBS['viral']['color_borde'] == '#000000'
+
+for n, f in [('personaje de palitos (poses × expresiones × props × accesorios)', t_palitos), ('gráficos de producción y luz', t_graficos_luz), ('director de planos', t_director),
+             ('guion de luz y color', t_luz), ('audio: ducking, sfx automáticos, medidor', t_audio), ('medidor de ritmo y comparación', t_ritmo),
+             ('prompts para IA e importar tomas', t_prompts), ('presets de subtítulos', t_subs)]: prueba(n, f)
+print('\n' + ('TODO BIEN' if not fallos else f'FALLARON {len(fallos)}: ' + '; '.join(fallos))); sys.exit(1 if fallos else 0)

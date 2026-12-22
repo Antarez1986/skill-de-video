@@ -146,4 +146,9 @@ if __name__ == '__main__':
         if r.returncode: raise RuntimeError((r.stdout + r.stderr)[-300:])
         return 'tema → historia → storyboard → fotograma'
     if os.path.exists(os.path.join(AQUI, 'probar_motores.py')): prueba('motor de historias + storyboard automático', t_motores)
+    def t_nivel_a():
+        r = subprocess.run([sys.executable, os.path.join(AQUI, 'prueba_nivel_a.py')], capture_output=True, text=True)
+        if r.returncode: raise RuntimeError((r.stdout + r.stderr)[-400:])
+        return 'palitos, director, luz, gráficos, audio, ritmo, prompts'
+    if os.path.exists(os.path.join(AQUI, 'prueba_nivel_a.py')): prueba('nivel A (producción profesional)', t_nivel_a)
     print(f'\n{ok} bien · {fallos} con problemas'); sys.exit(1 if fallos else 0)

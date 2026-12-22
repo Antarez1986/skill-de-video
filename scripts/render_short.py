@@ -16,6 +16,8 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops, ImageEnhan
 sys.path.insert(0, os.path.dirname(__file__))
 from lib_referencias import resolver, leer_manifest, RAIZ_SKILL, normalizar
 from capas_mates import CAPAS as CAPAS_MATES
+from nivel_a import CAPAS as CAPAS_A, PRESETS_SUBS
+import audio_pro
 from transiciones import TIPOS as TRANS_EXTRA, aplicar as TRANS_EXTRA_FN
 from efectos_video import aplicar as aplicar_efectos, PRESETS_NUEVOS
 from edicion_pro import CAPAS as CAPAS_PRO, anim_capa, subtitulos_pro, look_pro, componer
@@ -157,6 +159,9 @@ PJ = None
 class Render:
     def __init__(self, sb, W, H, tiempos=None, borrador=False):
         self.sb = sb; self.W = W; self.H = H; self.s = W / 1080.0
+        sub = sb.get('subtitulos')
+        if isinstance(sub, dict) and sub.get('preset') in PRESETS_SUBS:     # presets de letras: viral · limpio · cine
+            sb['subtitulos'] = {**PRESETS_SUBS[sub['preset']], **{k: v for k, v in sub.items() if k != 'preset'}}
         self.fps = sb.get('fps', 30)
         self.tiempos = tiempos
         self.pj = Personajes()
@@ -637,6 +642,7 @@ class Render:
                 elif tp == 'pitagoras': self.capa_pitagoras(L, c, t, dur)
                 elif tp == 'texto' and not c.get('fijo'): self.texto_pop(L, c, t, dur)
                 elif tp in CAPAS_MATES: CAPAS_MATES[tp](self, L, c, t, dur)
+                elif tp in CAPAS_A and not c.get('fijo'): CAPAS_A[tp](self, L, c, t, dur)
                 elif tp in CAPAS_PRO and not c.get('fijo'): CAPAS_PRO[tp](self, L, c, t, dur)
             except FileNotFoundError as ex:
                 print('⚠', ex)
@@ -654,6 +660,7 @@ class Render:
         for c in e.get('capas', []):   # textos «fijos»: no los afecta la cámara (rótulos, títulos de pantalla)
             if c.get('tipo') == 'texto' and c.get('fijo'): self.texto_pop(im, c, t, dur)
             elif c.get('tipo') in CAPAS_PRO and c.get('fijo'): CAPAS_PRO[c['tipo']](self, im, c, t, dur)
+            elif c.get('tipo') in CAPAS_A and c.get('fijo'): CAPAS_A[c['tipo']](self, im, c, t, dur)
         return im, e, p0[6]
 
     def camara(self, im, zoom, rot, fx, fy, ox, oy):
@@ -851,7 +858,10 @@ def mezclar_audio(sb, R, voz, salida_wav):
         m = decodificar(mus)
         if len(m) < n: m = np.tile(m, int(n / max(1, len(m))) + 1)
         m = m[:n].copy() * sb.get('volumen_musica', 0.30)
-        if v is not None:
+        cfg_a = sb.get('audio') or {}
+        if v is not None and cfg_a.get('ducking') and R.palabras:      # ducking profesional guiado por las palabras (audio_pro.py)
+            m *= audio_pro.ganancia_ducking(R.palabras, n, SR, cfg_a.get('bajada_db', -12), cfg_a.get('ataque', .07), cfg_a.get('suelta', .45))
+        elif v is not None:
             env = np.abs(np.pad(v, (0, max(0, n - len(v))))[:n]); k = int(SR * .25)
             env = np.convolve(env, np.ones(k) / k, mode='same'); env = np.clip(env / (env.max() + 1e-6) * 3, 0, 1)
             m *= (1 - 0.65 * env)
@@ -868,6 +878,7 @@ def mezclar_audio(sb, R, voz, salida_wav):
             ev.append((e['_ini'] - 0.05, 'whoosh' if tr['tipo'] != 'flash' else 'impacto', .55))
         for g in e.get('golpes', []):
             ev.append((e['_ini'] + g['t'], g.get('sfx', 'impacto'), .7))
+    if (sb.get('audio') or {}).get('sfx_auto'): ev += audio_pro.eventos_sfx_auto(sb, ev)      # un sonido por acción
     for t, tipo, vol in ev:
         ruta = tipo if os.path.exists(tipo) else os.path.join(carpeta, tipo + '.wav')
         if not os.path.exists(ruta):
@@ -936,7 +947,7 @@ def main():
         lista = os.path.splitext(a.salida)[0] + '_lista.txt'
         open(lista, 'w').write(''.join(f"file '{os.path.abspath(p)}'\n" for p in a.unir_tramos))
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lista, '-i', tmp_wav, '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
-                        '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.89:level=disabled', '-movflags', '+faststart', '-shortest', a.salida], check=True)
+                        '-af', f"loudnorm=I={(sb.get('audio') or {}).get('objetivo_lufs', -14)}:TP=-1.5:LRA=11,alimiter=limit=0.89:level=disabled", '-movflags', '+faststart', '-shortest', a.salida], check=True)
         os.remove(lista); os.remove(tmp_wav)
         if getattr(a, '_limpiar', None): shutil.rmtree(a._limpiar, ignore_errors=True)
         print('✔ unido →', a.salida); return
@@ -951,7 +962,7 @@ def main():
     cmd += ['-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'medium', '-profile:v', 'high', '-level', '4.2',
             '-crf', '17' if not a.borrador else '26', '-g', str(int(fps * 2)), '-bf', '2', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
             '-color_range', 'tv', '-movflags', '+faststart']
-    if con_audio: cmd += ['-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.89:level=disabled', '-shortest']
+    if con_audio: cmd += ['-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-af', f"loudnorm=I={(sb.get('audio') or {}).get('objetivo_lufs', -14)}:TP=-1.5:LRA=11,alimiter=limit=0.89:level=disabled", '-shortest']
     cmd += [a.salida]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     import time; t0 = time.time()
