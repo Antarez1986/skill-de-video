@@ -1,0 +1,2708 @@
+{
+ "titulo": "Los números decimales (4.º primaria) · v4 mundos 3D",
+ "fps": 30,
+ "ancho": 1080,
+ "alto": 1920,
+ "subtitulos": {
+  "preset": "viral",
+  "y": 0.87,
+  "tam": 124
+ },
+ "musica": "public/musica.wav",
+ "volumen_musica": 0.24,
+ "carpeta_sfx": "public/sfx",
+ "look": {
+  "vineta": 0.4,
+  "grano": 0.03,
+  "brillo_bloom": 0.2,
+  "saturacion": 1.12
+ },
+ "anticipo": 0.06,
+ "cola": 3.4,
+ "barra_progreso": true,
+ "escenas": [
+  {
+   "texto": "¿Sabías que hay números que viven entre los números enteros?",
+   "cielo": [
+    "#bfe6ff",
+    "#e6f5ff",
+    "#fff3d6"
+   ],
+   "capas": [
+    {
+     "tipo": "mundo3d",
+     "escenario": "aula",
+     "luz": "misterio",
+     "res": 0.33,
+     "grano": 0.025,
+     "aberracion": 0.8,
+     "camara3d": {
+      "a": {
+       "pos": [
+        1.4347939491271973,
+        1.35,
+        0.9253334999084473
+       ],
+       "yaw": -0.22000000181295384,
+       "pitch": -0.019228404570817682,
+       "roll": 0.0,
+       "fov": 66.0
+      },
+      "b": {
+       "pos": [
+        1.094355821609497,
+        1.35,
+        2.4477334022521973
+       ],
+       "yaw": -0.2200000021502079,
+       "pitch": -0.02746562650666892,
+       "roll": 0.0,
+       "fov": 66.0
+      },
+      "enfoque": [
+       5.21,
+       3.65
+      ],
+      "mano": 0.0
+     },
+     "angulo": "nivel"
+    },
+    {
+     "tipo": "titulo_cine",
+     "antetitulo": "MATEMÁTICAS · 4.º",
+     "titulo": "Los números decimales",
+     "subtitulo": "con el Profe Palitos",
+     "y": 0.3,
+     "ini": 0.1,
+     "fin": 2.3,
+     "alto": 0.24,
+     "fijo": true
+    },
+    {
+     "tipo": "tarjeta",
+     "titulo": "NÚMEROS ENTEROS",
+     "lineas": [
+      "0   1   2   3",
+      "¿y lo que hay en medio?"
+     ],
+     "x": 0.5,
+     "y": 0.3,
+     "ancho": 0.64,
+     "tam": 62,
+     "ini": 2.3,
+     "paso": 0.5
+    },
+    {
+     "tipo": "palitos",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "saludar",
+       "expresion": "feliz"
+      },
+      {
+       "t": 1.7,
+       "pose": "pensar",
+       "expresion": "pensando"
+      }
+     ],
+     "props": [],
+     "accesorios": [
+      "gafas",
+      "birrete"
+     ],
+     "camisa": "#3fc1ff",
+     "pantalon": "#3b3f58",
+     "capa": "#e0524a",
+     "mira": "der",
+     "habla": true,
+     "mundo": "frente",
+     "alto_m": 1.3
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.2,
+     "tipo": "riser",
+     "vol": 0.35
+    }
+   ],
+   "plano": "general",
+   "movimiento": "empuje",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.0
+    ]
+   },
+   "momento": "gancho",
+   "look": {
+    "preset": "cine",
+    "fuerza": 0.8
+   }
+  },
+  {
+   "texto": "Sakura midió su cinta ninja: ¡mide más de 2 metros, pero menos de 3!",
+   "cielo": [
+    "#bfe6ff",
+    "#e6f5ff",
+    "#fff3d6"
+   ],
+   "capas": [
+    {
+     "tipo": "mundo3d",
+     "escenario": "patio",
+     "luz": "misterio",
+     "res": 0.33,
+     "grano": 0.025,
+     "aberracion": 0.8,
+     "camara3d": {
+      "a": {
+       "pos": [
+        -0.5646566152572632,
+        2.5,
+        1.664461612701416
+       ],
+       "yaw": 0.4000000265157087,
+       "pitch": -0.42141920410579786,
+       "roll": 0.0,
+       "fov": 44.0
+      },
+      "b": {
+       "pos": [
+        -0.5307772159576416,
+        2.5,
+        1.744593858718872
+       ],
+       "yaw": 0.4000000085562971,
+       "pitch": -0.44498861962581077,
+       "roll": 0.0,
+       "fov": 44.0
+      },
+      "enfoque": [
+       1.94,
+       1.88
+      ],
+      "mano": 0.006
+     },
+     "angulo": "picado"
+    },
+    {
+     "tipo": "recta",
+     "coma": true,
+     "desde": 2,
+     "hasta": 3,
+     "paso_marca": 0.1,
+     "y": 0.34,
+     "ancho": 0.86,
+     "ini": 0.3,
+     "marcar": [
+      2.35
+     ],
+     "tam": 46
+    },
+    {
+     "tipo": "etiqueta",
+     "t": "2,35 m",
+     "x": 0.37,
+     "y": 0.22,
+     "apunta": [
+      0.37,
+      0.325
+     ],
+     "ini": 2.2
+    },
+    {
+     "tipo": "palitos",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "señalar",
+       "expresion": "sorpresa"
+      },
+      {
+       "t": 1.7,
+       "pose": "explicar",
+       "expresion": "feliz"
+      }
+     ],
+     "props": [
+      "cinta_metrica"
+     ],
+     "accesorios": [
+      "gafas",
+      "birrete"
+     ],
+     "camisa": "#3fc1ff",
+     "pantalon": "#3b3f58",
+     "capa": "#e0524a",
+     "mira": "izq",
+     "habla": true,
+     "mundo": "camino",
+     "alto_m": 1.3
+    }
+   ],
+   "transicion": {
+    "tipo": "cruce_zoom",
+    "dur": 0.45,
+    "sfx": true
+   },
+   "plano": "detalle",
+   "movimiento": "mano",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.0
+    ]
+   },
+   "momento": "gancho",
+   "look": {
+    "preset": "cine",
+    "fuerza": 0.8
+   }
+  },
+  {
+   "texto": "Para medir ese pedacito necesitamos los números decimales.",
+   "cielo": [
+    "#bfe6ff",
+    "#e6f5ff",
+    "#fff3d6"
+   ],
+   "capas": [
+    {
+     "tipo": "mundo3d",
+     "escenario": "aula",
+     "luz": "misterio",
+     "res": 0.33,
+     "grano": 0.025,
+     "aberracion": 0.8,
+     "camara3d": {
+      "a": {
+       "pos": [
+        -0.26583826541900635,
+        1.5,
+        0.3917357921600342
+       ],
+       "yaw": -0.4999999813418742,
+       "pitch": -0.015623713562473048,
+       "roll": 0.0,
+       "fov": 58.0
+      },
+      "b": {
+       "pos": [
+        1.051863670349121,
+        1.5,
+        1.7484924793243408
+       ],
+       "yaw": -1.1000000156153036,
+       "pitch": -0.015623713461109866,
+       "roll": 0.0,
+       "fov": 58.0
+      },
+      "enfoque": [
+       3.21,
+       3.21
+      ],
+      "mano": 0.0
+     },
+     "angulo": "hombro"
+    },
+    {
+     "tipo": "pasos",
+     "pasos": [
+      "Entera",
+      "Coma",
+      "Décimos",
+      "Centésimos"
+     ],
+     "activo": [
+      [
+       0,
+       0
+      ]
+     ],
+     "y": 0.075,
+     "ancho": 0.72,
+     "fijo": true
+    },
+    {
+     "tipo": "tarjeta",
+     "titulo": "NÚMEROS DECIMALES",
+     "lineas": [
+      "Entre un entero",
+      "y el siguiente"
+     ],
+     "x": 0.5,
+     "y": 0.32,
+     "ancho": 0.64,
+     "tam": 64,
+     "ini": 0.2,
+     "paso": 0.9
+    },
+    {
+     "tipo": "palitos",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "explicar",
+       "expresion": "feliz"
+      },
+      {
+       "t": 1.7,
+       "pose": "senalar_arriba",
+       "expresion": "orgulloso"
+      }
+     ],
+     "props": [
+      "puntero"
+     ],
+     "accesorios": [
+      "gafas",
+      "birrete"
+     ],
+     "camisa": "#3fc1ff",
+     "pantalon": "#3b3f58",
+     "capa": "#e0524a",
+     "mira": "der",
+     "habla": true,
+     "mundo": "ventana",
+     "alto_m": 1.3
+    }
+   ],
+   "transicion": {
+    "tipo": "diagonal",
+    "dur": 0.45,
+    "sfx": true
+   },
+   "sfx": [
+    {
+     "t": 0.2,
+     "tipo": "ding",
+     "vol": 0.4
+    }
+   ],
+   "plano": "medio",
+   "movimiento": "paneo_izq",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.0
+    ]
+   },
+   "momento": "gancho",
+   "look": {
+    "preset": "cine",
+    "fuerza": 0.8
+   }
+  },
+  {
+   "texto": "Un número decimal tiene una coma que separa dos partes.",
+   "cielo": [
+    "#bfe6ff",
+    "#e6f5ff",
+    "#fff3d6"
+   ],
+   "capas": [
+    {
+     "tipo": "mundo3d",
+     "escenario": "aula",
+     "luz": "dia_calido",
+     "res": 0.33,
+     "grano": 0.025,
+     "aberracion": 0.8,
+     "camara3d": {
+      "a": {
+       "pos": [
+        -0.12850427627563477,
+        0.4,
+        4.614762306213379
+       ],
+       "yaw": 0.3000000363572965,
+       "pitch": 0.785398251981603,
+       "roll": 0.0,
+       "fov": 44.0
+      },
+      "b": {
+       "pos": [
+        -0.09850898385047913,
+        0.4,
+        4.711728572845459
+       ],
+       "yaw": 0.2999999603386174,
+       "pitch": 0.8216516582928179,
+       "roll": 0.0,
+       "fov": 44.0
+      },
+      "enfoque": [
+       1.45,
+       1.36
+      ],
+      "mano": 0.0025
+     },
+     "angulo": "contrapicado"
+    },
+    {
+     "tipo": "pasos",
+     "pasos": [
+      "Entera",
+      "Coma",
+      "Décimos",
+      "Centésimos"
+     ],
+     "activo": [
+      [
+       0,
+       1
+      ]
+     ],
+     "y": 0.075,
+     "ancho": 0.72,
+     "fijo": true
+    },
+    {
+     "tipo": "operacion",
+     "tokens": [
+      "2",
+      ",",
+      "35"
+     ],
+     "x": 0.5,
+     "y": 0.27,
+     "tam": 132,
+     "ini": 0.2,
+     "paso": 0.5,
+     "resultado": 2,
+     "etiquetas": [],
+     "resaltar": null
+    },
+    {
+     "tipo": "palitos",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "señalar",
+       "expresion": "feliz"
+      },
+      {
+       "t": 1.7,
+       "pose": "explicar",
+       "expresion": "neutral"
+      }
+     ],
+     "props": [
+      "puntero"
+     ],
+     "accesorios": [
+      "gafas",
+      "birrete"
+     ],
+     "camisa": "#3fc1ff",
+     "pantalon": "#3b3f58",
+     "capa": "#e0524a",
+     "mira": "izq",
+     "habla": true,
+     "mundo": "frente",
+     "alto_m": 1.3
+    }
+   ],
+   "transicion": {
+    "tipo": "pop",
+    "dur": 0.45,
+    "sfx": true
+   },
+   "sfx": [
+    {
+     "t": 0.2,
+     "tipo": "ding",
+     "vol": 0.4
+    }
+   ],
+   "plano": "detalle",
+   "movimiento": "deriva",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.0
+    ]
+   },
+   "momento": "explica",
+   "look": {
+    "preset": "calido",
+    "fuerza": 0.55
+   }
+  },
+  {
+   "texto": "A la izquierda está la parte entera: 2 metros completos.",
+   "cielo": [
+    "#bfe6ff",
+    "#e6f5ff",
+    "#fff3d6"
+   ],
+   "capas": [
+    {
+     "tipo": "mundo3d",
+     "escenario": "aula",
+     "luz": "dia_calido",
+     "res": 0.33,
+     "grano": 0.025,
+     "aberracion": 0.8,
+     "camara3d": {
+      "a": {
+       "pos": [
+        0.8699310421943665,
+        1.15,
+        0.5991058349609375
+       ],
+       "yaw": -0.4499999761675014,
+       "pitch": 0.33667483457229624,
+       "roll": 0.17,
+       "fov": 74.0
+      },
+      "b": {
+       "pos": [
+        0.60895174741745,
+        1.15,
+        1.1393741369247437
+       ],
+       "yaw": -0.449999995075812,
+       "pitch": 0.46364763239330536,
+       "roll": 0.17,
+       "fov": 74.0
+      },
+      "enfoque": [
+       1.84,
+       1.19
+      ],
+      "mano": 0.0
+     },
+     "angulo": "dutch"
+    },
+    {
+     "tipo": "pasos",
+     "pasos": [
+      "Entera",
+      "Coma",
+      "Décimos",
+      "Centésimos"
+     ],
+     "activo": [
+      [
+       0,
+       0
+      ]
+     ],
+     "y": 0.075,
+     "ancho": 0.72,
+     "fijo": true
+    },
+    {
+     "tipo": "operacion",
+     "tokens": [
+      "2",
+      ",",
+      "35"
+     ],
+     "x": 0.5,
+     "y": 0.27,
+     "tam": 132,
+     "ini": 0,
+     "paso": 0.05,
+     "resultado": 2,
+     "etiquetas": [
+      "ENTERA"
+     ],
+     "resaltar": 0
+    },
+    {
+     "tipo": "tarjeta",
+     "titulo": null,
+     "lineas": [
+      "2 metros completos"
+     ],
+     "x": 0.5,
+     "y": 0.4,
+     "ancho": 0.64,
+     "tam": 60,
+     "ini": 0.2,
+     "paso": 0.5
+    },
+    {
+     "tipo": "palitos",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "señalar",
+       "expresion": "feliz"
+      }
+     ],
+     "props": [
+      "lapiz"
+     ],
+     "accesorios": [
+      "gafas",
+      "birrete"
+     ],
+     "camisa": "#3fc1ff",
+     "pantalon": "#3b3f58",
+     "capa": "#e0524a",
+     "mira": "der",
+     "habla": true,
+     "mundo": "pasillo",
+     "alto_m": 1.3
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.2,
+     "tipo": "ding",
+     "vol": 0.4
+    }
+   ],
+   "plano": "primer_plano",
+   "movimiento": "empuje",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.0
+    ]
+   },
+   "momento": "explica",
+   "look": {
+    "preset": "calido",
+    "fuerza": 0.55
+   }
+  },
+  {
+   "texto": "A la derecha está la parte decimal: un pedacito de metro.",
+   "cielo": [
+    "#bfe6ff",
+    "#e6f5ff",
+    "#fff3d6"
+   ],
+   "capas": [
+    {
+     "tipo": "mundo3d",
+     "escenario": "aula",
+     "luz": "dia_calido",
+     "res": 0.33,
+     "grano": 0.025,
+     "aberracion": 0.8,
+     "camara3d": {
+      "a": {
+       "pos": [
+        -2.4983348846435547,
+        1.35,
+        0.30000001192092896
+       ],
+       "yaw": 0.2363061323128206,
+       "pitch": 0.033511917740709704,
+       "roll": 0.0,
+       "fov": 58.0
+      },
+      "b": {
+       "pos": [
+        -2.456434726715088,
+        1.35,
+        0.30000001192092896
+       ],
+       "yaw": 0.22260549902687776,
+       "pitch": 0.033619250272604886,
+       "roll": 0.0,
+       "fov": 58.0
+      },
+      "enfoque": [
+       2.97,
+       2.96
+      ],
+      "mano": 0.006
+     },
+     "angulo": "nivel"
+    },
+    {
+     "tipo": "pasos",
+     "pasos": [
+      "Entera",
+      "Coma",
+      "Décimos",
+      "Centésimos"
+     ],
+     "activo": [
+      [
+       0,
+       1
+      ]
+     ],
+     "y": 0.075,
+     "ancho": 0.72,
+     "fijo": true
+    },
+    {
+     "tipo": "operacion",
+     "tokens": [
+      "2",
+      ",",
+      "35"
+     ],
+     "x": 0.5,
+     "y": 0.27,
+     "tam": 132,
+     "ini": 0,
+     "paso": 0.05,
+     "resultado": 2,
+     "etiquetas": [
+      null,
+      null,
+      "DECIMAL"
+     ],
+     "resaltar": 2
+    },
+    {
+     "tipo": "tarjeta",
+     "titulo": null,
+     "lineas": [
+      "Un pedacito de metro"
+     ],
+     "x": 0.5,
+     "y": 0.4,
+     "ancho": 0.64,
+     "tam": 60,
+     "ini": 0.2,
+     "paso": 0.5
+    },
+    {
+     "tipo": "palitos",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "explicar",
+       "expresion": "pensando"
+      },
+      {
+       "t": 1.7,
+       "pose": "señalar",
+       "expresion": "feliz"
+      }
+     ],
+     "props": [
+      "lapiz"
+     ],
+     "accesorios": [
+      "gafas",
+      "birrete"
+     ],
+     "camisa": "#3fc1ff",
+     "pantalon": "#3b3f58",
+     "capa": "#e0524a",
+     "mira": "izq",
+     "habla": true,
+     "mundo": "ventana",
+     "alto_m": 1.3
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.2,
+     "tipo": "ding",
+     "vol": 0.4
+    }
+   ],
+   "plano": "medio",
+   "movimiento": "mano",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.0
+    ]
+   },
+   "momento": "explica",
+   "look": {
+    "preset": "calido",
+    "fuerza": 0.55
+   }
+  },
+  {
+   "texto": "Imagina una barra de chocolate partida en diez trozos iguales.",
+   "cielo": [
+    "#bfe6ff",
+    "#e6f5ff",
+    "#fff3d6"
+   ],
+   "capas": [
+    {
+     "tipo": "mundo3d",
+     "escenario": "aula",
+     "luz": "dia_calido",
+     "res": 0.33,
+     "grano": 0.025,
+     "aberracion": 0.8,
+     "camara3d": {
+      "a": {
+       "pos": [
+        0.8646566271781921,
+        2.5,
+        4.664461612701416
+       ],
+       "yaw": -0.4000000265157087,
+       "pitch": -0.42141920410579786,
+       "roll": 0.0,
+       "fov": 44.0
+      },
+      "b": {
+       "pos": [
+        0.6952596306800842,
+        2.5,
+        5.065123081207275
+       ],
+       "yaw": -0.3999999974035737,
+       "pitch": -0.5695926949423247,
+       "roll": 0.0,
+       "fov": 44.0
+      },
+      "enfoque": [
+       1.94,
+       1.66
+      ],
+      "mano": 0.0
+     },
+     "angulo": "picado"
+    },
+    {
+     "tipo": "pasos",
+     "pasos": [
+      "Entera",
+      "Coma",
+      "Décimos",
+      "Centésimos"
+     ],
+     "activo": [
+      [
+       0,
+       2
+      ]
+     ],
+     "y": 0.075,
+     "ancho": 0.72,
+     "fijo": true
+    },
+    {
+     "tipo": "fraccion",
+     "num": 10,
+     "den": 10,
+     "estilo": "barra",
+     "x": 0.5,
+     "y": 0.24,
+     "radio": 0.21,
+     "ini": 0.3,
+     "paso": 0.26,
+     "color": "#8b4a2b",
+     "color_vacio": "#ffe2b8",
+     "tam": 110
+    },
+    {
+     "tipo": "tarjeta",
+     "titulo": null,
+     "lineas": [
+      "10 trozos iguales"
+     ],
+     "x": 0.5,
+     "y": 0.4,
+     "ancho": 0.6,
+     "tam": 62,
+     "ini": 1.5,
+     "paso": 0.5
+    },
+    {
+     "tipo": "palitos",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "explicar",
+       "expresion": "feliz"
+      }
+     ],
+     "props": [],
+     "accesorios": [
+      "gafas",
+      "birrete"
+     ],
+     "camisa": "#3fc1ff",
+     "pantalon": "#3b3f58",
+     "capa": "#e0524a",
+     "mira": "der",
+     "habla": true,
+     "mundo": "frente",
+     "alto_m": 1.3
+    }
+   ],
+   "transicion": {
+    "tipo": "tinta",
+    "dur": 0.45,
+    "sfx": true
+   },
+   "plano": "detalle",
+   "movimiento": "empuje",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.0
+    ]
+   },
+   "momento": "explica",
+   "look": {
+    "preset": "calido",
+    "fuerza": 0.55
+   }
+  },
+  {
+   "texto": "Cada trozo es un décimo.",
+   "cielo": [
+    "#bfe6ff",
+    "#e6f5ff",
+    "#fff3d6"
+   ],
+   "capas": [
+    {
+     "tipo": "mundo3d",
+     "escenario": "aula",
+     "luz": "dia_calido",
+     "res": 0.33,
+     "grano": 0.025,
+     "aberracion": 0.8,
+     "camara3d": {
+      "a": {
+       "pos": [
+        -0.5910404324531555,
+        0.4,
+        0.489327073097229
+       ],
+       "yaw": 0.3000000026337704,
+       "pitch": 0.6273081965679649,
+       "roll": 0.0,
+       "fov": 50.0
+      },
+      "b": {
+       "pos": [
+        -0.5555779933929443,
+        0.4,
+        0.603967547416687
+       ],
+       "yaw": 0.30000001058647274,
+       "pitch": 0.6569796804585076,
+       "roll": 0.0,
+       "fov": 50.0
+      },
+      "enfoque": [
+       1.97,
+       1.86
+      ],
+      "mano": 0.006
+     },
+     "angulo": "contrapicado"
+    },
+    {
+     "tipo": "pasos",
+     "pasos": [
+      "Entera",
+      "Coma",
+      "Décimos",
+      "Centésimos"
+     ],
+     "activo": [
+      [
+       0,
+       2
+      ]
+     ],
+     "y": 0.075,
+     "ancho": 0.72,
+     "fijo": true
+    },
+    {
+     "tipo": "fraccion",
+     "num": 1,
+     "den": 10,
+     "estilo": "barra",
+     "x": 0.5,
+     "y": 0.24,
+     "radio": 0.21,
+     "ini": 0,
+     "paso": 0.02,
+     "color": "#8b4a2b",
+     "color_vacio": "#ffe2b8",
+     "tam": 110
+    },
+    {
+     "tipo": "operacion",
+     "tokens": [
+      "1/10",
+      "=",
+      "0,1"
+     ],
+     "x": 0.5,
+     "y": 0.48,
+     "tam": 104,
+     "ini": 0.3,
+     "paso": 0.5,
+     "resultado": 2,
+     "etiquetas": [],
+     "resaltar": null
+    },
+    {
+     "tipo": "palitos",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "señalar",
+       "expresion": "pensando"
+      },
+      {
+       "t": 1.7,
+       "pose": "pensar",
+       "expresion": "pensando"
+      }
+     ],
+     "props": [],
+     "accesorios": [
+      "gafas",
+      "birrete"
+     ],
+     "camisa": "#3fc1ff",
+     "pantalon": "#3b3f58",
+     "capa": "#e0524a",
+     "mira": "izq",
+     "habla": true,
+     "mundo": "pasillo",
+     "alto_m": 1.3
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.2,
+     "tipo": "ding",
+     "vol": 0.4
+    }
+   ],
+   "plano": "primer_plano",
+   "movimiento": "mano",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.0
+    ]
+   },
+   "momento": "explica",
+   "look": {
+    "preset": "calido",
+    "fuerza": 0.55
+   }
+  },
+  {
+   "texto": "Si comes cinco trozos, comiste cinco décimos, que se escribe cero coma cinco.",
+   "cielo": [
+    "#bfe6ff",
+    "#e6f5ff",
+    "#fff3d6"
+   ],
+   "capas": [
+    {
+     "tipo": "mundo3d",
+     "escenario": "aula",
+     "luz": "dia_calido",
+     "res": 0.33,
+     "grano": 0.025,
+     "aberracion": 0.8,
+     "camara3d": {
+      "a": {
+       "pos": [
+        -0.26583826541900635,
+        1.5,
+        0.3917357921600342
+       ],
+       "yaw": -0.4999999813418742,
+       "pitch": -0.015623713562473048,
+       "roll": 0.0,
+       "fov": 58.0
+      },
+      "b": {
+       "pos": [
+        1.051863670349121,
+        1.5,
+        1.7484924793243408
+       ],
+       "yaw": -1.1000000156153036,
+       "pitch": -0.015623713461109866,
+       "roll": 0.0,
+       "fov": 58.0
+      },
+      "enfoque": [
+       3.21,
+       3.21
+      ],
+      "mano": 0.0
+     },
+     "angulo": "hombro"
+    },
+    {
+     "tipo": "pasos",
+     "pasos": [
+      "Entera",
+      "Coma",
+      "Décimos",
+      "Centésimos"
+     ],
+     "activo": [
+      [
+       0,
+       2
+      ]
+     ],
+     "y": 0.075,
+     "ancho": 0.72,
+     "fijo": true
+    },
+    {
+     "tipo": "fraccion",
+     "num": 5,
+     "den": 10,
+     "estilo": "barra",
+     "x": 0.5,
+     "y": 0.22,
+     "radio": 0.21,
+     "ini": 0,
+     "paso": 0.02,
+     "color": "#8b4a2b",
+     "color_vacio": "#ffe2b8",
+     "tam": 110
+    },
+    {
+     "tipo": "operacion",
+     "tokens": [
+      "5/10",
+      "=",
+      "0,5"
+     ],
+     "x": 0.5,
+     "y": 0.48,
+     "tam": 118,
+     "ini": 1.0,
+     "paso": 0.6,
+     "resultado": 2,
+     "etiquetas": [],
+     "resaltar": null
+    },
+    {
+     "tipo": "palitos",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "celebrar",
+       "expresion": "feliz"
+      },
+      {
+       "t": 1.7,
+       "pose": "explicar",
+       "expresion": "feliz"
+      }
+     ],
+     "props": [
+      "lapiz"
+     ],
+     "accesorios": [
+      "gafas",
+      "birrete"
+     ],
+     "camisa": "#3fc1ff",
+     "pantalon": "#3b3f58",
+     "capa": "#e0524a",
+     "mira": "der",
+     "habla": true,
+     "mundo": "ventana",
+     "alto_m": 1.3
+    }
+   ],
+   "transicion": {
+    "tipo": "diagonal",
+    "dur": 0.45,
+    "sfx": true
+   },
+   "sfx": [
+    {
+     "t": 2.2,
+     "tipo": "ding",
+     "vol": 0.45
+    }
+   ],
+   "plano": "medio",
+   "movimiento": "paneo_izq",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.0
+    ]
+   },
+   "momento": "explica",
+   "look": {
+    "preset": "calido",
+    "fuerza": 0.55
+   }
+  },
+  {
+   "texto": "¡Es justo la mitad de la barra!",
+   "cielo": [
+    "#bfe6ff",
+    "#e6f5ff",
+    "#fff3d6"
+   ],
+   "capas": [
+    {
+     "tipo": "mundo3d",
+     "escenario": "aula",
+     "luz": "dia_calido",
+     "res": 0.33,
+     "grano": 0.025,
+     "aberracion": 0.8,
+     "camara3d": {
+      "a": {
+       "pos": [
+        -0.576191246509552,
+        2.5,
+        3.927612781524658
+       ],
+       "yaw": 0.3999999983050288,
+       "pitch": -0.28123219464912547,
+       "roll": 0.0,
+       "fov": 44.0
+      },
+      "b": {
+       "pos": [
+        -1.277144193649292,
+        2.5,
+        2.269702911376953
+       ],
+       "yaw": 0.3999999620243242,
+       "pitch": -0.15913671993304584,
+       "roll": 0.0,
+       "fov": 25.980125526793174
+      },
+      "enfoque": [
+       2.58,
+       4.24
+      ],
+      "mano": 0.0
+     },
+     "angulo": "picado"
+    },
+    {
+     "tipo": "pasos",
+     "pasos": [
+      "Entera",
+      "Coma",
+      "Décimos",
+      "Centésimos"
+     ],
+     "activo": [
+      [
+       0,
+       2
+      ]
+     ],
+     "y": 0.075,
+     "ancho": 0.72,
+     "fijo": true
+    },
+    {
+     "tipo": "fraccion",
+     "num": 5,
+     "den": 10,
+     "estilo": "barra",
+     "x": 0.5,
+     "y": 0.22,
+     "radio": 0.21,
+     "ini": 0,
+     "paso": 0.02,
+     "color": "#8b4a2b",
+     "color_vacio": "#ffe2b8",
+     "tam": 110
+    },
+    {
+     "tipo": "tarjeta",
+     "titulo": "¡MITAD!",
+     "lineas": [
+      "0,5 = la mitad"
+     ],
+     "x": 0.5,
+     "y": 0.5,
+     "ancho": 0.64,
+     "tam": 72,
+     "ini": 0.2,
+     "paso": 0.6
+    },
+    {
+     "tipo": "sello",
+     "simbolo": "estrella",
+     "x": 0.86,
+     "y": 0.15,
+     "tam": 110,
+     "ini": 0.5
+    },
+    {
+     "tipo": "palitos",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "celebrar",
+       "expresion": "risa"
+      }
+     ],
+     "props": [],
+     "accesorios": [
+      "gafas",
+      "birrete"
+     ],
+     "camisa": "#3fc1ff",
+     "pantalon": "#3b3f58",
+     "capa": "#e0524a",
+     "mira": "izq",
+     "habla": true,
+     "mundo": "frente",
+     "alto_m": 1.3
+    }
+   ],
+   "transicion": {
+    "tipo": "pop",
+    "dur": 0.45,
+    "sfx": true
+   },
+   "sfx": [
+    {
+     "t": 0.2,
+     "tipo": "pop",
+     "vol": 0.4
+    }
+   ],
+   "efecto": "vertigo",
+   "plano": "detalle",
+   "movimiento": "deriva",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.0
+    ]
+   },
+   "momento": "explica",
+   "look": {
+    "preset": "calido",
+    "fuerza": 0.55
+   }
+  },
+  {
+   "texto": "Ahora parte un solo trozo en diez pedacitos más pequeños.",
+   "cielo": [
+    "#bfe6ff",
+    "#e6f5ff",
+    "#fff3d6"
+   ],
+   "capas": [
+    {
+     "tipo": "mundo3d",
+     "escenario": "aula",
+     "luz": "dia_calido",
+     "res": 0.33,
+     "grano": 0.025,
+     "aberracion": 0.8,
+     "camara3d": {
+      "a": {
+       "pos": [
+        0.8699310421943665,
+        1.15,
+        0.5991058349609375
+       ],
+       "yaw": -0.4499999761675014,
+       "pitch": 0.33667483457229624,
+       "roll": 0.17,
+       "fov": 74.0
+      },
+      "b": {
+       "pos": [
+        0.60895174741745,
+        1.15,
+        1.1393741369247437
+       ],
+       "yaw": -0.449999995075812,
+       "pitch": 0.46364763239330536,
+       "roll": 0.17,
+       "fov": 74.0
+      },
+      "enfoque": [
+       1.84,
+       1.19
+      ],
+      "mano": 0.0
+     },
+     "angulo": "dutch"
+    },
+    {
+     "tipo": "pasos",
+     "pasos": [
+      "Entera",
+      "Coma",
+      "Décimos",
+      "Centésimos"
+     ],
+     "activo": [
+      [
+       0,
+       3
+      ]
+     ],
+     "y": 0.075,
+     "ancho": 0.72,
+     "fijo": true
+    },
+    {
+     "tipo": "matriz",
+     "filas": 1,
+     "columnas": 10,
+     "x": 0.5,
+     "y": 0.2,
+     "ancho": 0.86,
+     "alto": 0.06,
+     "forma": "cuadrado",
+     "ini": 0,
+     "paso": 0.02,
+     "colores": [
+      "#ffe2b8"
+     ],
+     "color_por": "fila"
+    },
+    {
+     "tipo": "matriz",
+     "filas": 10,
+     "columnas": 10,
+     "x": 0.5,
+     "y": 0.36,
+     "ancho": 0.5,
+     "alto": 0.3,
+     "forma": "cuadrado",
+     "ini": 0.8,
+     "paso": 0.03,
+     "colores": [
+      "#8b4a2b",
+      "#c0763f"
+     ],
+     "color_por": "suma"
+    },
+    {
+     "tipo": "palitos",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "pensar",
+       "expresion": "pensando"
+      },
+      {
+       "t": 1.7,
+       "pose": "señalar",
+       "expresion": "sorpresa"
+      }
+     ],
+     "props": [
+      "lupa"
+     ],
+     "accesorios": [
+      "gafas",
+      "birrete"
+     ],
+     "camisa": "#3fc1ff",
+     "pantalon": "#3b3f58",
+     "capa": "#e0524a",
+     "mira": "der",
+     "habla": true,
+     "mundo": "pasillo",
+     "alto_m": 1.3
+    }
+   ],
+   "transicion": {
+    "tipo": "reloj",
+    "dur": 0.45,
+    "sfx": true
+   },
+   "plano": "primer_plano",
+   "movimiento": "empuje",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.0
+    ]
+   },
+   "momento": "explica",
+   "look": {
+    "preset": "calido",
+    "fuerza": 0.55
+   }
+  },
+  {
+   "texto": "Cada pedacito es un centésimo, porque la barra entera quedó en cien partes.",
+   "cielo": [
+    "#bfe6ff",
+    "#e6f5ff",
+    "#fff3d6"
+   ],
+   "capas": [
+    {
+     "tipo": "mundo3d",
+     "escenario": "aula",
+     "luz": "dia_calido",
+     "res": 0.33,
+     "grano": 0.025,
+     "aberracion": 0.8,
+     "camara3d": {
+      "a": {
+       "pos": [
+        -2.4983348846435547,
+        1.35,
+        0.30000001192092896
+       ],
+       "yaw": 0.2363061323128206,
+       "pitch": 0.033511917740709704,
+       "roll": 0.0,
+       "fov": 58.0
+      },
+      "b": {
+       "pos": [
+        -2.456434726715088,
+        1.35,
+        0.30000001192092896
+       ],
+       "yaw": 0.22260549902687776,
+       "pitch": 0.033619250272604886,
+       "roll": 0.0,
+       "fov": 58.0
+      },
+      "enfoque": [
+       2.97,
+       2.96
+      ],
+      "mano": 0.006
+     },
+     "angulo": "nivel"
+    },
+    {
+     "tipo": "pasos",
+     "pasos": [
+      "Entera",
+      "Coma",
+      "Décimos",
+      "Centésimos"
+     ],
+     "activo": [
+      [
+       0,
+       3
+      ]
+     ],
+     "y": 0.075,
+     "ancho": 0.72,
+     "fijo": true
+    },
+    {
+     "tipo": "matriz",
+     "filas": 10,
+     "columnas": 10,
+     "x": 0.5,
+     "y": 0.27,
+     "ancho": 0.5,
+     "alto": 0.3,
+     "forma": "cuadrado",
+     "ini": 0,
+     "paso": 0.005,
+     "colores": [
+      "#8b4a2b",
+      "#c0763f"
+     ],
+     "color_por": "suma"
+    },
+    {
+     "tipo": "operacion",
+     "tokens": [
+      "1/100",
+      "=",
+      "0,01"
+     ],
+     "x": 0.5,
+     "y": 0.5,
+     "tam": 96,
+     "ini": 1.2,
+     "paso": 0.5,
+     "resultado": 2,
+     "etiquetas": [],
+     "resaltar": null
+    },
+    {
+     "tipo": "palitos",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "explicar",
+       "expresion": "feliz"
+      },
+      {
+       "t": 1.7,
+       "pose": "señalar",
+       "expresion": "orgulloso"
+      }
+     ],
+     "props": [],
+     "accesorios": [
+      "gafas",
+      "birrete"
+     ],
+     "camisa": "#3fc1ff",
+     "pantalon": "#3b3f58",
+     "capa": "#e0524a",
+     "mira": "izq",
+     "habla": true,
+     "mundo": "ventana",
+     "alto_m": 1.3
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.2,
+     "tipo": "ding",
+     "vol": 0.4
+    }
+   ],
+   "plano": "medio",
+   "movimiento": "mano",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.0
+    ]
+   },
+   "momento": "explica",
+   "look": {
+    "preset": "calido",
+    "fuerza": 0.55
+   }
+  },
+  {
+   "texto": "Veinticinco centésimos se escribe cero coma veinticinco.",
+   "cielo": [
+    "#bfe6ff",
+    "#e6f5ff",
+    "#fff3d6"
+   ],
+   "capas": [
+    {
+     "tipo": "mundo3d",
+     "escenario": "aula",
+     "luz": "dia_calido",
+     "res": 0.33,
+     "grano": 0.025,
+     "aberracion": 0.8,
+     "camara3d": {
+      "a": {
+       "pos": [
+        0.9649204611778259,
+        0.4,
+        3.8504929542541504
+       ],
+       "yaw": -0.3000000005164825,
+       "pitch": 0.572459840324948,
+       "roll": 0.0,
+       "fov": 44.0
+      },
+      "b": {
+       "pos": [
+        1.496856927871704,
+        0.4,
+        2.130887269973755
+       ],
+       "yaw": -0.3000000364047483,
+       "pitch": 0.34380581212997224,
+       "roll": 0.0,
+       "fov": 28.223916992308325
+      },
+      "enfoque": [
+       2.22,
+       4.02
+      ],
+      "mano": 0.0
+     },
+     "angulo": "contrapicado"
+    },
+    {
+     "tipo": "pasos",
+     "pasos": [
+      "Entera",
+      "Coma",
+      "Décimos",
+      "Centésimos"
+     ],
+     "activo": [
+      [
+       0,
+       3
+      ]
+     ],
+     "y": 0.075,
+     "ancho": 0.72,
+     "fijo": true
+    },
+    {
+     "tipo": "matriz",
+     "filas": 10,
+     "columnas": 10,
+     "x": 0.5,
+     "y": 0.27,
+     "ancho": 0.5,
+     "alto": 0.3,
+     "forma": "cuadrado",
+     "ini": 0,
+     "paso": 0.004,
+     "colores": [
+      "#ffe2b8"
+     ]
+    },
+    {
+     "tipo": "matriz",
+     "filas": 10,
+     "columnas": 10,
+     "x": 0.5,
+     "y": 0.27,
+     "ancho": 0.5,
+     "alto": 0.3,
+     "forma": "cuadrado",
+     "ini": 0.4,
+     "paso": 0.05,
+     "total": 25,
+     "colores": [
+      "#ff5a7a"
+     ]
+    },
+    {
+     "tipo": "marcador",
+     "forma": "circulo",
+     "x": 0.5,
+     "y": 0.17,
+     "ancho": 0.56,
+     "alto": 0.1,
+     "color": "#ff9a1f",
+     "ini": 1.0
+    },
+    {
+     "tipo": "operacion",
+     "tokens": [
+      "25/100",
+      "=",
+      "0,25"
+     ],
+     "x": 0.5,
+     "y": 0.5,
+     "tam": 96,
+     "ini": 1.6,
+     "paso": 0.6,
+     "resultado": 2,
+     "etiquetas": [],
+     "resaltar": null
+    },
+    {
+     "tipo": "palitos",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "celebrar",
+       "expresion": "feliz"
+      }
+     ],
+     "props": [],
+     "accesorios": [
+      "gafas",
+      "birrete"
+     ],
+     "camisa": "#3fc1ff",
+     "pantalon": "#3b3f58",
+     "capa": "#e0524a",
+     "mira": "der",
+     "habla": true,
+     "mundo": "frente",
+     "alto_m": 1.3
+    }
+   ],
+   "transicion": {
+    "tipo": "estrellas",
+    "dur": 0.45,
+    "sfx": true
+   },
+   "sfx": [
+    {
+     "t": 2.5,
+     "tipo": "ding",
+     "vol": 0.45
+    }
+   ],
+   "efecto": "vertigo",
+   "plano": "detalle",
+   "movimiento": "deriva",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.0
+    ]
+   },
+   "momento": "explica",
+   "look": {
+    "preset": "calido",
+    "fuerza": 0.55
+   }
+  },
+  {
+   "texto": "Volvamos a la cinta: mide dos coma treinta y cinco metros.",
+   "cielo": [
+    "#bfe6ff",
+    "#e6f5ff",
+    "#fff3d6"
+   ],
+   "capas": [
+    {
+     "tipo": "mundo3d",
+     "escenario": "patio",
+     "luz": "dia_calido",
+     "res": 0.33,
+     "grano": 0.025,
+     "aberracion": 0.8,
+     "camara3d": {
+      "a": {
+       "pos": [
+        -0.60895174741745,
+        1.15,
+        1.739374041557312
+       ],
+       "yaw": 0.449999995075812,
+       "pitch": 0.46364763239330536,
+       "roll": -0.17,
+       "fov": 74.0
+      },
+      "b": {
+       "pos": [
+        -0.8699310421943665,
+        1.15,
+        1.1991057395935059
+       ],
+       "yaw": 0.4499999761675014,
+       "pitch": 0.33667483457229624,
+       "roll": -0.17,
+       "fov": 74.0
+      },
+      "enfoque": [
+       1.19,
+       1.84
+      ],
+      "mano": 0.0
+     },
+     "angulo": "dutch"
+    },
+    {
+     "tipo": "operacion",
+     "tokens": [
+      "2",
+      ",",
+      "35",
+      "m"
+     ],
+     "x": 0.5,
+     "y": 0.27,
+     "tam": 140,
+     "ini": 0.2,
+     "paso": 0.45,
+     "resultado": 2,
+     "etiquetas": [],
+     "resaltar": null
+    },
+    {
+     "tipo": "palitos",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "señalar",
+       "expresion": "feliz"
+      },
+      {
+       "t": 1.7,
+       "pose": "explicar",
+       "expresion": "feliz"
+      }
+     ],
+     "props": [
+      "cinta_metrica"
+     ],
+     "accesorios": [
+      "gafas",
+      "birrete"
+     ],
+     "camisa": "#3fc1ff",
+     "pantalon": "#3b3f58",
+     "capa": "#e0524a",
+     "mira": "izq",
+     "habla": true,
+     "mundo": "camino",
+     "alto_m": 1.3
+    }
+   ],
+   "transicion": {
+    "tipo": "latigazo",
+    "dur": 0.45,
+    "sfx": true
+   },
+   "plano": "primer_plano",
+   "movimiento": "retirada",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.0
+    ]
+   },
+   "momento": "explica",
+   "look": {
+    "preset": "calido",
+    "fuerza": 0.55
+   }
+  },
+  {
+   "texto": "Son 2 metros enteros y treinta y cinco centésimos.",
+   "cielo": [
+    "#bfe6ff",
+    "#e6f5ff",
+    "#fff3d6"
+   ],
+   "capas": [
+    {
+     "tipo": "mundo3d",
+     "escenario": "patio",
+     "luz": "tension",
+     "res": 0.33,
+     "grano": 0.025,
+     "aberracion": 0.8,
+     "camara3d": {
+      "a": {
+       "pos": [
+        0.13416171073913574,
+        1.5,
+        1.391735553741455
+       ],
+       "yaw": -0.4999999813418742,
+       "pitch": -0.015623713562473048,
+       "roll": 0.0,
+       "fov": 58.0
+      },
+      "b": {
+       "pos": [
+        1.4518636465072632,
+        1.5,
+        2.7484922409057617
+       ],
+       "yaw": -1.1000000156153036,
+       "pitch": -0.015623713461109866,
+       "roll": 0.0,
+       "fov": 58.0
+      },
+      "enfoque": [
+       3.21,
+       3.21
+      ],
+      "mano": 0.0
+     },
+     "angulo": "hombro"
+    },
+    {
+     "tipo": "operacion",
+     "tokens": [
+      "2",
+      ",",
+      "35"
+     ],
+     "x": 0.5,
+     "y": 0.27,
+     "tam": 130,
+     "ini": 0,
+     "paso": 0.05,
+     "resultado": 2,
+     "etiquetas": [
+      "ENTEROS",
+      null,
+      "CENTÉSIMOS"
+     ],
+     "resaltar": null
+    },
+    {
+     "tipo": "tarjeta",
+     "titulo": null,
+     "lineas": [
+      "2 metros",
+      "35 centésimos de metro"
+     ],
+     "x": 0.5,
+     "y": 0.4,
+     "ancho": 0.64,
+     "tam": 54,
+     "ini": 0.2,
+     "paso": 0.7
+    },
+    {
+     "tipo": "palitos",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "explicar",
+       "expresion": "feliz"
+      },
+      {
+       "t": 1.7,
+       "pose": "cruzado",
+       "expresion": "orgulloso"
+      }
+     ],
+     "props": [],
+     "accesorios": [
+      "gafas",
+      "birrete"
+     ],
+     "camisa": "#3fc1ff",
+     "pantalon": "#3b3f58",
+     "capa": "#e0524a",
+     "mira": "der",
+     "habla": true,
+     "mundo": "banca",
+     "alto_m": 1.3
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.2,
+     "tipo": "ding",
+     "vol": 0.4
+    }
+   ],
+   "plano": "medio",
+   "movimiento": "paneo_izq",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.0
+    ]
+   },
+   "momento": "reto",
+   "look": {
+    "preset": "noir",
+    "fuerza": 0.35
+   }
+  },
+  {
+   "texto": "Recuerda: la coma separa lo entero de lo que sobra.",
+   "cielo": [
+    "#bfe6ff",
+    "#e6f5ff",
+    "#fff3d6"
+   ],
+   "capas": [
+    {
+     "tipo": "mundo3d",
+     "escenario": "biblioteca",
+     "luz": "tension",
+     "res": 0.33,
+     "grano": 0.025,
+     "aberracion": 0.8,
+     "camara3d": {
+      "a": {
+       "pos": [
+        -0.5847939848899841,
+        1.35,
+        1.5253334045410156
+       ],
+       "yaw": 0.22000000181295384,
+       "pitch": -0.08632341400926169,
+       "roll": 0.0,
+       "fov": 66.0
+      },
+      "b": {
+       "pos": [
+        -0.5847939848899841,
+        1.35,
+        1.5253334045410156
+       ],
+       "yaw": 0.006856298390989747,
+       "pitch": -0.08844237896940801,
+       "roll": 0.0,
+       "fov": 66.0
+      },
+      "enfoque": [
+       5.09,
+       5.09
+      ],
+      "mano": 0.0
+     },
+     "angulo": "nivel"
+    },
+    {
+     "tipo": "tarjeta_paso",
+     "numero": 1,
+     "titulo": "La coma separa",
+     "detalle": "lo entero de lo que sobra",
+     "y": 0.2,
+     "ini": 0.2,
+     "linea": false
+    },
+    {
+     "tipo": "tarjeta_paso",
+     "numero": 2,
+     "titulo": "1.º lugar: décimos",
+     "detalle": "primer número tras la coma",
+     "y": 0.36,
+     "ini": 2.0,
+     "linea": false
+    },
+    {
+     "tipo": "palitos",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "señalar",
+       "expresion": "feliz"
+      },
+      {
+       "t": 1.7,
+       "pose": "explicar",
+       "expresion": "feliz"
+      }
+     ],
+     "props": [
+      "puntero"
+     ],
+     "accesorios": [
+      "gafas",
+      "birrete"
+     ],
+     "camisa": "#3fc1ff",
+     "pantalon": "#3b3f58",
+     "capa": "#e0524a",
+     "mira": "izq",
+     "habla": true,
+     "mundo": "frente",
+     "alto_m": 1.3
+    }
+   ],
+   "transicion": {
+    "tipo": "fundido",
+    "dur": 0.45,
+    "sfx": true
+   },
+   "plano": "general",
+   "movimiento": "paneo_der",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.0
+    ]
+   },
+   "momento": "reto",
+   "look": {
+    "preset": "noir",
+    "fuerza": 0.35
+   }
+  },
+  {
+   "texto": "El primer lugar después de la coma son los décimos, y el segundo, los centésimos.",
+   "cielo": [
+    "#bfe6ff",
+    "#e6f5ff",
+    "#fff3d6"
+   ],
+   "capas": [
+    {
+     "tipo": "mundo3d",
+     "escenario": "biblioteca",
+     "luz": "tension",
+     "res": 0.33,
+     "grano": 0.025,
+     "aberracion": 0.8,
+     "camara3d": {
+      "a": {
+       "pos": [
+        2.0646567344665527,
+        2.5,
+        1.0644617080688477
+       ],
+       "yaw": -0.4000001022391743,
+       "pitch": -0.42141919215550516,
+       "roll": 0.0,
+       "fov": 44.0
+      },
+      "b": {
+       "pos": [
+        1.8952596187591553,
+        2.5,
+        1.465123176574707
+       ],
+       "yaw": -0.3999999974035737,
+       "pitch": -0.5695926949423247,
+       "roll": 0.0,
+       "fov": 44.0
+      },
+      "enfoque": [
+       1.94,
+       1.66
+      ],
+      "mano": 0.0
+     },
+     "angulo": "picado"
+    },
+    {
+     "tipo": "operacion",
+     "tokens": [
+      "0",
+      ",",
+      "3",
+      "7"
+     ],
+     "x": 0.5,
+     "y": 0.26,
+     "tam": 130,
+     "ini": 0.2,
+     "paso": 0.4,
+     "resultado": 3,
+     "etiquetas": [
+      null,
+      null,
+      "1.º",
+      "2.º"
+     ],
+     "resaltar": null
+    },
+    {
+     "tipo": "tarjeta",
+     "titulo": null,
+     "lineas": [
+      "1.º lugar: décimos",
+      "2.º lugar: centésimos"
+     ],
+     "x": 0.5,
+     "y": 0.42,
+     "ancho": 0.64,
+     "tam": 52,
+     "ini": 2.0,
+     "paso": 1.2
+    },
+    {
+     "tipo": "palitos",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "explicar",
+       "expresion": "feliz"
+      },
+      {
+       "t": 1.7,
+       "pose": "señalar",
+       "expresion": "feliz"
+      }
+     ],
+     "props": [
+      "regla"
+     ],
+     "accesorios": [
+      "gafas",
+      "birrete"
+     ],
+     "camisa": "#3fc1ff",
+     "pantalon": "#3b3f58",
+     "capa": "#e0524a",
+     "mira": "der",
+     "habla": true,
+     "mundo": "mesa",
+     "alto_m": 1.3
+    }
+   ],
+   "transicion": {
+    "tipo": "diagonal",
+    "dur": 0.45,
+    "sfx": true
+   },
+   "sfx": [
+    {
+     "t": 0.2,
+     "tipo": "ding",
+     "vol": 0.4
+    }
+   ],
+   "plano": "detalle",
+   "movimiento": "empuje",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.0
+    ]
+   },
+   "momento": "reto",
+   "look": {
+    "preset": "noir",
+    "fuerza": 0.35
+   }
+  },
+  {
+   "texto": "Ahora tú: ¿cómo se escribe siete décimos?",
+   "cielo": [
+    "#bfe6ff",
+    "#e6f5ff",
+    "#fff3d6"
+   ],
+   "capas": [
+    {
+     "tipo": "mundo3d",
+     "escenario": "aula",
+     "luz": "eureka",
+     "res": 0.33,
+     "grano": 0.025,
+     "aberracion": 0.8,
+     "camara3d": {
+      "a": {
+       "pos": [
+        -2.5999999046325684,
+        1.5,
+        0.9705386161804199
+       ],
+       "yaw": 0.344520346405314,
+       "pitch": -0.02110592462829826,
+       "roll": 0.0,
+       "fov": 58.0
+      },
+      "b": {
+       "pos": [
+        -2.5999999046325684,
+        1.5,
+        1.1043062210083008
+       ],
+       "yaw": 0.36466232635173546,
+       "pitch": -0.022285905143014574,
+       "roll": 0.0,
+       "fov": 58.0
+      },
+      "enfoque": [
+       2.38,
+       2.25
+      ],
+      "mano": 0.006
+     },
+     "angulo": "hombro"
+    },
+    {
+     "tipo": "quiz",
+     "pregunta": "¿Cómo se escribe siete décimos?",
+     "opciones": [
+      "0,07",
+      "0,7",
+      "7,0"
+     ],
+     "correcta": 1,
+     "revelar": 99,
+     "x": 0.5,
+     "y": 0.27,
+     "ini": 0.1
+    },
+    {
+     "tipo": "palitos",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "pensar",
+       "expresion": "pensando"
+      }
+     ],
+     "props": [],
+     "accesorios": [
+      "gafas",
+      "birrete"
+     ],
+     "camisa": "#3fc1ff",
+     "pantalon": "#3b3f58",
+     "capa": "#e0524a",
+     "mira": "izq",
+     "habla": true,
+     "mundo": "ventana",
+     "alto_m": 1.3
+    }
+   ],
+   "transicion": {
+    "tipo": "estrellas",
+    "dur": 0.45,
+    "sfx": true
+   },
+   "sfx": [
+    {
+     "t": 0.2,
+     "tipo": "riser",
+     "vol": 0.35
+    }
+   ],
+   "plano": "medio",
+   "movimiento": "mano",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.0
+    ]
+   },
+   "momento": "celebra",
+   "look": {
+    "preset": "brillante",
+    "fuerza": 0.6
+   }
+  },
+  {
+   "texto": "¡Cero coma siete!",
+   "cielo": [
+    "#bfe6ff",
+    "#e6f5ff",
+    "#fff3d6"
+   ],
+   "capas": [
+    {
+     "tipo": "mundo3d",
+     "escenario": "aula",
+     "luz": "eureka",
+     "res": 0.33,
+     "grano": 0.025,
+     "aberracion": 0.8,
+     "camara3d": {
+      "a": {
+       "pos": [
+        2.0118207931518555,
+        1.15,
+        1.3176751136779785
+       ],
+       "yaw": -0.4500000065717805,
+       "pitch": 0.019228403810453768,
+       "roll": 0.17,
+       "fov": 90.0
+      },
+      "b": {
+       "pos": [
+        2.0118207931518555,
+        1.15,
+        1.3176751136779785
+       ],
+       "yaw": -0.24321698393147986,
+       "pitch": 0.020725377863188666,
+       "roll": 0.17,
+       "fov": 90.0
+      },
+      "enfoque": [
+       4.96,
+       4.95
+      ],
+      "mano": 0.0
+     },
+     "angulo": "dutch"
+    },
+    {
+     "tipo": "quiz",
+     "pregunta": "¿Cómo se escribe siete décimos?",
+     "opciones": [
+      "0,07",
+      "0,7",
+      "7,0"
+     ],
+     "correcta": 1,
+     "revelar": 0.35,
+     "x": 0.5,
+     "y": 0.27,
+     "ini": -3
+    },
+    {
+     "tipo": "confeti",
+     "cantidad": 50,
+     "ini": 0.5
+    },
+    {
+     "tipo": "palitos",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "celebrar",
+       "expresion": "risa"
+      }
+     ],
+     "props": [],
+     "accesorios": [
+      "gafas",
+      "birrete"
+     ],
+     "camisa": "#3fc1ff",
+     "pantalon": "#3b3f58",
+     "capa": "#e0524a",
+     "mira": "der",
+     "habla": true,
+     "mundo": "frente",
+     "alto_m": 1.3
+    }
+   ],
+   "transicion": {
+    "tipo": "pop",
+    "dur": 0.45,
+    "sfx": true
+   },
+   "sfx": [
+    {
+     "t": 0.4,
+     "tipo": "ding",
+     "vol": 0.5
+    }
+   ],
+   "plano": "general",
+   "movimiento": "paneo_der",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.0
+    ]
+   },
+   "momento": "celebra",
+   "look": {
+    "preset": "brillante",
+    "fuerza": 0.6
+   }
+  },
+  {
+   "texto": "¡Ya eres un detective de decimales!",
+   "cielo": [
+    "#bfe6ff",
+    "#e6f5ff",
+    "#fff3d6"
+   ],
+   "capas": [
+    {
+     "tipo": "mundo3d",
+     "escenario": "aula",
+     "luz": "atardecer",
+     "res": 0.33,
+     "grano": 0.025,
+     "aberracion": 0.8,
+     "camara3d": {
+      "a": {
+       "pos": [
+        -0.645664632320404,
+        0.25,
+        2.9429233074188232
+       ],
+       "yaw": 0.3000000016089302,
+       "pitch": 0.3587706909808294,
+       "roll": 0.0,
+       "fov": 58.0
+      },
+      "b": {
+       "pos": [
+        -0.645664632320404,
+        0.9,
+        2.9429233074188232
+       ],
+       "yaw": 0.3000000016089302,
+       "pitch": 0.17021195087851523,
+       "roll": 0.0,
+       "fov": 58.0
+      },
+      "enfoque": [
+       3.26,
+       3.17
+      ],
+      "mano": 0.0
+     },
+     "angulo": "contrapicado"
+    },
+    {
+     "tipo": "tarjeta",
+     "titulo": "DECIMALES",
+     "lineas": [
+      "Entero , décimos",
+      "centésimos"
+     ],
+     "x": 0.5,
+     "y": 0.22,
+     "ancho": 0.64,
+     "tam": 66,
+     "ini": 0.2,
+     "paso": 0.6
+    },
+    {
+     "tipo": "cierre",
+     "pregunta": "¿Cómo se escribe tres décimos?",
+     "pie": "¡Escríbelo en tu cuaderno!",
+     "desde_fin": 3.0
+    },
+    {
+     "tipo": "confeti",
+     "cantidad": 90,
+     "ini": 0.4
+    },
+    {
+     "tipo": "palitos",
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "celebrar",
+       "expresion": "feliz"
+      },
+      {
+       "t": 1.7,
+       "pose": "saludar",
+       "expresion": "feliz"
+      }
+     ],
+     "props": [],
+     "accesorios": [
+      "gafas",
+      "birrete"
+     ],
+     "camisa": "#3fc1ff",
+     "pantalon": "#3b3f58",
+     "capa": "#e0524a",
+     "mira": "der",
+     "habla": true,
+     "mundo": "frente",
+     "alto_m": 1.3
+    }
+   ],
+   "transicion": {
+    "tipo": "estrellas",
+    "dur": 0.45,
+    "sfx": true
+   },
+   "sfx": [
+    {
+     "t": 0.8,
+     "tipo": "campana",
+     "vol": 0.4
+    }
+   ],
+   "plano": "medio",
+   "movimiento": "retirada",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.0
+    ]
+   },
+   "momento": "cierre",
+   "look": {
+    "preset": "calido",
+    "fuerza": 0.7
+   }
+  }
+ ],
+ "audio": {
+  "ducking": true,
+  "bajada_db": -12,
+  "sfx_auto": true,
+  "objetivo_lufs": -14
+ }
+}

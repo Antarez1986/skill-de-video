@@ -301,19 +301,20 @@ def capa_palitos(R, L, c, t, dur):
         px3 = pr; c = {**c, 'altura': c.get('alto_m', 1.25) * pr[3] / pr[2] / H}
     alt_px = c.get('altura', .42) * H * a['esc']
     habla = bool(c.get('habla') and getattr(R, 'palabras', None) and any(p['ini'] <= R._t_abs <= p['fin'] + .05 for p in R.palabras))
-    im, (fx, fy) = dibujar_figura(c, t, habla, alt_px * SS)
+    alt_d = min(alt_px, 620.0); up = alt_px / alt_d      # figuras muy grandes: se dibujan a 620 px de alto y se amplían (mucho más rápido; el estilo plano lo tolera)
+    im, (fx, fy) = dibujar_figura(c, t, habla, alt_d * SS); ss_u = SS
     if c.get('mira', 'der') == 'izq':
         im = ImageOps.mirror(im); fx = im.width - fx
-    w, h = max(1, im.width // SS), max(1, im.height // SS)
+    w, h = max(1, int(im.width / ss_u * up)), max(1, int(im.height / ss_u * up)); fx *= up; fy *= up
     im = im.resize((w, h), Image.LANCZOS)
     if a['op'] < 1: im.putalpha(im.getchannel('A').point(lambda v: int(v * a['op'])))
     x = c.get('x', .5) * W + a['dx'] * W; y = c.get('y', .97) * H + a['dy'] * H
     if px3: x, y = px3[0] + a['dx'] * W, px3[1] + a['dy'] * H
-    ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ov.paste(im, (int(x - fx / SS), int(y - fy / SS)), im)
+    ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ov.paste(im, (int(x - fx / ss_u), int(y - fy / ss_u)), im)
     if px3 and c3.get('enfoque'):                                       # profundidad de campo: el personaje se desenfoca si está fuera del foco
         import escenario3d as E3
-        r = E3.coc(px3[2], c3['enfoque'], c3.get('desenfoque', .5))
-        if r > .12:
+        pm = E3.proyectar(c3['cam'], (m[0], .65 * c.get('alto_m', 1.25), m[1]), W, H); r = E3.coc(pm[2] if pm else px3[2], c3['enfoque'], c3.get('desenfoque', .5)) * .6   # profundidad del CENTRO del cuerpo, no de los pies
+        if r > .2:
             from PIL import ImageFilter; ov = ov.filter(ImageFilter.GaussianBlur(r * W / 55))
     componer(L, ov)
 

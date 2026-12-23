@@ -244,6 +244,15 @@ def render(nombre, cam, W=432, H=768, t=0.0, luz='dia_calido', enfoque=None, des
         dd = d.reshape(N, 3)[nohit]; k = (np.clip(dd[:, 1], 0, 1) ** .6)[:, None]; cs = hor[None, :] * (1 - k) + cen[None, :] * k
         glow = np.clip((dd * sol[None, :]).sum(1), 0, 1) ** 120 * 2.5; img[nohit] = cs + (glow[:, None] * _col(sc)[None, :] if si > 0 else 0)
     img[hid] = col; img = img.reshape(H, W, 3) * LZ['expo']; pr = np.where(hit, tb, 60.0).astype(np.float32)
+    if S and E['ventanas'] and si > 0 and not E.get('sin_sol') and cam.get('rayos', 1.0) > 0:      # rayos de luz volumétricos: la luz «se ve» entrar por las ventanas
+        zc = [(a + b) / 2 for a, b in E['ventanas']]; ps = [proyectar(cam, (S['x0'], (E['vent_y'][0] + E['vent_y'][1]) / 2, z), W, H) for z in zc]; ps = [p for p in ps if p]
+        if ps:
+            lx = sum(p[0] for p in ps) / len(ps); ly = sum(p[1] for p in ps) / len(ps); masc = np.clip(img.max(axis=2) - 1.3, 0, 1)[..., None] * img
+            base = Image.fromarray((np.clip(masc, 0, 1) * 255).astype(np.uint8)); acum = np.zeros((H, W, 3), np.float32); dec = 1.0
+            for k in range(1, 9):
+                sc = 1 + k * .045; sh = Image.fromarray(np.asarray(base)).transform((W, H), Image.AFFINE, (1 / sc, 0, lx - lx / sc, 0, 1 / sc, ly - ly / sc), Image.BILINEAR)
+                acum += np.asarray(sh, np.float32) / 255 * dec; dec *= .80
+            img = img + acum * .16 * si
     br = np.clip(img.max(axis=2) - 1.25, 0, 1)[..., None] * img                       # brillo solo en lo MUY luminoso (ventanas, lámparas)
     bloom = np.asarray(Image.fromarray((np.clip(br, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(W / 40)), np.float32) / 255
     img = 1 - np.exp(-1.25 * img)                                                       # mapeo de tonos suave: no se «quema» el blanco

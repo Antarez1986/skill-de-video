@@ -226,15 +226,18 @@ def _dirigir_3d(e, plano, mov, angulo, lado):
     from camara3d import camara3d_para
     from escenario3d import escenario
     m3 = _capas(e, ('mundo3d',))[0]; E = escenario(m3.get('escenario', 'aula')); alt = 1.1 if plano in ('primer_plano', 'detalle') else .9
-    obj = m3.get('detalle_a') if plano == 'detalle' and m3.get('detalle_a') else m3.get('mira_a')
+    obj = m3.get('detalle_a') if plano == 'detalle' and m3.get('detalle_a') else m3.get('mira_a'); sujeto = None
     if obj is None:
         pj = [c for c in _capas(e, ('palitos',)) if c.get('mundo')]
         if pj:
-            w = pj[0]['mundo']; w = E['spots'][w] [::2] if isinstance(w, str) else (E['spots'][w['spot']][::2] if isinstance(w, dict) else w); obj = (w[0], alt, w[1])
+            w = pj[0]['mundo']; w = E['spots'][w] [::2] if isinstance(w, str) else (E['spots'][w['spot']][::2] if isinstance(w, dict) else w); obj = (w[0], alt, w[1]); sujeto = (w[0], 1.0, w[1])
     if isinstance(obj, str): obj = E['puntos'][obj]
     if obj is None: obj = E['puntos']['centro']
+    if caja_contenido(e) and not m3.get('mira_a'):      # hay gráficos arriba: apunta más alto para que el personaje quede en la parte baja del cuadro
+        obj = (obj[0], obj[1] + {'general': .35, 'medio': .55, 'primer_plano': .75, 'detalle': .75}[plano], obj[2])
     mv3 = {'paneo_izq': 'orbita', 'paneo_der': 'paneo', 'retirada': 'grua' if plano in ('general', 'medio') else 'retirada'}.get(mov, mov)
-    m3['camara3d'] = camara3d_para(m3.get('escenario', 'aula'), obj, plano, mv3, angulo, lado); m3['angulo'] = angulo
+    if e.get('efecto') == 'vertigo' or e.get('momento') == 'giro': mv3 = 'vertigo'      # momento de descubrimiento → dolly zoom
+    m3['camara3d'] = camara3d_para(m3.get('escenario', 'aula'), obj, plano, mv3, angulo, lado, sujeto); m3['angulo'] = angulo
 
 
 def validar(sb):

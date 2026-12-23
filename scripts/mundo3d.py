@@ -31,7 +31,7 @@ def camara_en(c, t, ini, fin):
                roll=_lerp(a.get('roll', 0), b.get('roll', 0), k), fov=_lerp(a['fov'], b['fov'], k))
     m = cm.get('mano', 0.0)
     if m: cam['yaw'] += m * (math.sin(t * 2.7) + .5 * math.sin(t * 6.3 + 1)); cam['pitch'] += m * .8 * (math.sin(t * 2.1 + 2) + .5 * math.sin(t * 5.1)); cam['roll'] += m * .35 * math.sin(t * 1.7)
-    enf = cm.get('enfoque'); enf = _lerp(enf[0], enf[1], k) if isinstance(enf, list) else enf
+    enf = c.get('enfoque', cm.get('enfoque')); enf = _lerp(enf[0], enf[1], k) if isinstance(enf, list) else enf      # "enfoque": [d0, d1] en la capa = cambio de foco manual (rack focus)
     return cam, enf
 
 

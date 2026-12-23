@@ -3,6 +3,7 @@
 
   angulos:     nivel (altura de ojos) · contrapicado (cámara baja, el sujeto se ve grande) · picado (cámara alta) · hombro (casi sobre el hombro, lateral) · dutch (inclinada, lente ancha)
   movimientos: empuje (dolly in) · retirada (dolly out) · orbita (gira alrededor) · grua (sube o baja) · paneo (la cámara gira sin moverse) · mano (cámara en mano) · deriva (casi quieta, avanza muy poco)
+               vertigo (dolly zoom: la cámara se aleja y la lente se cierra; el sujeto no cambia de tamaño pero el fondo «se estira» → momento de descubrimiento)
   camara3d_para(escenario, objetivo, plano, mov, angulo, lado)  →  {"a": cam_inicio, "b": cam_final, "mano": amplitud}
 """
 import math
@@ -39,7 +40,13 @@ def _cam(E, T, dist, az, alt, fov, roll):
     return dict(pos=list(map(float, pos)), yaw=float(yaw), pitch=float(pitch), roll=float(roll), fov=float(fov))
 
 
-def camara3d_para(nombre, objetivo, plano='medio', mov='empuje', angulo='nivel', lado=1):
+def _prof(cam, p):
+    """Profundidad (a lo largo de la mirada) del punto p respecto de la cámara: es la distancia que debe tener el enfoque."""
+    y, pt = cam['yaw'], cam['pitch']; fwd = np.array([math.sin(y) * math.cos(pt), math.sin(pt), math.cos(y) * math.cos(pt)], np.float32)
+    return float((np.array(p, np.float32) - np.array(cam['pos'], np.float32)) @ fwd)
+
+
+def camara3d_para(nombre, objetivo, plano='medio', mov='empuje', angulo='nivel', lado=1, sujeto=None):
     E = escenario(nombre); T = np.array(objetivo, np.float32); dist = DIST[plano]; alt = ALT[angulo]; az = lado * AZ[angulo]
     fov = FOV[plano] + (24 if angulo == 'dutch' else 0); roll = lado * .17 if angulo == 'dutch' else 0.0
     a = dict(dist=dist, az=az, alt=alt, T=T.copy()); b = dict(a); mano = 0.0
@@ -49,8 +56,13 @@ def camara3d_para(nombre, objetivo, plano='medio', mov='empuje', angulo='nivel',
     elif mov == 'grua': a['alt'] = alt - .35; b['alt'] = alt + .50
     elif mov == 'paneo': a['T'] = T + np.array([-.55 * lado, 0, 0], np.float32); b['T'] = T + np.array([.55 * lado, 0, 0], np.float32)
     elif mov == 'mano': b['dist'] = dist * .94; mano = .006
+    elif mov == 'vertigo': base = max(dist, 3.0); a['dist'] = base * .75; b['dist'] = base * 1.35          # nunca demasiado cerca: la cabeza no debe llenar la pantalla
     else: b['dist'] = dist * .93; mano = .0025   # deriva
     ca = _cam(E, a['T'], a['dist'], a['az'], a['alt'], fov, roll); cb = _cam(E, b['T'], b['dist'], b['az'], b['alt'], fov, roll)
+    if mov == 'vertigo':      # mantiene el tamaño del sujeto: tan(fov/2) proporcional a la distancia
+        da0 = float(np.linalg.norm(np.array(ca['pos']) - a['T'])); db0 = float(np.linalg.norm(np.array(cb['pos']) - b['T']))
+        cb['fov'] = float(math.degrees(2 * math.atan(math.tan(math.radians(ca['fov']) / 2) * da0 / max(.5, db0))))
     if mov == 'paneo': cb['pos'] = ca['pos']; cb['yaw'], cb['pitch'] = _mirar(ca['pos'], b['T'])       # la cámara no se mueve: solo gira
-    da = float(np.linalg.norm(np.array(ca['pos']) - a['T'])); db = float(np.linalg.norm(np.array(cb['pos']) - b['T']))
+    S = sujeto if sujeto is not None else objetivo      # el foco va al sujeto real (el personaje), no al punto de mira
+    da, db = max(.5, _prof(ca, S)), max(.5, _prof(cb, S))
     return dict(a=ca, b=cb, enfoque=[round(da, 2), round(db, 2)], mano=mano)

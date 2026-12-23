@@ -118,6 +118,7 @@ def t_3d():
                     cm = camara3d.camara3d_para(nom, E['puntos']['centro'], pl, mov, ang, -1); z = E['zona']
                     for k in ('a', 'b'):
                         px, py, pz = cm[k]['pos']; assert z['x'][0] - 1e-6 <= px <= z['x'][1] + 1e-6 and z['y'][0] - 1e-6 <= py <= z['y'][1] + 1e-6 and z['z'][0] - 1e-6 <= pz <= z['z'][1] + 1e-6, 'cámara fuera del escenario'
+    cv = camara3d.camara3d_para('aula', (.3, 1.0, 6.0), 'medio', 'vertigo', 'nivel', 1); assert cv['b']['fov'] < cv['a']['fov'] and cv['enfoque'][1] > cv['enfoque'][0], 'el vértigo debe alejar y cerrar la lente'
     ang = camara3d.elegir_angulos(['general', 'medio', 'medio', 'detalle', 'primer_plano', 'general', 'medio'])
     assert all(x != y for x, y in zip(ang, ang[1:])) and len(set(ang)) >= 4, ang
     sb = dict(escenas=[dict(dur=3, capas=[dict(tipo='mundo3d', escenario='aula'), dict(tipo='palitos', mundo='frente')]) for _ in range(6)])
