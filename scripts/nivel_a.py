@@ -4,7 +4,8 @@ Se importa desde render_short.py. Guía: references/28-nivel-a-direccion.md"""
 from palitos import CAPAS as _P
 from luz_escena import CAPAS as _L
 from graficos_paso import CAPAS as _G
-CAPAS = {**_P, **_L, **_G}
+from mundo3d import CAPAS as _M
+CAPAS = {**_P, **_L, **_G, **_M}
 
 # Estilos de subtítulos listos: "subtitulos": {"preset": "viral"}  (se pueden sobrescribir claves sueltas)
 PRESETS_SUBS = {

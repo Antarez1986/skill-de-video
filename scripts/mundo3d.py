@@ -1,0 +1,58 @@
+# -*- coding: utf-8 -*-
+"""Capa `mundo3d`: fondo en 3D real con cámara animada, luz y profundidad de campo.
+
+  {"tipo":"mundo3d","escenario":"aula|biblioteca|patio","luz":"dia_calido","res":.4,
+   "camara3d":{"a":{pos,yaw,pitch,roll,fov},"b":{…},"mano":.004,"enfoque":[3.2,2.4]},      ← lo escribe director.py (o ponlo a mano; con solo "a" la cámara queda fija)
+   "desenfoque":.5,"grano":.035,"aberracion":1.0,"mira_a":"alumno" | [x,y,z]}
+Los personajes `palitos` con "mundo": [x, z] (o {"spot":"frente"}) se ubican en el mundo: tamaño y lugar según la cámara.
+`res` = fracción de la resolución final a la que se calcula el 3D (se escala con suavizado; más bajo = más rápido).
+"""
+import math
+import numpy as np
+from PIL import Image
+from edicion_pro import _activo
+import escenario3d as E3
+
+_ULT = {}
+
+
+def _suave(u): u = min(1.0, max(0.0, u)); return u * u * (3 - 2 * u)
+
+
+def _lerp(a, b, k): return a + (b - a) * k
+
+
+def camara_en(c, t, ini, fin):
+    """Cámara (dict) y distancia de enfoque en el instante t, mezclando los cuadros clave a → b."""
+    cm = c.get('camara3d') or {}
+    a = cm.get('a') or dict(pos=(0, 1.3, .5), yaw=0, pitch=0, roll=0, fov=62); b = cm.get('b') or a
+    k = _suave((t - ini) / max(.2, fin - ini))
+    cam = dict(pos=[_lerp(a['pos'][i], b['pos'][i], k) for i in range(3)], yaw=_lerp(a['yaw'], b['yaw'], k), pitch=_lerp(a['pitch'], b['pitch'], k),
+               roll=_lerp(a.get('roll', 0), b.get('roll', 0), k), fov=_lerp(a['fov'], b['fov'], k))
+    m = cm.get('mano', 0.0)
+    if m: cam['yaw'] += m * (math.sin(t * 2.7) + .5 * math.sin(t * 6.3 + 1)); cam['pitch'] += m * .8 * (math.sin(t * 2.1 + 2) + .5 * math.sin(t * 5.1)); cam['roll'] += m * .35 * math.sin(t * 1.7)
+    enf = cm.get('enfoque'); enf = _lerp(enf[0], enf[1], k) if isinstance(enf, list) else enf
+    return cam, enf
+
+
+def capa_mundo3d(R, L, c, t, dur):
+    ok, ini, fin = _activo(c, t, dur)
+    if not ok: return
+    cam, enf = camara_en(c, t, ini, fin if fin < dur + 1 else dur)
+    res = c.get('res', .4); w = max(64, int(R.W * res) // 2 * 2); h = max(96, int(R.H * res) // 2 * 2); luz = c.get('luz', 'dia_calido'); des = c.get('desenfoque', .5)
+    clave = (c.get('escenario', 'aula'), w, h, luz, round(enf or 0, 2), des, tuple(round(v, 4) for v in cam['pos']), round(cam['yaw'], 4), round(cam['pitch'], 4), round(cam['roll'], 4), round(cam['fov'], 2))
+    if _ULT.get('clave') == clave: im = _ULT['im']      # cámara quieta: reutiliza el fotograma
+    else:
+        im, _ = E3.render(c.get('escenario', 'aula'), cam, w, h, t, luz, enf, des); im = im.resize((R.W, R.H), Image.BICUBIC); _ULT.update(clave=clave, im=im)
+    arr = None
+    ca = c.get('aberracion', 1.0); gr = c.get('grano', .03)
+    if ca or gr:
+        arr = np.asarray(im, np.float32)
+        if ca: s = max(1, int(round(ca * R.W / 540))); arr = np.stack([np.roll(arr[..., 0], s, 1), arr[..., 1], np.roll(arr[..., 2], -s, 1)], axis=2)
+        if gr: rng = np.random.default_rng(int(t * 30) % 997); arr = arr + rng.normal(0, gr * 255, (R.H, R.W, 1)).astype(np.float32)
+        im = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
+    L.paste(im.convert('RGBA'), (0, 0))
+    R._cam3d = dict(cam=cam, enfoque=enf, desenfoque=des, escenario=c.get('escenario', 'aula'))
+
+
+CAPAS = {'mundo3d': capa_mundo3d}

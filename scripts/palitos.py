@@ -285,6 +285,20 @@ def capa_palitos(R, L, c, t, dur):
     a = anim_capa(c, t, dur)
     if a['op'] <= .01 or a['esc'] <= .02: return
     W, H = R.W, R.H
+    c3 = getattr(R, '_cam3d', None) if c.get('mundo') else None       # personaje dentro de un mundo 3D: escala y lugar según la cámara
+    px3 = None
+    if c3:
+        import escenario3d as E3
+        m = c['mundo']; esc3 = E3.escenario(c3['escenario'])
+        if isinstance(m, dict): m = esc3['spots'][m['spot']][::2]
+        elif isinstance(m, str): m = esc3['spots'][m][::2]
+        mf = c.get('mundo_fin')
+        if mf:
+            if isinstance(mf, str): mf = esc3['spots'][mf][::2]
+            k = min(1.0, max(0.0, (t - ini) / max(.2, c.get('mundo_dur', 2.0)))); m = [m[0] + (mf[0] - m[0]) * k, m[1] + (mf[1] - m[1]) * k]
+        pr = E3.proyectar(c3['cam'], (m[0], 0.0, m[1]), W, H)
+        if pr is None: return
+        px3 = pr; c = {**c, 'altura': c.get('alto_m', 1.25) * pr[3] / pr[2] / H}
     alt_px = c.get('altura', .42) * H * a['esc']
     habla = bool(c.get('habla') and getattr(R, 'palabras', None) and any(p['ini'] <= R._t_abs <= p['fin'] + .05 for p in R.palabras))
     im, (fx, fy) = dibujar_figura(c, t, habla, alt_px * SS)
@@ -294,7 +308,13 @@ def capa_palitos(R, L, c, t, dur):
     im = im.resize((w, h), Image.LANCZOS)
     if a['op'] < 1: im.putalpha(im.getchannel('A').point(lambda v: int(v * a['op'])))
     x = c.get('x', .5) * W + a['dx'] * W; y = c.get('y', .97) * H + a['dy'] * H
+    if px3: x, y = px3[0] + a['dx'] * W, px3[1] + a['dy'] * H
     ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ov.paste(im, (int(x - fx / SS), int(y - fy / SS)), im)
+    if px3 and c3.get('enfoque'):                                       # profundidad de campo: el personaje se desenfoca si está fuera del foco
+        import escenario3d as E3
+        r = E3.coc(px3[2], c3['enfoque'], c3.get('desenfoque', .5))
+        if r > .12:
+            from PIL import ImageFilter; ov = ov.filter(ImageFilter.GaussianBlur(r * W / 55))
     componer(L, ov)
 
 

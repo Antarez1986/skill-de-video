@@ -196,8 +196,16 @@ def elegir_movimientos(sb, planos):
 def dirigir(sb, plan_manual=None):
     esc = sb['escenas']; planos = planificar(sb, plan_manual); movs = elegir_movimientos(sb, planos); informe = []
     prev = None
+    idx3 = [i for i, e in enumerate(esc) if _capas(e, ('mundo3d',))]
+    angs3 = {}
+    if idx3:
+        from camara3d import elegir_angulos
+        for i, a in zip(idx3, elegir_angulos([planos[i] for i in idx3])): angs3[i] = a
     for i, e in enumerate(esc):
         e['plano'] = planos[i]; e['movimiento'] = movs[i]
+        if i in angs3 and not e.get('camara_manual'):
+            _dirigir_3d(e, planos[i], movs[i], angs3[i], 1 if idx3.index(i) % 2 == 0 else -1); e['camara'] = {'zoom': [1.0, 1.0]}
+            informe.append((i + 1, planos[i], movs[i], round(_dur(e), 1), 'mundo3d · ángulo ' + angs3[i])); continue
         if not e.get('camara_manual'):
             cap = limite_zoom(e); z_t = min(cap, PLANOS[planos[i]][1])
             foco = foco_para(planos[i], e, z_t); cam = camara_para(planos[i], movs[i], foco, _dur(e), cap)
@@ -211,6 +219,22 @@ def dirigir(sb, plan_manual=None):
                 else: c.pop('ocultar', None)
         informe.append((i + 1, planos[i], movs[i], round(_dur(e), 1), contenido(e) + f' · zoom máx {limite_zoom(e):.2f}'))
     return informe
+
+
+def _dirigir_3d(e, plano, mov, angulo, lado):
+    """Escena con fondo 3D: elige objetivo y escribe la cámara 3D (ángulo + movimiento) y el enfoque."""
+    from camara3d import camara3d_para
+    from escenario3d import escenario
+    m3 = _capas(e, ('mundo3d',))[0]; E = escenario(m3.get('escenario', 'aula')); alt = 1.1 if plano in ('primer_plano', 'detalle') else .9
+    obj = m3.get('detalle_a') if plano == 'detalle' and m3.get('detalle_a') else m3.get('mira_a')
+    if obj is None:
+        pj = [c for c in _capas(e, ('palitos',)) if c.get('mundo')]
+        if pj:
+            w = pj[0]['mundo']; w = E['spots'][w] [::2] if isinstance(w, str) else (E['spots'][w['spot']][::2] if isinstance(w, dict) else w); obj = (w[0], alt, w[1])
+    if isinstance(obj, str): obj = E['puntos'][obj]
+    if obj is None: obj = E['puntos']['centro']
+    mv3 = {'paneo_izq': 'orbita', 'paneo_der': 'paneo', 'retirada': 'grua' if plano in ('general', 'medio') else 'retirada'}.get(mov, mov)
+    m3['camara3d'] = camara3d_para(m3.get('escenario', 'aula'), obj, plano, mv3, angulo, lado); m3['angulo'] = angulo
 
 
 def validar(sb):

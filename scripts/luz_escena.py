@@ -94,7 +94,7 @@ CAPAS = {'luz_ambiente': capa_luz_ambiente, 'foco_luz': capa_foco_luz}
 
 
 # ───────────────────────── asignador de momentos ─────────────────────────
-FONDOS = ('imagen', 'niebla', 'suelo', 'aula', 'ambiente', 'rayos', 'estrellas')
+FONDOS = ('imagen', 'niebla', 'suelo', 'aula', 'ambiente', 'rayos', 'estrellas', 'mundo3d')
 
 
 def _momento_de(i, n, ini_frac, arco, e):
@@ -130,6 +130,9 @@ def asignar_luz(sb, arco='leccion', rango_fuerza=1.0, quitar_previas=True):
         # la luz va justo DESPUÉS del fondo y ANTES de personajes y gráficos: ilumina el escenario sin teñir textos ni caras
         k = 0
         while k < len(e['capas']) and e['capas'][k].get('tipo') in FONDOS: k += 1
+        m3 = [c for c in e['capas'] if c.get('tipo') == 'mundo3d']
+        if m3:      # el fondo 3D se ilumina de verdad (lámparas, sol, niebla): no hace falta lavado de color 2D
+            m3[0]['luz'] = cfg['luz']; informe.append((i + 1, mom, cfg['luz'] + ' (3D)', False)); continue
         nuevas = [dict(tipo='luz_ambiente', preset=cfg['luz'])]
         if cfg['foco']:
             x, y = _sujeto(e); nuevas.append(dict(tipo='foco_luz', x=x, y=y, radio=.55, intensidad=.30, oscuro=.38, color=pr['top']))

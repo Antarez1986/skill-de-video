@@ -101,10 +101,37 @@ def t_prompts():
     assert prompts_ia.importar(sb, os.path.join(d, 'tomas')) == 1 and sb['escenas'][1]['capas'][0]['tipo'] == 'imagen'
     assert prompts_ia.importar(sb, os.path.join(d, 'tomas')) == 1 and sum(1 for c in sb['escenas'][1]['capas'] if c.get('_toma')) == 1, 'duplicó la toma'
 
+
+def t_3d():
+    import escenario3d as E3, camara3d, mundo3d
+    for nom in E3.ESCENARIOS:
+        E = E3.escenario(nom)
+        for luz in ('dia_calido', 'noche_azul'):
+            im, pr = E3.render(nom, dict(pos=(0, 1.4, 1.0), yaw=0, pitch=-.05, roll=0, fov=62), 96, 160, luz=luz, enfoque=4)
+            a = np.asarray(im); assert a.shape == (160, 96, 3) and a.std() > 8 and pr.shape == (160, 96), (nom, luz)
+        for sp, p in E['spots'].items():     # los puntos de aparición del personaje deben verse con una cámara razonable
+            cm = camara3d.camara3d_para(nom, (p[0], 1.0, p[2]), 'medio', 'empuje', 'nivel', 1)
+            pr = E3.proyectar(cm['a'], (p[0], 0, p[2]), 270, 480); assert pr and 0 < pr[0] < 270 and 0 < pr[1] < 480, (nom, sp, pr)
+        for ang in camara3d.ANGULOS:
+            for mov in ('empuje', 'retirada', 'orbita', 'grua', 'paneo', 'mano', 'deriva'):
+                for pl in camara3d.DIST:
+                    cm = camara3d.camara3d_para(nom, E['puntos']['centro'], pl, mov, ang, -1); z = E['zona']
+                    for k in ('a', 'b'):
+                        px, py, pz = cm[k]['pos']; assert z['x'][0] - 1e-6 <= px <= z['x'][1] + 1e-6 and z['y'][0] - 1e-6 <= py <= z['y'][1] + 1e-6 and z['z'][0] - 1e-6 <= pz <= z['z'][1] + 1e-6, 'cámara fuera del escenario'
+    ang = camara3d.elegir_angulos(['general', 'medio', 'medio', 'detalle', 'primer_plano', 'general', 'medio'])
+    assert all(x != y for x, y in zip(ang, ang[1:])) and len(set(ang)) >= 4, ang
+    sb = dict(escenas=[dict(dur=3, capas=[dict(tipo='mundo3d', escenario='aula'), dict(tipo='palitos', mundo='frente')]) for _ in range(6)])
+    director.dirigir(sb); luz_escena.asignar_luz(sb)
+    assert all('camara3d' in e['capas'][0] and e['capas'][0].get('luz') for e in sb['escenas']) and not director.validar(sb)
+    assert len({e['capas'][0]['angulo'] for e in sb['escenas']}) >= 3 and not any(c['tipo'] == 'luz_ambiente' for e in sb['escenas'] for c in e['capas'])
+    r = R(); L = Image.new('RGBA', (r.W, r.H), (0, 0, 0, 255)); c0 = sb['escenas'][1]['capas'][0]; mundo3d.capa_mundo3d(r, L, {**c0, 'res': .3}, 1.0, 3)
+    assert r._cam3d['escenario'] == 'aula' and np.asarray(L).std() > 8
+    L2 = Image.new('RGBA', (r.W, r.H), (0, 0, 0, 0)); palitos.capa_palitos(r, L2, {**sb['escenas'][1]['capas'][1], 'tipo': 'palitos'}, 1.0, 3); assert L2.getchannel('A').getbbox(), 'el personaje no se dibujó en el mundo'
+
 def t_subs():
     assert PRESETS_SUBS['viral']['palabras_por_grupo'] == 1 and PRESETS_SUBS['viral']['color'] == '#ffffff' and PRESETS_SUBS['viral']['color_borde'] == '#000000'
 
 for n, f in [('personaje de palitos (poses × expresiones × props × accesorios)', t_palitos), ('gráficos de producción y luz', t_graficos_luz), ('director de planos', t_director),
              ('guion de luz y color', t_luz), ('audio: ducking, sfx automáticos, medidor', t_audio), ('medidor de ritmo y comparación', t_ritmo),
-             ('prompts para IA e importar tomas', t_prompts), ('presets de subtítulos', t_subs)]: prueba(n, f)
+             ('prompts para IA e importar tomas', t_prompts), ('presets de subtítulos', t_subs), ('mundo 3D: escenarios, cámara, luz, personaje en el mundo', t_3d)]: prueba(n, f)
 print('\n' + ('TODO BIEN' if not fallos else f'FALLARON {len(fallos)}: ' + '; '.join(fallos))); sys.exit(1 if fallos else 0)

@@ -37,3 +37,16 @@ Voz natural: ElevenLabs ya está en `voz.py` (`--motor elevenlabs`, clave en la 
 
 ## Límites honestos
 El estilo «cine» de los videos de referencia (fondos pintados, cámara real animada) lo producen generadores de IA (Kling, Higgsfield…); aquí se obtiene animación 2D limpia hecha con código. Para ese salto: `prompts_ia.py` + tomas importadas.
+
+## 7 · Mundos 3D — `escenario3d.py`, `camara3d.py`, capa `mundo3d`
+Fondo en **3D de verdad** hecho con numpy (sin GPU ni programas extra): escenarios `aula`, `biblioteca`, `patio` (muebles, árboles, edificio, ventanas con sol, lámparas, sombras suaves y oclusión de contacto), cámara real, niebla, brillo, mapeo de tonos y **profundidad de campo** (lo lejano y lo cercano se desenfocan; el enfoque sigue al sujeto).
+```json
+{"tipo":"mundo3d","escenario":"aula","luz":"dia_calido","res":.4,"grano":.03,"aberracion":1.0}
+{"tipo":"palitos","mundo":"frente","alto_m":1.3,"pose":"señalar"}          // personaje 2D dentro del mundo: tamaño y lugar según la cámara
+{"tipo":"palitos","mundo":"pasillo","mundo_fin":"frente","mundo_dur":2.5,"pose":"caminar"}   // camina por el mundo
+```
+- **Director 3D**: `director.py` detecta las escenas con `mundo3d` y escribe `camara3d` eligiendo **ángulo** (nivel · contrapicado · picado · hombro · dutch; nunca el mismo seguido) y **movimiento** (empuje · retirada · órbita · grúa · paneo · mano · deriva) según el plano. La cámara siempre queda dentro del escenario. Objetivo: el personaje, `"mira_a"` (nombre de punto o `[x,y,z]`) o `"detalle_a"` para los planos de detalle. Puntos y spots de cada escenario: ver `escenario3d.py` (`puntos`, `spots`).
+- **Luz 3D**: `luz_escena.py` asigna `luz` según el momento (misterio, día cálido, tensión, eureka, calma dorada, atardecer…) y las escenas 3D se iluminan de verdad (lámparas, sol por las ventanas, niebla de color). Otras: `noche_azul`, `tormenta`, `neutro`.
+- **Efectos de cámara**: desenfoque de profundidad, cámara en mano, plano inclinado, grano de película, aberración cromática, viñeta, brillo.
+- **Velocidad**: el 3D se calcula a `res` (0.4 = 40 % del tamaño final) y se escala; ≈ 0.3–0.45 s por fotograma en un solo núcleo, y se reutiliza si la cámara está quieta. Bájalo a .3 para borradores.
+- **Alcance honesto**: es 3D estilizado (cajas, materiales procedurales), no fotorrealista. Para calidad de estudio, exporta tomas desde Blender o un generador de IA e impórtalas (`prompts_ia.py --importar`).
