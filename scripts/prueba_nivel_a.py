@@ -116,6 +116,7 @@ def t_3d():
             for mov in ('empuje', 'retirada', 'orbita', 'grua', 'paneo', 'mano', 'deriva'):
                 for pl in camara3d.DIST:
                     cm = camara3d.camara3d_para(nom, E['puntos']['centro'], pl, mov, ang, -1); z = E['zona']
+                    if ang in camara3d.VISTAS_ANG and E.get('vistas'): S_ = E['sala']; z = dict(x=(S_['x0'], S_['x1']), y=(0, S_['y1']), z=(S_['z0'], S_['z1']))      # las vistas fijas pueden salir de la zona de cámara móvil pero no de la sala
                     for k in ('a', 'b'):
                         px, py, pz = cm[k]['pos']; assert z['x'][0] - 1e-6 <= px <= z['x'][1] + 1e-6 and z['y'][0] - 1e-6 <= py <= z['y'][1] + 1e-6 and z['z'][0] - 1e-6 <= pz <= z['z'][1] + 1e-6, 'cámara fuera del escenario'
     cv = camara3d.camara3d_para('aula', (.3, 1.0, 6.0), 'medio', 'vertigo', 'nivel', 1); assert cv['b']['fov'] < cv['a']['fov'] and cv['enfoque'][1] > cv['enfoque'][0], 'el vértigo debe alejar y cerrar la lente'
@@ -129,10 +130,31 @@ def t_3d():
     assert r._cam3d['escenario'] == 'aula' and np.asarray(L).std() > 8
     L2 = Image.new('RGBA', (r.W, r.H), (0, 0, 0, 0)); palitos.capa_palitos(r, L2, {**sb['escenas'][1]['capas'][1], 'tipo': 'palitos'}, 1.0, 3); assert L2.getchannel('A').getbbox(), 'el personaje no se dibujó en el mundo'
 
+def t_salones_y_pizarra():
+    import escenario3d as E3, pizarra, camara3d, mundo3d
+    aulas = ['aula', 'aula_moderna', 'aula_primaria', 'sala_computo', 'aula_grupos']
+    for n in aulas:
+        E = E3.escenario(n); assert E['pizarra'] and E['vistas'] and len(E['vistas']) == 8 and E['spots'] and len(E['cajas']) > 40, n
+        for v in E['vistas'].values():
+            S_ = E['sala']; p = v['pos']; assert S_['x0'] <= p[0] <= S_['x1'] and S_['z0'] <= p[2] <= S_['z1'], (n, p)
+        im, pr = E3.render(n, dict(pos=E['vistas']['pizarra_frontal']['pos'], yaw=0, pitch=0, fov=56), 90, 160, luz='dia_calido'); assert np.asarray(im).std() > 8, n
+    ops = pizarra.plantilla('decimales_recta', numero='2,35') + pizarra.plantilla('decimales_barra', num=5) + pizarra.plantilla('decimales_posicional') + pizarra.plantilla('decimales_cuadricula')
+    a0 = pizarra.dibujar(ops, .2); a1 = pizarra.dibujar(ops, 2.0); a2 = pizarra.dibujar(ops, 9.0)
+    assert a0[..., 3].sum() < a1[..., 3].sum() < a2[..., 3].sum() and a2.shape == (512, 1024, 4), 'el tablero debe llenarse con el tiempo'
+    for op in (dict(op='linea', x0=.1, y0=.1, x1=.9, y1=.5), dict(op='flecha', x0=.1, y0=.1, x1=.9, y1=.5), dict(op='circulo', x=.5, y=.5, rx=.2, ry=.1), dict(op='caja', x0=.2, y0=.2, x1=.8, y1=.8), dict(op='subrayado', x0=.1, x1=.9, y=.5)):
+        assert pizarra.dibujar([op], 2.0)[..., 3].sum() > 0, op['op']
+    lim = pizarra.dibujar([dict(op='texto', t='hola', x=.1, y=.5, ini=0), dict(op='borrar', ini=2), dict(op='texto', t='b', x=.5, y=.5, ini=2.1)], 3.0)
+    solo = pizarra.dibujar([dict(op='texto', t='b', x=.5, y=.5, ini=2.1)], 3.0); assert abs(float(lim[..., 3].sum() - solo[..., 3].sum())) < 1e-3, 'borrar debe limpiar lo anterior'
+    # con pizarra el director apunta la cámara al tablero y la textura llega al render
+    sb = dict(escenas=[dict(dur=4, capas=[dict(tipo='mundo3d', escenario=n, pizarra=ops), dict(tipo='palitos', mundo='junto_pizarra')]) for n in aulas * 2])
+    director.dirigir(sb); luz_escena.asignar_luz(sb); assert not director.validar(sb)
+    r = R(); L = Image.new('RGBA', (r.W, r.H), (0, 0, 0, 255)); mundo3d.capa_mundo3d(r, L, {**sb['escenas'][0]['capas'][0], 'res': .3}, 3.0, 4); assert np.asarray(L).std() > 8
+    angs = {e['capas'][0]['angulo'] for e in sb['escenas']}; assert len(angs) >= 4, angs
+
 def t_subs():
     assert PRESETS_SUBS['viral']['palabras_por_grupo'] == 1 and PRESETS_SUBS['viral']['color'] == '#ffffff' and PRESETS_SUBS['viral']['color_borde'] == '#000000'
 
 for n, f in [('personaje de palitos (poses × expresiones × props × accesorios)', t_palitos), ('gráficos de producción y luz', t_graficos_luz), ('director de planos', t_director),
              ('guion de luz y color', t_luz), ('audio: ducking, sfx automáticos, medidor', t_audio), ('medidor de ritmo y comparación', t_ritmo),
-             ('prompts para IA e importar tomas', t_prompts), ('presets de subtítulos', t_subs), ('mundo 3D: escenarios, cámara, luz, personaje en el mundo', t_3d)]: prueba(n, f)
+             ('prompts para IA e importar tomas', t_prompts), ('presets de subtítulos', t_subs), ('mundo 3D: escenarios, cámara, luz, personaje en el mundo', t_3d), ('salones 3D, vistas de cámara y tablero que se dibuja', t_salones_y_pizarra)]: prueba(n, f)
 print('\n' + ('TODO BIEN' if not fallos else f'FALLARON {len(fallos)}: ' + '; '.join(fallos))); sys.exit(1 if fallos else 0)

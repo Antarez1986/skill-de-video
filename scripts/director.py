@@ -200,7 +200,7 @@ def dirigir(sb, plan_manual=None):
     angs3 = {}
     if idx3:
         from camara3d import elegir_angulos
-        for i, a in zip(idx3, elegir_angulos([planos[i] for i in idx3])): angs3[i] = a
+        for i, a in zip(idx3, elegir_angulos([planos[i] for i in idx3], [_capas(esc[i], ('mundo3d',))[0].get('escenario', 'aula') for i in idx3])): angs3[i] = a
     for i, e in enumerate(esc):
         e['plano'] = planos[i]; e['movimiento'] = movs[i]
         if i in angs3 and not e.get('camara_manual'):
@@ -227,13 +227,18 @@ def _dirigir_3d(e, plano, mov, angulo, lado):
     from escenario3d import escenario
     m3 = _capas(e, ('mundo3d',))[0]; E = escenario(m3.get('escenario', 'aula')); alt = 1.1 if plano in ('primer_plano', 'detalle') else .9
     obj = m3.get('detalle_a') if plano == 'detalle' and m3.get('detalle_a') else m3.get('mira_a'); sujeto = None
+    if obj is None and m3.get('pizarra') and E.get('puntos', {}).get('pizarra'):      # hay una explicación escrita: la cámara mira el tablero (y, si está, un poco hacia el personaje)
+        bp = E['puntos']['pizarra']; obj = bp; sujeto = bp; pj0 = [c for c in _capas(e, ('palitos',)) if c.get('mundo')]
+        if pj0:
+            w0 = pj0[0]['mundo']; w0 = E['spots'][w0][::2] if isinstance(w0, str) else (E['spots'][w0['spot']][::2] if isinstance(w0, dict) else w0)
+            obj = (bp[0] * .6 + w0[0] * .4, bp[1], bp[2] * .6 + w0[1] * .4)
     if obj is None:
         pj = [c for c in _capas(e, ('palitos',)) if c.get('mundo')]
         if pj:
             w = pj[0]['mundo']; w = E['spots'][w] [::2] if isinstance(w, str) else (E['spots'][w['spot']][::2] if isinstance(w, dict) else w); obj = (w[0], alt, w[1]); sujeto = (w[0], 1.0, w[1])
     if isinstance(obj, str): obj = E['puntos'][obj]
     if obj is None: obj = E['puntos']['centro']
-    if caja_contenido(e) and not m3.get('mira_a'):      # hay gráficos arriba: apunta más alto para que el personaje quede en la parte baja del cuadro
+    if caja_contenido(e) and not m3.get('mira_a') and not m3.get('pizarra'):      # hay gráficos arriba: apunta más alto para que el personaje quede en la parte baja del cuadro
         obj = (obj[0], obj[1] + {'general': .35, 'medio': .55, 'primer_plano': .75, 'detalle': .75}[plano], obj[2])
     mv3 = {'paneo_izq': 'orbita', 'paneo_der': 'paneo', 'retirada': 'grua' if plano in ('general', 'medio') else 'retirada'}.get(mov, mov)
     if e.get('efecto') == 'vertigo' or e.get('momento') == 'giro': mv3 = 'vertigo'      # momento de descubrimiento → dolly zoom

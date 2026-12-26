@@ -3,7 +3,8 @@
 
   {"tipo":"mundo3d","escenario":"aula|biblioteca|patio","luz":"dia_calido","res":.4,
    "camara3d":{"a":{pos,yaw,pitch,roll,fov},"b":{…},"mano":.004,"enfoque":[3.2,2.4]},      ← lo escribe director.py (o ponlo a mano; con solo "a" la cámara queda fija)
-   "desenfoque":.5,"grano":.035,"aberracion":1.0,"mira_a":"alumno" | [x,y,z]}
+   "desenfoque":.5,"grano":.035,"aberracion":1.0,"mira_a":"alumno" | [x,y,z],
+   "pizarra":[ops…]}     ← explicación que se dibuja en el tablero del salón (ver pizarra.py); con pizarra, el director apunta la cámara al tablero
 Los personajes `palitos` con "mundo": [x, z] (o {"spot":"frente"}) se ubican en el mundo: tamaño y lugar según la cámara.
 `res` = fracción de la resolución final a la que se calcula el 3D (se escala con suavizado; más bajo = más rápido).
 """
@@ -12,8 +13,21 @@ import numpy as np
 from PIL import Image
 from edicion_pro import _activo
 import escenario3d as E3
+import pizarra as PZ
 
 _ULT = {}
+_TEX = {}
+
+
+def _textura(c, E, t):
+    """Textura del tablero en el instante t (se recalcula solo mientras se está escribiendo)."""
+    ops = c.get('pizarra'); pz = E.get('pizarra')
+    if not ops or not pz: return None
+    fin = max([o.get('ini', 0) + (len(o.get('t', '')) / o.get('vel', 8.0) if o.get('op') == 'texto' else o.get('dur', 1.0) + (1.0 if o.get('op') in ('tabla', 'recta_num') else 0)) for o in ops] + [0]) + .2
+    tq = round(min(t, fin) * 20) / 20; asp = (pz['v'][1] - pz['v'][0]) / (pz['u'][1] - pz['u'][0]); tam = (1280, max(256, int(1280 * asp)))
+    clave = (id(ops), tq, tam)
+    if _TEX.get('k') != clave: _TEX.update(k=clave, a=PZ.dibujar(ops, tq, tam, pz['tipo']))
+    return _TEX['a']
 
 
 def _suave(u): u = min(1.0, max(0.0, u)); return u * u * (3 - 2 * u)
@@ -40,10 +54,11 @@ def capa_mundo3d(R, L, c, t, dur):
     if not ok: return
     cam, enf = camara_en(c, t, ini, fin if fin < dur + 1 else dur)
     res = c.get('res', .4); w = max(64, int(R.W * res) // 2 * 2); h = max(96, int(R.H * res) // 2 * 2); luz = c.get('luz', 'dia_calido'); des = c.get('desenfoque', .5)
-    clave = (c.get('escenario', 'aula'), w, h, luz, round(enf or 0, 2), des, tuple(round(v, 4) for v in cam['pos']), round(cam['yaw'], 4), round(cam['pitch'], 4), round(cam['roll'], 4), round(cam['fov'], 2))
+    E = E3.escenario(c.get('escenario', 'aula')); tex = _textura(c, E, t - ini); tq = round((t - ini) * 20) if tex is not None else 0
+    clave = (c.get('escenario', 'aula'), tq, w, h, luz, round(enf or 0, 2), des, tuple(round(v, 4) for v in cam['pos']), round(cam['yaw'], 4), round(cam['pitch'], 4), round(cam['roll'], 4), round(cam['fov'], 2))
     if _ULT.get('clave') == clave: im = _ULT['im']      # cámara quieta: reutiliza el fotograma
     else:
-        im, _ = E3.render(c.get('escenario', 'aula'), cam, w, h, t, luz, enf, des); im = im.resize((R.W, R.H), Image.BICUBIC); _ULT.update(clave=clave, im=im)
+        im, _ = E3.render(c.get('escenario', 'aula'), cam, w, h, t, luz, enf, des, tex_pizarra=tex); im = im.resize((R.W, R.H), Image.BICUBIC); _ULT.update(clave=clave, im=im)
     arr = None
     ca = c.get('aberracion', 1.0); gr = c.get('grano', .03)
     if ca or gr:
