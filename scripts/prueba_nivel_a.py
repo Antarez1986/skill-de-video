@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Pruebas automáticas del nivel A (director, palitos, luz, gráficos, audio, ritmo, prompts). Uso: python3 scripts/prueba_nivel_a.py"""
-import copy, json, os, subprocess, sys, tempfile, wave
+import copy, json, math, os, subprocess, sys, tempfile, wave
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image
@@ -151,10 +151,37 @@ def t_salones_y_pizarra():
     r = R(); L = Image.new('RGBA', (r.W, r.H), (0, 0, 0, 255)); mundo3d.capa_mundo3d(r, L, {**sb['escenas'][0]['capas'][0], 'res': .3}, 3.0, 4); assert np.asarray(L).std() > 8
     angs = {e['capas'][0]['angulo'] for e in sb['escenas']}; assert len(angs) >= 4, angs
 
+def t_blender():
+    import blender_escena as BE, blender_preparar as BP, escenario3d as E3, mundo3d, json as _j
+    # 1) la cámara de Blender debe proyectar igual que la del skill
+    for cam in (dict(pos=(-1.6, 1.25, .5), yaw=.18, pitch=-.03, roll=0, fov=64), dict(pos=(.9, .3, 2.0), yaw=-.4, pitch=.3, roll=.15, fov=72), dict(pos=(1.4, 2.6, 1.0), yaw=.9, pitch=-.6, roll=-.1, fov=50)):
+        M = BE.matriz_camara(cam); inv = np.linalg.inv(M); W, H = 540, 960; f = (W / 2) / math.tan(math.radians(cam['fov']) / 2)
+        for p in ((0.7, 0.0, 4.0), (-0.5, 1.2, 5.0), (1.5, 2.0, 6.5)):
+            ref = E3.proyectar(cam, p, W, H)
+            if ref is None: continue
+            q = inv @ np.array([*BE.b(p), 1.0]); x, y, z = q[0], q[1], -q[2]; px, py = W / 2 + x / z * f, H / 2 - y / z * f
+            assert abs(px - ref[0]) < .01 and abs(py - ref[1]) < .01 and abs(z - ref[2]) < .01, ('cámara Blender distinta', cam, p, (px, py, z), ref)
+    # 2) paredes con huecos de ventana
+    seg = BE.segmentos_pared([(1.0, 2.6, 1.0, 2.5), (3.4, 5.0, 1.0, 2.5)], 0, 8.5, 3.0, .95)
+    area = sum((u1 - u0) * (v1 - v0) for u0, u1, v0, v1, _ in seg); assert abs(area - (8.5 * 3.0 - 2 * 1.6 * 1.5)) < 1e-6, area
+    assert not any(u0 < 2.6 and u1 > 1.0 and v0 < 2.5 and v1 > 1.0 and not (u1 <= 1.0 or u0 >= 2.6) for u0, u1, v0, v1, _ in seg), 'el hueco debe quedar libre'
+    # 3) preparar: json + secuencia de pizarra + script de render; aplicar: fondo en el storyboard
+    d = tempfile.mkdtemp(); sb = dict(escenas=[dict(texto='uno dos tres', capas=[dict(tipo='mundo3d', escenario='aula', luz='dia_calido', pizarra=__import__('pizarra').plantilla('decimales_barra'), camara3d=dict(a=dict(pos=[0, 1.3, .5], yaw=0, pitch=0, roll=0, fov=60)))]),
+                                                  dict(texto='cuatro cinco', capas=[dict(tipo='mundo3d', escenario='patio')])])
+    tj = os.path.join(d, 't.json'); _j.dump(dict(palabras=[dict(ini=i * .5, fin=i * .5 + .4) for i in range(5)]), open(tj, 'w'))
+    lote = BP.preparar(sb, tj, os.path.join(d, 'tomas'), fps=6); assert lote == [1, 2]
+    dat = _j.load(open(os.path.join(d, 'tomas', 'escena_01.json'), encoding='utf-8')); assert dat['frames'] >= 2 and dat['escenario']['sala'] and dat['luz']['sol'] and os.path.isdir(dat['pizarra_frames']) and len(os.listdir(dat['pizarra_frames'])) == dat['frames']
+    assert os.path.exists(os.path.join(d, 'tomas', 'render_blender.ps1')) and 'blender_escena.py' in open(os.path.join(d, 'tomas', 'render_blender.sh')).read()
+    os.makedirs(os.path.join(d, 'tomas', 'toma_01'), exist_ok=True); Image.new('RGB', (54, 96)).save(os.path.join(d, 'tomas', 'toma_01', '0001.png')); n = BP.aplicar(sb, os.path.join(d, 'tomas'), os.path.join(d, 'sb2.json')); assert n == 1
+    # 4) la capa mundo3d usa el fondo externo y sigue exponiendo la cámara para los personajes
+    r = R(); fd = os.path.join(d, 'tomas', 'toma_01'); [Image.new('RGB', (54, 96), (200, 30, 30)).save(os.path.join(fd, f'{k:04d}.png')) for k in (2, 3)]
+    L = Image.new('RGBA', (r.W, r.H), (0, 0, 0, 255)); mundo3d.capa_mundo3d(r, L, dict(tipo='mundo3d', escenario='aula', fondo=fd, fps=6, camara3d=sb['escenas'][0]['capas'][0]['camara3d']), 0.2, 4)
+    assert tuple(np.asarray(L)[10, 10][:3]) == (200, 30, 30) and r._cam3d['escenario'] == 'aula', 'fondo externo no aplicado'
+
 def t_subs():
     assert PRESETS_SUBS['viral']['palabras_por_grupo'] == 1 and PRESETS_SUBS['viral']['color'] == '#ffffff' and PRESETS_SUBS['viral']['color_borde'] == '#000000'
 
 for n, f in [('personaje de palitos (poses × expresiones × props × accesorios)', t_palitos), ('gráficos de producción y luz', t_graficos_luz), ('director de planos', t_director),
              ('guion de luz y color', t_luz), ('audio: ducking, sfx automáticos, medidor', t_audio), ('medidor de ritmo y comparación', t_ritmo),
-             ('prompts para IA e importar tomas', t_prompts), ('presets de subtítulos', t_subs), ('mundo 3D: escenarios, cámara, luz, personaje en el mundo', t_3d), ('salones 3D, vistas de cámara y tablero que se dibuja', t_salones_y_pizarra)]: prueba(n, f)
+             ('prompts para IA e importar tomas', t_prompts), ('presets de subtítulos', t_subs), ('mundo 3D: escenarios, cámara, luz, personaje en el mundo', t_3d), ('salones 3D, vistas de cámara y tablero que se dibuja', t_salones_y_pizarra), ('exportar a Blender: cámara, paredes, lote y fondo externo', t_blender)]: prueba(n, f)
 print('\n' + ('TODO BIEN' if not fallos else f'FALLARON {len(fallos)}: ' + '; '.join(fallos))); sys.exit(1 if fallos else 0)

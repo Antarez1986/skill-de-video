@@ -4,11 +4,12 @@
   {"tipo":"mundo3d","escenario":"aula|biblioteca|patio","luz":"dia_calido","res":.4,
    "camara3d":{"a":{pos,yaw,pitch,roll,fov},"b":{…},"mano":.004,"enfoque":[3.2,2.4]},      ← lo escribe director.py (o ponlo a mano; con solo "a" la cámara queda fija)
    "desenfoque":.5,"grano":.035,"aberracion":1.0,"mira_a":"alumno" | [x,y,z],
+   "fondo":"tomas/toma_03",   ← usa un fondo renderizado en Blender (carpeta con 0001.png…); la cámara sigue siendo camara3d para ubicar a los personajes
    "pizarra":[ops…]}     ← explicación que se dibuja en el tablero del salón (ver pizarra.py); con pizarra, el director apunta la cámara al tablero
 Los personajes `palitos` con "mundo": [x, z] (o {"spot":"frente"}) se ubican en el mundo: tamaño y lugar según la cámara.
 `res` = fracción de la resolución final a la que se calcula el 3D (se escala con suavizado; más bajo = más rápido).
 """
-import math
+import math, os
 import numpy as np
 from PIL import Image
 from edicion_pro import _activo
@@ -17,6 +18,17 @@ import pizarra as PZ
 
 _ULT = {}
 _TEX = {}
+_FONDOS = {}
+
+
+def _fondo_externo(c, t, ini, W, H):
+    """Fotograma del fondo renderizado fuera (Blender): carpeta con 0001.png, 0002.png… (1 = inicio de la escena)."""
+    carpeta = c['fondo']; fps = c.get('fps', 30)
+    if carpeta not in _FONDOS: _FONDOS[carpeta] = sorted(f for f in os.listdir(carpeta) if f.lower().endswith(('.png', '.jpg', '.jpeg')))
+    fr = _FONDOS[carpeta]
+    if not fr: return None
+    k = min(len(fr) - 1, max(0, int((t - ini) * fps))); im = Image.open(os.path.join(carpeta, fr[k])).convert('RGB')
+    return im if im.size == (W, H) else im.resize((W, H), Image.BICUBIC)
 
 
 def _textura(c, E, t):
@@ -53,6 +65,10 @@ def capa_mundo3d(R, L, c, t, dur):
     ok, ini, fin = _activo(c, t, dur)
     if not ok: return
     cam, enf = camara_en(c, t, ini, fin if fin < dur + 1 else dur)
+    if c.get('fondo') and os.path.isdir(c['fondo']):      # fondo 3D renderizado en Blender: la cámara sigue siendo la de camara3d (para colocar a los personajes)
+        im = _fondo_externo(c, t, ini, R.W, R.H)
+        if im is not None:
+            L.paste(im.convert('RGBA'), (0, 0)); R._cam3d = dict(cam=cam, enfoque=enf, desenfoque=c.get('desenfoque', .5), escenario=c.get('escenario', 'aula')); return
     res = c.get('res', .4); w = max(64, int(R.W * res) // 2 * 2); h = max(96, int(R.H * res) // 2 * 2); luz = c.get('luz', 'dia_calido'); des = c.get('desenfoque', .5)
     E = E3.escenario(c.get('escenario', 'aula')); tex = _textura(c, E, t - ini); tq = round((t - ini) * 20) if tex is not None else 0
     clave = (c.get('escenario', 'aula'), tq, w, h, luz, round(enf or 0, 2), des, tuple(round(v, 4) for v in cam['pos']), round(cam['yaw'], 4), round(cam['pitch'], 4), round(cam['roll'], 4), round(cam['fov'], 2))

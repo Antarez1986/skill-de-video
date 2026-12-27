@@ -23,3 +23,10 @@ Probar que todo funciona: `python3 scripts/probar_motores.py` (genera un storybo
 
 ## Con Claude, ChatGPT (Codex), Gemini y otros agentes
 Es una skill estándar (`SKILL.md`) + `AGENTS.md`/`GEMINI.md`/`CLAUDE.md` + servidor MCP (`scripts/servidor_mcp.py`). Versión ligera (8 MB) con `python3 scripts/empaquetar_skill.py --ligera`; el arte se baja con `scripts/descargar_arte.py`. Guía: `references/24-plataformas.md`.
+
+## Windows sin Python (rápido)
+```powershell
+powershell -ExecutionPolicy Bypass -File .\instalar_windows.ps1    # una sola vez: uv + ffmpeg + entorno .venv
+.\skill.ps1 director.py -s shorts\mi-video\storyboard.json -t shorts\mi-video\tiempos.json --validar
+```
+Fondos 3D de calidad de estudio con Blender 5.1+: ver `references/28-nivel-a-direccion.md`, sección 9.
