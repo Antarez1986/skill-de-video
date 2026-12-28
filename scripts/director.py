@@ -231,7 +231,7 @@ def _dirigir_3d(e, plano, mov, angulo, lado):
         bp = E['puntos']['pizarra']; obj = bp; sujeto = bp; pj0 = [c for c in _capas(e, ('palitos',)) if c.get('mundo')]
         if pj0:
             w0 = pj0[0]['mundo']; w0 = E['spots'][w0][::2] if isinstance(w0, str) else (E['spots'][w0['spot']][::2] if isinstance(w0, dict) else w0)
-            obj = (bp[0] * .6 + w0[0] * .4, bp[1], bp[2] * .6 + w0[1] * .4)
+            obj = (bp[0] * .5 + w0[0] * .5, bp[1], bp[2] * .5 + w0[1] * .5)
     if obj is None:
         pj = [c for c in _capas(e, ('palitos',)) if c.get('mundo')]
         if pj:

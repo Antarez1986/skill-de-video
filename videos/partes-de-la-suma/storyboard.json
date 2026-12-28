@@ -1,0 +1,705 @@
+{
+ "titulo": "Las partes de la suma (10 s)",
+ "fps": 30,
+ "ancho": 1080,
+ "alto": 1920,
+ "subtitulos": {
+  "preset": "viral",
+  "y": 0.87,
+  "tam": 124
+ },
+ "musica": "public/musica.wav",
+ "volumen_musica": 0.22,
+ "carpeta_sfx": "public/sfx",
+ "look": {
+  "vineta": 0.4,
+  "grano": 0.03,
+  "brillo_bloom": 0.2,
+  "saturacion": 1.12
+ },
+ "anticipo": 0.06,
+ "cola": 1.8,
+ "barra_progreso": false,
+ "escenas": [
+  {
+   "texto": "Sumar es juntar cantidades.",
+   "cielo": [
+    "#bfe6ff",
+    "#e6f5ff",
+    "#fff3d6"
+   ],
+   "momento": "explica",
+   "capas": [
+    {
+     "tipo": "mundo3d",
+     "escenario": "aula",
+     "luz": "dia_calido",
+     "res": 0.4,
+     "grano": 0.022,
+     "aberracion": 0.8,
+     "pizarra": [
+      {
+       "op": "texto",
+       "t": "Sumar = juntar",
+       "x": 0.5,
+       "y": 0.22,
+       "tam": 0.17,
+       "col": "amarillo",
+       "ini": 0.15,
+       "vel": 13,
+       "ancla": "centro"
+      },
+      {
+       "op": "circulo",
+       "x": 0.2,
+       "y": 0.62,
+       "rx": 0.045,
+       "ry": 0.12,
+       "col": "naranja",
+       "ini": 0.7,
+       "dur": 0.3
+      },
+      {
+       "op": "circulo",
+       "x": 0.3,
+       "y": 0.62,
+       "rx": 0.045,
+       "ry": 0.12,
+       "col": "naranja",
+       "ini": 0.9,
+       "dur": 0.3
+      },
+      {
+       "op": "circulo",
+       "x": 0.6,
+       "y": 0.62,
+       "rx": 0.045,
+       "ry": 0.12,
+       "col": "azul",
+       "ini": 1.1,
+       "dur": 0.3
+      },
+      {
+       "op": "circulo",
+       "x": 0.7,
+       "y": 0.62,
+       "rx": 0.045,
+       "ry": 0.12,
+       "col": "azul",
+       "ini": 1.3,
+       "dur": 0.3
+      },
+      {
+       "op": "circulo",
+       "x": 0.8,
+       "y": 0.62,
+       "rx": 0.045,
+       "ry": 0.12,
+       "col": "azul",
+       "ini": 1.5,
+       "dur": 0.3
+      }
+     ],
+     "camara3d": {
+      "a": {
+       "pos": [
+        2.0347938537597656,
+        1.35,
+        2.4003334045410156
+       ],
+       "yaw": -0.219999979440637,
+       "pitch": 0.052835393823204596,
+       "roll": 0.0,
+       "fov": 66.0
+      },
+      "b": {
+       "pos": [
+        1.6943557262420654,
+        1.35,
+        3.9227333068847656
+       ],
+       "yaw": -0.21999998616998181,
+       "pitch": 0.07540619865655628,
+       "roll": 0.0,
+       "fov": 66.0
+      },
+      "enfoque": [
+       6.35,
+       4.8
+      ],
+      "mano": 0.0
+     },
+     "angulo": "nivel"
+    },
+    {
+     "tipo": "rotulo",
+     "nombre": "Las partes de la suma",
+     "detalle": "4.º de primaria",
+     "ini": 0.25,
+     "fin": 2.0,
+     "y": 0.11
+    },
+    {
+     "tipo": "matriz",
+     "filas": 1,
+     "columnas": 2,
+     "x": 0.27,
+     "y": 0.28,
+     "ancho": 0.3,
+     "alto": 0.085,
+     "forma": "estrella",
+     "colores": [
+      "#ffd23f"
+     ],
+     "ini": 0.35,
+     "paso": 0.16
+    },
+    {
+     "tipo": "matriz",
+     "filas": 1,
+     "columnas": 3,
+     "x": 0.71,
+     "y": 0.28,
+     "ancho": 0.4,
+     "alto": 0.085,
+     "forma": "estrella",
+     "colores": [
+      "#3fc1ff"
+     ],
+     "ini": 0.75,
+     "paso": 0.16
+    },
+    {
+     "tipo": "palitos",
+     "mundo": [
+      1.8,
+      6.5
+     ],
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "saludar",
+       "expresion": "feliz"
+      },
+      {
+       "t": 1.0,
+       "pose": "señalar",
+       "expresion": "feliz"
+      }
+     ],
+     "props": [
+      "puntero"
+     ],
+     "accesorios": [
+      "gafas",
+      "birrete"
+     ],
+     "camisa": "#3fc1ff",
+     "capa": "#e0524a",
+     "alto_m": 1.3,
+     "habla": true,
+     "mira": "izq"
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.15,
+     "tipo": "riser",
+     "vol": 0.3
+    }
+   ],
+   "plano": "general",
+   "movimiento": "empuje",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.0
+    ]
+   },
+   "look": {
+    "preset": "calido",
+    "fuerza": 0.55
+   }
+  },
+  {
+   "texto": "Aquí, el dos y el tres son los sumandos.",
+   "cielo": [
+    "#bfe6ff",
+    "#e6f5ff",
+    "#fff3d6"
+   ],
+   "momento": "explica",
+   "capas": [
+    {
+     "tipo": "mundo3d",
+     "escenario": "aula",
+     "luz": "dia_calido",
+     "res": 0.4,
+     "grano": 0.022,
+     "aberracion": 0.8,
+     "pizarra": [
+      {
+       "op": "texto",
+       "t": "sumando",
+       "x": 0.27,
+       "y": 0.5,
+       "tam": 0.2,
+       "col": "amarillo",
+       "ini": 0.2,
+       "vel": 14,
+       "ancla": "centro"
+      },
+      {
+       "op": "texto",
+       "t": "+",
+       "x": 0.5,
+       "y": 0.5,
+       "tam": 0.26,
+       "col": "blanco",
+       "ini": 0.9,
+       "vel": 14,
+       "ancla": "centro"
+      },
+      {
+       "op": "texto",
+       "t": "sumando",
+       "x": 0.74,
+       "y": 0.5,
+       "tam": 0.2,
+       "col": "azul",
+       "ini": 1.0,
+       "vel": 14,
+       "ancla": "centro"
+      }
+     ],
+     "camara3d": {
+      "a": {
+       "pos": [
+        -1.395539402961731,
+        1.5,
+        5.245538711547852
+       ],
+       "yaw": 0.8000000377250043,
+       "pitch": 0.039042653283065255,
+       "roll": 0.0,
+       "fov": 58.0
+      },
+      "b": {
+       "pos": [
+        -1.2578071355819702,
+        1.5,
+        5.379305839538574
+       ],
+       "yaw": 0.7999999301759377,
+       "pitch": 0.041531952414064335,
+       "roll": 0.0,
+       "fov": 58.0
+      },
+      "enfoque": [
+       3.24,
+       3.04
+      ],
+      "mano": 0.006
+     },
+     "angulo": "hombro"
+    },
+    {
+     "tipo": "operacion",
+     "tokens": [
+      "2",
+      "+",
+      "3",
+      "=",
+      "5"
+     ],
+     "x": 0.5,
+     "y": 0.21,
+     "tam": 150,
+     "ini": 0.25,
+     "paso": 0.28,
+     "resultado": 4,
+     "etiquetas": [
+      "SUMANDO",
+      null,
+      "SUMANDO"
+     ],
+     "resaltar": null
+    },
+    {
+     "tipo": "palitos",
+     "mundo": [
+      1.8,
+      6.5
+     ],
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "señalar",
+       "expresion": "feliz"
+      },
+      {
+       "t": 1.0,
+       "pose": "explicar",
+       "expresion": "feliz"
+      }
+     ],
+     "props": [
+      "puntero"
+     ],
+     "accesorios": [
+      "gafas",
+      "birrete"
+     ],
+     "camisa": "#3fc1ff",
+     "capa": "#e0524a",
+     "alto_m": 1.3,
+     "habla": true,
+     "mira": "izq"
+    }
+   ],
+   "transicion": {
+    "tipo": "cruce_zoom",
+    "dur": 0.4,
+    "sfx": true
+   },
+   "plano": "medio",
+   "movimiento": "mano",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.0
+    ]
+   },
+   "look": {
+    "preset": "calido",
+    "fuerza": 0.55
+   }
+  },
+  {
+   "texto": "El signo más los une,",
+   "cielo": [
+    "#bfe6ff",
+    "#e6f5ff",
+    "#fff3d6"
+   ],
+   "momento": "explica",
+   "capas": [
+    {
+     "tipo": "mundo3d",
+     "escenario": "aula",
+     "luz": "dia_calido",
+     "res": 0.4,
+     "grano": 0.022,
+     "aberracion": 0.8,
+     "pizarra": [
+      {
+       "op": "texto",
+       "t": "sumando",
+       "x": 0.27,
+       "y": 0.5,
+       "tam": 0.2,
+       "col": "amarillo",
+       "ini": 0,
+       "vel": 200,
+       "ancla": "centro"
+      },
+      {
+       "op": "texto",
+       "t": "+",
+       "x": 0.5,
+       "y": 0.5,
+       "tam": 0.26,
+       "col": "blanco",
+       "ini": 0,
+       "vel": 200,
+       "ancla": "centro"
+      },
+      {
+       "op": "texto",
+       "t": "sumando",
+       "x": 0.74,
+       "y": 0.5,
+       "tam": 0.2,
+       "col": "azul",
+       "ini": 0,
+       "vel": 200,
+       "ancla": "centro"
+      },
+      {
+       "op": "circulo",
+       "x": 0.5,
+       "y": 0.5,
+       "rx": 0.07,
+       "ry": 0.22,
+       "col": "rosa",
+       "ini": 0.15,
+       "dur": 0.45
+      }
+     ],
+     "camara3d": {
+      "a": {
+       "pos": [
+        0.0,
+        1.4500000476837158,
+        5.099999904632568
+       ],
+       "yaw": 0.0,
+       "pitch": 0.05142519259051347,
+       "roll": 0.0,
+       "fov": 56.0
+      },
+      "b": {
+       "pos": [
+        0.0,
+        1.462249994277954,
+        5.3379998207092285
+       ],
+       "yaw": 0.0,
+       "pitch": 0.05142520691206447,
+       "roll": 0.0,
+       "fov": 56.0
+      },
+      "enfoque": [
+       3.35,
+       3.12
+      ],
+      "mano": 0.0025
+     },
+     "angulo": "pizarra_frontal"
+    },
+    {
+     "tipo": "operacion",
+     "tokens": [
+      "2",
+      "+",
+      "3",
+      "=",
+      "5"
+     ],
+     "x": 0.5,
+     "y": 0.21,
+     "tam": 150,
+     "ini": 0,
+     "paso": 0.02,
+     "resultado": 4,
+     "etiquetas": [
+      null,
+      "SIGNO MÁS",
+      null
+     ],
+     "resaltar": 1
+    },
+    {
+     "tipo": "palitos",
+     "mundo": [
+      1.8,
+      6.5
+     ],
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "senalar_arriba",
+       "expresion": "pensando"
+      }
+     ],
+     "props": [
+      "lapiz"
+     ],
+     "accesorios": [
+      "gafas",
+      "birrete"
+     ],
+     "camisa": "#3fc1ff",
+     "capa": "#e0524a",
+     "alto_m": 1.3,
+     "habla": true,
+     "mira": "izq"
+    }
+   ],
+   "transicion": {
+    "tipo": "diagonal",
+    "dur": 0.4,
+    "sfx": true
+   },
+   "plano": "detalle",
+   "movimiento": "deriva",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.0
+    ]
+   },
+   "look": {
+    "preset": "calido",
+    "fuerza": 0.55
+   }
+  },
+  {
+   "texto": "y el cinco es la suma, o total.",
+   "cielo": [
+    "#bfe6ff",
+    "#e6f5ff",
+    "#fff3d6"
+   ],
+   "momento": "celebra",
+   "capas": [
+    {
+     "tipo": "mundo3d",
+     "escenario": "aula",
+     "luz": "eureka",
+     "res": 0.4,
+     "grano": 0.022,
+     "aberracion": 0.8,
+     "pizarra": [
+      {
+       "op": "texto",
+       "t": "suma = total",
+       "x": 0.5,
+       "y": 0.45,
+       "tam": 0.24,
+       "col": "verde",
+       "ini": 0.2,
+       "vel": 10,
+       "ancla": "centro"
+      },
+      {
+       "op": "subrayado",
+       "x0": 0.18,
+       "x1": 0.82,
+       "y": 0.62,
+       "col": "verde",
+       "ini": 1.3,
+       "dur": 0.5
+      }
+     ],
+     "camara3d": {
+      "a": {
+       "pos": [
+        -1.124975323677063,
+        2.15,
+        2.6854825019836426
+       ],
+       "yaw": 0.39999996828837153,
+       "pitch": -0.10062059447252883,
+       "roll": 0.0,
+       "fov": 66.0
+      },
+      "b": {
+       "pos": [
+        -1.8259282976388933,
+        2.75,
+        1.027572685480118
+       ],
+       "yaw": 0.3999999707015369,
+       "pitch": -0.15935163519575554,
+       "roll": 0.0,
+       "fov": 66.0
+      },
+      "enfoque": [
+       5.77,
+       7.63
+      ],
+      "mano": 0.0
+     },
+     "angulo": "picado"
+    },
+    {
+     "tipo": "operacion",
+     "tokens": [
+      "2",
+      "+",
+      "3",
+      "=",
+      "5"
+     ],
+     "x": 0.5,
+     "y": 0.21,
+     "tam": 150,
+     "ini": 0,
+     "paso": 0.02,
+     "resultado": 4,
+     "etiquetas": [
+      null,
+      null,
+      null,
+      null,
+      "SUMA o TOTAL"
+     ],
+     "resaltar": 4
+    },
+    {
+     "tipo": "sello",
+     "simbolo": "estrella",
+     "x": 0.86,
+     "y": 0.11,
+     "tam": 110,
+     "ini": 0.8
+    },
+    {
+     "tipo": "confeti",
+     "cantidad": 60,
+     "ini": 1.0
+    },
+    {
+     "tipo": "palitos",
+     "mundo": [
+      1.8,
+      6.5
+     ],
+     "secuencia": [
+      {
+       "t": 0,
+       "pose": "celebrar",
+       "expresion": "risa"
+      },
+      {
+       "t": 1.0,
+       "pose": "explicar",
+       "expresion": "feliz"
+      }
+     ],
+     "props": [],
+     "accesorios": [
+      "gafas",
+      "birrete"
+     ],
+     "camisa": "#3fc1ff",
+     "capa": "#e0524a",
+     "alto_m": 1.3,
+     "habla": true,
+     "mira": "izq"
+    }
+   ],
+   "transicion": {
+    "tipo": "estrellas",
+    "dur": 0.4,
+    "sfx": true
+   },
+   "sfx": [
+    {
+     "t": 1.0,
+     "tipo": "ding",
+     "vol": 0.5
+    }
+   ],
+   "plano": "general",
+   "movimiento": "retirada",
+   "camara": {
+    "zoom": [
+     1.0,
+     1.0
+    ]
+   },
+   "look": {
+    "preset": "brillante",
+    "fuerza": 0.6
+   }
+  }
+ ],
+ "audio": {
+  "ducking": true,
+  "bajada_db": -12,
+  "sfx_auto": true,
+  "objetivo_lufs": -14
+ }
+}
