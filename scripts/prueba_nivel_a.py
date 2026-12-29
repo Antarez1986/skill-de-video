@@ -178,10 +178,35 @@ def t_blender():
     L = Image.new('RGBA', (r.W, r.H), (0, 0, 0, 255)); mundo3d.capa_mundo3d(r, L, dict(tipo='mundo3d', escenario='aula', fondo=fd, fps=6, camara3d=sb['escenas'][0]['capas'][0]['camara3d']), 0.2, 4)
     assert tuple(np.asarray(L)[10, 10][:3]) == (200, 30, 30) and r._cam3d['escenario'] == 'aula', 'fondo externo no aplicado'
 
+def t_forge():
+    import forge_generar as FG, threading, base64 as b64, io, http.server
+    png = io.BytesIO(); Image.new('RGB', (16, 16), (10, 120, 200)).save(png, 'PNG'); b = b64.b64encode(png.getvalue()).decode(); vistos = []
+    class H(http.server.BaseHTTPRequestHandler):
+        def log_message(self, *a): pass
+        def do_GET(self):
+            self.send_response(200); self.send_header('Content-Type', 'application/json'); self.end_headers(); self.wfile.write(json.dumps([{'title': 'sdxl_demo.safetensors', 'model_name': 'sdxl_demo'}]).encode())
+        def do_POST(self):
+            n = int(self.headers.get('Content-Length', 0)); d = json.loads(self.rfile.read(n)); vistos.append((self.path, d)); self.send_response(200); self.send_header('Content-Type', 'application/json'); self.end_headers()
+            self.wfile.write(json.dumps({'images': [b] * int(d.get('n_iter', 1))} if self.path.endswith('txt2img') else {}).encode())
+    srv = http.server.HTTPServer(('127.0.0.1', 0), H); th = threading.Thread(target=srv.serve_forever, daemon=True); th.start(); url = f'http://127.0.0.1:{srv.server_port}'
+    try:
+        assert FG.modelos(url) == ['sdxl_demo.safetensors']
+        d = tempfile.mkdtemp(); tj = os.path.join(d, 'tomas.json'); json.dump([dict(escena=1, plano='general', momento='explica', prompt_imagen='aula luminosa'), dict(escena=2, plano='medio', momento='giro', prompt_imagen='profe señalando')], open(tj, 'w'))
+        assert FG.main(['--url', url, '--tomas', tj, '--salida', os.path.join(d, 'tomas'), '--ancho', '512', '--alto', '896', '--semilla', '7', '--n', '2', '--modelo', 'sdxl_demo']) == 0
+        assert sorted(os.listdir(os.path.join(d, 'tomas'))) == ['toma_01.png', 'toma_01_b.png', 'toma_02.png', 'toma_02_b.png'], os.listdir(os.path.join(d, 'tomas'))
+        tx = [p for p in vistos if p[0].endswith('txt2img')]; assert len(tx) == 2 and tx[0][1]['width'] == 512 and tx[0][1]['height'] == 896 and tx[0][1]['seed'] == 7 and 'aula luminosa' in tx[0][1]['prompt'] and tx[0][1]['negative_prompt'], tx[:1]
+        assert any(p[0].endswith('/options') and p[1].get('sd_model_checkpoint') == 'sdxl_demo' for p in vistos), 'no cambió el modelo'
+        n0 = len(vistos); FG.main(['--url', url, '--tomas', tj, '--salida', os.path.join(d, 'tomas')]); assert len(vistos) == n0, 'debe saltar lo que ya existe'
+        FG.main(['--url', url, '--prompt', 'hoja de personaje', '--salida', os.path.join(d, 'hojas'), '--nombre', 'personaje']); assert os.path.exists(os.path.join(d, 'hojas', 'personaje.png'))
+        assert np.asarray(Image.open(os.path.join(d, 'tomas', 'toma_01.png')))[0, 0, 2] == 200
+    finally: srv.shutdown()
+    try: FG.main(['--url', 'http://127.0.0.1:9', '--probar']); assert False, 'debía fallar sin Forge'
+    except SystemExit as e: assert 'Forge' in str(e)
+
 def t_subs():
     assert PRESETS_SUBS['viral']['palabras_por_grupo'] == 1 and PRESETS_SUBS['viral']['color'] == '#ffffff' and PRESETS_SUBS['viral']['color_borde'] == '#000000'
 
 for n, f in [('personaje de palitos (poses × expresiones × props × accesorios)', t_palitos), ('gráficos de producción y luz', t_graficos_luz), ('director de planos', t_director),
              ('guion de luz y color', t_luz), ('audio: ducking, sfx automáticos, medidor', t_audio), ('medidor de ritmo y comparación', t_ritmo),
-             ('prompts para IA e importar tomas', t_prompts), ('presets de subtítulos', t_subs), ('mundo 3D: escenarios, cámara, luz, personaje en el mundo', t_3d), ('salones 3D, vistas de cámara y tablero que se dibuja', t_salones_y_pizarra), ('exportar a Blender: cámara, paredes, lote y fondo externo', t_blender)]: prueba(n, f)
+             ('prompts para IA e importar tomas', t_prompts), ('presets de subtítulos', t_subs), ('mundo 3D: escenarios, cámara, luz, personaje en el mundo', t_3d), ('salones 3D, vistas de cámara y tablero que se dibuja', t_salones_y_pizarra), ('exportar a Blender: cámara, paredes, lote y fondo externo', t_blender), ('Forge: generar tomas por API (servidor simulado)', t_forge)]: prueba(n, f)
 print('\n' + ('TODO BIEN' if not fallos else f'FALLARON {len(fallos)}: ' + '; '.join(fallos))); sys.exit(1 if fallos else 0)
