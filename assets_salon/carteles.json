@@ -1,0 +1,42 @@
+[
+ {
+  "archivo": "carteles/recta_numerica.png",
+  "titulo": "Recta numérica",
+  "tema": "matematicas"
+ },
+ {
+  "archivo": "carteles/tabla_del_7.png",
+  "titulo": "Tabla del 7",
+  "tema": "matematicas"
+ },
+ {
+  "archivo": "carteles/partes_suma.png",
+  "titulo": "Partes de la suma",
+  "tema": "matematicas"
+ },
+ {
+  "archivo": "carteles/decimales.png",
+  "titulo": "Decimales",
+  "tema": "matematicas"
+ },
+ {
+  "archivo": "carteles/figuras.png",
+  "titulo": "Figuras geométricas",
+  "tema": "matematicas"
+ },
+ {
+  "archivo": "carteles/sistema_solar.png",
+  "titulo": "Sistema solar",
+  "tema": "ciencias"
+ },
+ {
+  "archivo": "carteles/normas.png",
+  "titulo": "Normas del salón",
+  "tema": "convivencia"
+ },
+ {
+  "archivo": "carteles/valor_posicional.png",
+  "titulo": "Valor de posición",
+  "tema": "matematicas"
+ }
+]

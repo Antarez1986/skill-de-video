@@ -203,10 +203,29 @@ def t_forge():
     try: FG.main(['--url', 'http://127.0.0.1:9', '--probar']); assert False, 'debía fallar sin Forge'
     except SystemExit as e: assert 'Forge' in str(e)
 
+def t_carteles():
+    import aulas3d, escenario3d as E3, crear_carteles
+    pos = aulas3d.carteles_disponibles(); assert len(pos) >= 8, 'faltan los carteles de assets_salon (python3 scripts/crear_carteles.py)'
+    for n in ('aula', 'aula_moderna', 'aula_primaria', 'sala_computo', 'aula_grupos'):
+        E = E3.escenario(n); im_ = [d for P in E['planos'] if isinstance(P, dict) for d in P.get('deco', []) if d['t'] == 'imagen']; assert im_, (n, 'sin carteles con imagen')
+        assert all(E3._img(d['ruta']) is not None for d in im_), (n, 'imagen ilegible')
+    d_ = dict(t='imagen', u=(1.0, 1.7), v=(1.2, 2.2), ruta=pos[0]); P = dict(eje='z', zocalo=(.4, .6, .8), arriba=(.9, .9, .8), deco=[d_]); z = np.linspace(1.0, 1.7, 40); y = np.full(40, 1.7); x = np.zeros(40)
+    c, e = E3.m_pared_deco(x, y, z, E3._col((1, 1, 1)), P); fondo = np.array([.9, .9, .8]); assert (np.abs(c - fondo).sum(axis=1) > .1).any(), 'el cartel no cambió el color de la pared'
+    r = R(); im, _ = E3.render('aula', dict(pos=(0, 1.4, 1.0), yaw=.3, pitch=0, fov=70), 120, 200, luz='dia_calido'); assert np.asarray(im).std() > 8
+
+def t_conectores():
+    import conectores as CN
+    assert not CN.verificar(), CN.verificar()
+    cs = CN.cargar(); assert {'canva', 'elevenlabs', 'blender', 'forge', 'drive', 'vidiq'} <= {c['id'] for c in cs}
+    mj = CN.mcp_json(CN.seleccion()); assert mj['mcpServers']['canva'] == {'type': 'http', 'url': 'https://mcp.canva.com/mcp'} and mj['mcpServers']['blender']['command'] == 'uvx' and 'forge' not in mj['mcpServers']
+    assert all(x.startswith('claude mcp add') for x in CN.comandos_claude_code(cs)) and len(CN.comandos_claude_code(cs)) == len(mj['mcpServers'])
+    assert [c['id'] for c in CN.seleccion(paso='voz')] == ['elevenlabs'] and json.load(open(os.path.join(CN.RAIZ, '.mcp.json'), encoding='utf-8')) == mj, '.mcp.json desactualizado (python3 scripts/conectores.py --mcp-json)'
+    d = tempfile.mkdtemp(); dest = os.path.join(d, 'x.json'); assert CN.main(['--mcp-json', dest, '--solo', 'canva', 'drive']) == 0 and list(json.load(open(dest))['mcpServers']) == ['canva', 'drive']
+
 def t_subs():
     assert PRESETS_SUBS['viral']['palabras_por_grupo'] == 1 and PRESETS_SUBS['viral']['color'] == '#ffffff' and PRESETS_SUBS['viral']['color_borde'] == '#000000'
 
 for n, f in [('personaje de palitos (poses × expresiones × props × accesorios)', t_palitos), ('gráficos de producción y luz', t_graficos_luz), ('director de planos', t_director),
              ('guion de luz y color', t_luz), ('audio: ducking, sfx automáticos, medidor', t_audio), ('medidor de ritmo y comparación', t_ritmo),
-             ('prompts para IA e importar tomas', t_prompts), ('presets de subtítulos', t_subs), ('mundo 3D: escenarios, cámara, luz, personaje en el mundo', t_3d), ('salones 3D, vistas de cámara y tablero que se dibuja', t_salones_y_pizarra), ('exportar a Blender: cámara, paredes, lote y fondo externo', t_blender), ('Forge: generar tomas por API (servidor simulado)', t_forge)]: prueba(n, f)
+             ('prompts para IA e importar tomas', t_prompts), ('presets de subtítulos', t_subs), ('mundo 3D: escenarios, cámara, luz, personaje en el mundo', t_3d), ('salones 3D, vistas de cámara y tablero que se dibuja', t_salones_y_pizarra), ('exportar a Blender: cámara, paredes, lote y fondo externo', t_blender), ('Forge: generar tomas por API (servidor simulado)', t_forge), ('carteles con imagen en las paredes de los salones', t_carteles), ('conectores: registro, .mcp.json y comandos', t_conectores)]: prueba(n, f)
 print('\n' + ('TODO BIEN' if not fallos else f'FALLARON {len(fallos)}: ' + '; '.join(fallos))); sys.exit(1 if fallos else 0)

@@ -10,6 +10,7 @@
 Cada salón trae: puntos (pizarra, centro, alumno…), spots donde poner al personaje (junto_pizarra, frente, pasillo, ventana, centro) y vistas de cámara fijas:
   pizarra_frontal · pov_alumno · pov_profesor · esquina_alta · cenital · rasante · tres_cuartos · contraluz
 """
+import json, os
 import numpy as np
 
 COL = (.99, .82, .10), (.99, .82, .10), (.0, .22, .62), (.80, .10, .16)     # bandera de Colombia (arriba → abajo)
@@ -65,9 +66,27 @@ def ventilador(x, y, z): return [_c((x, y, z), (.12, .1, .12), 'metal', (.3, .3,
 def _clamp(p, S, m=.2): return (float(np.clip(p[0], S['x0'] + m, S['x1'] - m)), float(np.clip(p[1], .2, S['y1'] - .1)), float(np.clip(p[2], S['z0'] + m, S['z1'] - m)))
 
 
+def carteles_disponibles():
+    """Carteles de assets_salon/carteles.json cuyo archivo existe (los crea crear_carteles.py; puedes añadir los tuyos)."""
+    base = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets_salon'); ruta = os.path.join(base, 'carteles.json')
+    try: lista = json.load(open(ruta, encoding='utf-8'))
+    except Exception: return []
+    return [e['archivo'] for e in lista if os.path.exists(os.path.join(base, e['archivo']))]
+
+
+def _poner_carteles(E, desfase=0):
+    """Cambia cada rectángulo «cartel» de color por un cartel con imagen, repartiéndolos para que no se repitan en un mismo salón."""
+    pos = carteles_disponibles(); k = desfase
+    if not pos: return
+    for P in E['planos']:
+        if not isinstance(P, dict): continue
+        for i, d in enumerate(P.get('deco', [])):
+            if d['t'] == 'cartel': P['deco'][i] = dict(t='imagen', u=d['u'], v=d['v'], ruta=pos[k % len(pos)]); k += 1
+
+
 def _final(E, bx=None):
     """Completa el salón: tablero, puntos de interés y vistas de cámara fijas."""
-    S = E['sala']; E['pizarra'] = None
+    S = E['sala']; E['pizarra'] = None; _poner_carteles(E, sum(map(ord, E['nombre'])) % 5)
     for k, P in enumerate(E['planos']):
         if isinstance(P, dict):
             for d in P.get('deco', []):

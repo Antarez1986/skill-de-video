@@ -1,0 +1,245 @@
+{
+ "version": 1,
+ "verificado": "2026-12-30",
+ "nota": "URLs y UUIDs tomados del directorio de conectores de claude.ai. En otra cuenta solo hay que pulsar «Conectar» (cada servicio pedirá iniciar sesión). Verifica que las URLs sigan vigentes.",
+ "conectores": [
+  {
+   "id": "elevenlabs",
+   "nombre": "Elevenlabs MCP",
+   "tipo": "remoto-http",
+   "url": "https://api.elevenlabs.io/v1/mcp",
+   "uuid": "0f24bf51-cd91-4d90-b462-fc912f4f8008",
+   "paso": "voz",
+   "para_que": "Voz natural en español (TTS), voces clonadas/diseñadas, efectos de sonido y música.",
+   "herramientas_clave": [
+    "creative_generate_speech",
+    "creative_design_voice",
+    "creative_generate_in_flow (sfx, música)"
+   ],
+   "alternativa_sin_conector": "scripts/voz.py --motor elevenlabs (clave en la variable ELEVENLABS_API_KEY) o --motor edge / kokoro",
+   "notas": "Consume créditos de ElevenLabs. Nunca pegues la clave en archivos."
+  },
+  {
+   "id": "canva",
+   "nombre": "Canva",
+   "tipo": "remoto-http",
+   "url": "https://mcp.canva.com/mcp",
+   "uuid": "eb9240f2-e1c1-43c1-828f-0fda40c22e4c",
+   "paso": "imagen",
+   "para_que": "Carteles, murales, texturas y fondos para las paredes de los salones; miniaturas; diseños con tu marca; exportar a PNG/PDF.",
+   "herramientas_clave": [
+    "generate-image",
+    "create-design",
+    "export-design",
+    "search-brand-templates"
+   ],
+   "alternativa_sin_conector": "scripts/crear_carteles.py (carteles propios dibujados con código) o forge_generar.py",
+   "notas": "Guarda los PNG exportados en assets_salon/carteles/ y regístralos en assets_salon/carteles.json."
+  },
+  {
+   "id": "adobe",
+   "nombre": "Adobe",
+   "tipo": "remoto-http",
+   "url": "https://adobe-creativity.adobe.io/mcp",
+   "uuid": "22854937-9510-4b57-9230-62c820102d8f",
+   "paso": "imagen",
+   "para_que": "Adobe Express/Firefly: imágenes y diseños, edición de imagen, fondos, tipografías, PDF.",
+   "herramientas_clave": [
+    "edit_design",
+    "search_design",
+    "image_remove_background",
+    "font_recommend"
+   ],
+   "alternativa_sin_conector": "crear_carteles.py / Canva / forge_generar.py",
+   "notas": "Requiere cuenta Adobe."
+  },
+  {
+   "id": "picsart",
+   "nombre": "Picsart Media Studio",
+   "tipo": "remoto-http",
+   "url": "https://api.picsart.com/connectors/media-tools/mcp",
+   "uuid": "4f1ba81e-dd57-416e-a0ec-5a64c13ba74c",
+   "paso": "motion",
+   "para_que": "Escenas animadas y gráficos en movimiento, edición de video/imagen, Drive propio de assets, publicación en redes.",
+   "herramientas_clave": [
+    "picsart_scene_*",
+    "picsart_media_*",
+    "picsart_drive_*",
+    "picsart_social_publish"
+   ],
+   "alternativa_sin_conector": "capas del skill (graficos_paso.py, edicion_pro.py)",
+   "notas": "Usa créditos de Picsart."
+  },
+  {
+   "id": "stewdio",
+   "nombre": "Stewdio",
+   "tipo": "remoto-http",
+   "url": "https://mcp.stewdio.ai/mcp",
+   "uuid": "a6b5bfad-cb08-476e-bce8-f198f0c11de8",
+   "paso": "motion",
+   "para_que": "Gráficos animados y composiciones (títulos, infografías) para superponer al video.",
+   "herramientas_clave": [
+    "write_node",
+    "read_node",
+    "capture_node",
+    "show_node"
+   ],
+   "alternativa_sin_conector": "graficos_paso.py (titulo_cine, pasos, linea_tiempo)",
+   "notas": ""
+  },
+  {
+   "id": "cardboard",
+   "nombre": "Cardboard",
+   "tipo": "remoto-http",
+   "url": "https://mcp.cardboard.ai/claude",
+   "uuid": "a09e1c92-62ea-45d4-afa4-30aaaaba2413",
+   "paso": "edicion",
+   "para_que": "Editor de video por línea de tiempo: montar tomas, música con licencia (Epidemic Sound), efectos, subtítulos desde la transcripción, exportar.",
+   "herramientas_clave": [
+    "apply_timeline",
+    "music_search",
+    "caption_from_transcript",
+    "export_video"
+   ],
+   "alternativa_sin_conector": "render_short.py + audio_pro.py",
+   "notas": "Exportaciones según tu plan de Cardboard."
+  },
+  {
+   "id": "descript",
+   "nombre": "Descript",
+   "tipo": "remoto-http",
+   "url": "https://api.descript.com/v2/mcp/claude",
+   "uuid": "adcb61d5-8738-4724-a8e9-9cca7d525c3c",
+   "paso": "edicion",
+   "para_que": "Edición por transcripción, limpieza de audio, clips cortos para redes, publicar.",
+   "herramientas_clave": [
+    "prompt_project_agent",
+    "create_social_clips",
+    "transcribe_audio_video",
+    "publish_project"
+   ],
+   "alternativa_sin_conector": "voz.py + alinear_voz.py + render_short.py",
+   "notas": ""
+  },
+  {
+   "id": "videodb",
+   "nombre": "VideoDB",
+   "tipo": "remoto-http",
+   "url": "https://mcp.videodb.io/mcp",
+   "uuid": "8eac3103-f5e2-40ad-8cb7-7b73eee364a7",
+   "paso": "edicion",
+   "para_que": "Analizar y buscar dentro de videos, subtítulos, recortes y montajes en la nube.",
+   "herramientas_clave": [
+    "understand_video",
+    "add_subtitles",
+    "render_timeline",
+    "generate_clip"
+   ],
+   "alternativa_sin_conector": "medidor_ritmo.py + ffmpeg local",
+   "notas": ""
+  },
+  {
+   "id": "hyperframes",
+   "nombre": "HyperFrames by HeyGen",
+   "tipo": "remoto-http",
+   "url": "https://mcp.heygen.com/mcp/hyperframes",
+   "uuid": "275b944b-60a0-4f0d-9e55-0c0e5927a5c7",
+   "paso": "motion",
+   "para_que": "Videos y animaciones generados por descripción y composiciones tipo HTML renderizadas a video.",
+   "herramientas_clave": [
+    "compose",
+    "render_video",
+    "get_render_status"
+   ],
+   "alternativa_sin_conector": "mundo3d + render_short.py",
+   "notas": ""
+  },
+  {
+   "id": "opus",
+   "nombre": "AI Producer by OpusClip",
+   "tipo": "remoto-http",
+   "url": "https://producer.opus.pro/api/mcp",
+   "uuid": "3944f79f-c1a8-40ef-9f8e-d24f6d0f3f08",
+   "paso": "edicion",
+   "para_que": "Editor con IA: cortes, subtítulos, b-roll, efectos de sonido, exportación vertical.",
+   "herramientas_clave": [
+    "start_transcribe_project",
+    "build_captions",
+    "find_broll",
+    "place_sound_effects",
+    "start_export"
+   ],
+   "alternativa_sin_conector": "autopulir.py + subtítulos del skill",
+   "notas": "Usa créditos de OpusClip."
+  },
+  {
+   "id": "vidiq",
+   "nombre": "vidIQ",
+   "tipo": "remoto-http",
+   "url": "https://mcp.vidiq.com/mcp",
+   "uuid": "dc5bb20f-6ebd-4dbe-a47e-c2d20fa25acc",
+   "paso": "publicar",
+   "para_que": "Investigar palabras clave, títulos y miniaturas que funcionan en YouTube, y medir resultados.",
+   "herramientas_clave": [
+    "vidiq_keyword_research",
+    "vidiq_generate_titles",
+    "vidiq_score_thumbnail",
+    "vidiq_channel_analytics"
+   ],
+   "alternativa_sin_conector": "references/07-politica-youtube.md (manual)",
+   "notas": "Requiere cuenta vidIQ."
+  },
+  {
+   "id": "drive",
+   "nombre": "Google Drive",
+   "tipo": "remoto-http",
+   "url": "https://drivemcp.googleapis.com/mcp/v1",
+   "uuid": "b89f7865-a755-4f86-8062-c3bd651740ce",
+   "paso": "almacenamiento",
+   "para_que": "Guardar y compartir los videos y assets pesados (el repo no debe llevar MP4 grandes).",
+   "herramientas_clave": [
+    "search_files",
+    "create_file",
+    "download_file_content"
+   ],
+   "alternativa_sin_conector": "carpeta local + GitHub (solo archivos < 100 MB)",
+   "notas": ""
+  },
+  {
+   "id": "blender",
+   "nombre": "Blender (servidor MCP oficial de Blender Lab)",
+   "tipo": "local-stdio",
+   "comando": "uvx",
+   "argumentos": [
+    "--from",
+    "git+https://projects.blender.org/lab/blender_mcp.git#subdirectory=mcp",
+    "blender-mcp"
+   ],
+   "url": null,
+   "uuid": null,
+   "paso": "3d",
+   "para_que": "Fondos 3D con calidad de estudio: luz, sombras y materiales reales; el skill los compone (blender_preparar.py / blender_escena.py).",
+   "herramientas_clave": [
+    "ejecutar Python en Blender",
+    "consultar escena",
+    "render"
+   ],
+   "alternativa_sin_conector": "mundo3d (motor propio)",
+   "notas": "Instalar con conectar_blender_claude.ps1 (Blender 5.1+). Ejecuta código de la IA en Blender: trabaja sobre copias."
+  },
+  {
+   "id": "forge",
+   "nombre": "Stable Diffusion WebUI Forge (API local)",
+   "tipo": "api-local",
+   "url": "http://127.0.0.1:7860",
+   "uuid": null,
+   "paso": "imagen",
+   "para_que": "Generar imágenes de las tomas en tu propio equipo (gratis, sin conector).",
+   "herramientas_clave": [
+    "/sdapi/v1/txt2img"
+   ],
+   "alternativa_sin_conector": "—",
+   "notas": "Arrancar Forge con --api. Script: scripts/forge_generar.py."
+  }
+ ]
+}

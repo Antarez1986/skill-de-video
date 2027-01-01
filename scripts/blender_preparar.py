@@ -12,7 +12,7 @@ y genera el tablero animado como secuencia de imágenes. Blender renderiza con l
         → pone "fondo": "tomas/toma_NN" en cada capa mundo3d con render listo; después render_short.py como siempre.
 Los personajes (palitos) NO se renderizan en Blender: el skill los coloca encima usando la MISMA cámara, así que encajan en la perspectiva.
 """
-import argparse, json, math, os, sys
+import argparse, copy, json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 
@@ -39,7 +39,11 @@ def preparar(sb, tiempos, salida, fps=30):
         m3 = next((c for c in e['capas'] if c.get('tipo') == 'mundo3d'), None)
         if not m3: continue
         a, b = tt[i - 1] if tt else (0.0, e.get('dur', 4.0)); dur = b - a; n = max(1, int(math.ceil(dur * fps)))
-        E = E3.escenario(m3.get('escenario', 'aula')); LZ = E3.LUCES.get(m3.get('luz', 'dia_calido'), E3.LUCES['dia_calido'])
+        E = copy.deepcopy(E3.escenario(m3.get('escenario', 'aula')))
+        for P in E['planos']:       # las imágenes de los carteles viajan con ruta absoluta (Blender no conoce assets_salon/)
+            for d_ in (P.get('deco', []) if isinstance(P, dict) else []):
+                if d_['t'] == 'imagen': d_['ruta'] = os.path.abspath(d_['ruta'] if os.path.isabs(d_['ruta']) else os.path.join(E3.ASSETS, d_['ruta'])).replace('\\', '/')
+        LZ = E3.LUCES.get(m3.get('luz', 'dia_calido'), E3.LUCES['dia_calido'])
         cm = m3.get('camara3d') or {}
         datos = dict(indice=i, fps=fps, frames=n, dur=dur, escenario=E, luz=LZ, luz_nombre=m3.get('luz', 'dia_calido'), camara3d=cm, enfoque=m3.get('enfoque'), desenfoque=m3.get('desenfoque', .5),
                      pizarra_frames=None)

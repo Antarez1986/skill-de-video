@@ -170,6 +170,12 @@ def decorado(datos, idx, S, d, P):
     elif t == 'mapa':
         a, c_ = d['u']; v0, v1 = d['v']; quad(a - .03, c_ + .03, v0 - .03, v1 + .03, material('mapa_borde', (.9, .9, .85), .8)); quad(a, c_, v0, v1, material('mapa_mar', (.55, .78, .95), .8))
         for fx, fy, fw, fh in ((.1, .3, .35, .35), (.5, .45, .3, .4), (.25, .65, .2, .2)): quad(a + (c_ - a) * fx, a + (c_ - a) * (fx + fw), v0 + (v1 - v0) * fy, v0 + (v1 - v0) * (fy + fh), material('mapa_tierra', (.45, .72, .4), .9))
+    elif t == 'imagen':
+        a, c_ = d['u']; v0, v1 = d['v']; quad(a - .03, c_ + .03, v0 - .03, v1 + .03, material('marco_cartel', (.96, .95, .9), .8))
+        if os.path.exists(d['ruta']):
+            m = material('cartel_' + os.path.basename(d['ruta']), (1, 1, 1), .8); nt = m.node_tree; tex = nt.nodes.new('ShaderNodeTexImage'); tex.image = bpy.data.images.load(d['ruta']); nt.links.new(tex.outputs['Color'], nt.nodes['Principled BSDF'].inputs['Base Color'])
+            ob = malla('cartel', [(punto_pared(idx, S, a, v0, .008), punto_pared(idx, S, c_, v0, .008), punto_pared(idx, S, c_, v1, .008), punto_pared(idx, S, a, v1, .008))], m); uv = ob.data.uv_layers.new(name='UV')
+            for loop, coord in zip(ob.data.loops, ((0, 0), (1, 0), (1, 1), (0, 1))): uv.data[loop.index].uv = coord
     elif t == 'circ':
         u, v, r = d['u'], d['v'], d['r']; pts = [punto_pared(idx, S, u + r * math.cos(2 * math.pi * k / 24), v + r * math.sin(2 * math.pi * k / 24), off) for k in range(24)]; malla('reloj', [tuple(pts)], material('reloj', (.98, .98, .98), .6))
         quad(u - .01, u + .01, v, v + r * .8, material('manecilla', (.1, .1, .1), .6), .008); quad(u, u + r * .6, v - .01, v + .01, material('manecilla', (.1, .1, .1), .6), .008)

@@ -1,0 +1,60 @@
+{
+  "mcpServers": {
+    "elevenlabs": {
+      "type": "http",
+      "url": "https://api.elevenlabs.io/v1/mcp"
+    },
+    "canva": {
+      "type": "http",
+      "url": "https://mcp.canva.com/mcp"
+    },
+    "adobe": {
+      "type": "http",
+      "url": "https://adobe-creativity.adobe.io/mcp"
+    },
+    "picsart": {
+      "type": "http",
+      "url": "https://api.picsart.com/connectors/media-tools/mcp"
+    },
+    "stewdio": {
+      "type": "http",
+      "url": "https://mcp.stewdio.ai/mcp"
+    },
+    "cardboard": {
+      "type": "http",
+      "url": "https://mcp.cardboard.ai/claude"
+    },
+    "descript": {
+      "type": "http",
+      "url": "https://api.descript.com/v2/mcp/claude"
+    },
+    "videodb": {
+      "type": "http",
+      "url": "https://mcp.videodb.io/mcp"
+    },
+    "hyperframes": {
+      "type": "http",
+      "url": "https://mcp.heygen.com/mcp/hyperframes"
+    },
+    "opus": {
+      "type": "http",
+      "url": "https://producer.opus.pro/api/mcp"
+    },
+    "vidiq": {
+      "type": "http",
+      "url": "https://mcp.vidiq.com/mcp"
+    },
+    "drive": {
+      "type": "http",
+      "url": "https://drivemcp.googleapis.com/mcp/v1"
+    },
+    "blender": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://projects.blender.org/lab/blender_mcp.git#subdirectory=mcp",
+        "blender-mcp"
+      ]
+    }
+  }
+}

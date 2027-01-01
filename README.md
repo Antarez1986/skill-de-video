@@ -30,3 +30,6 @@ powershell -ExecutionPolicy Bypass -File .\instalar_windows.ps1    # una sola ve
 .\skill.ps1 director.py -s shorts\mi-video\storyboard.json -t shorts\mi-video\tiempos.json --validar
 ```
 Fondos 3D de calidad de estudio con Blender 5.1+: ver `references/28-nivel-a-direccion.md`, sección 9.
+
+## Conectores (otra cuenta: solo conectar)
+Registro en `conectores/` y `.mcp.json`. Guía: `conectores/LEEME.md`. Prompt para mejorar los salones con Canva/Adobe/Picsart/Forge/Blender: `conectores/prompt_entornos.md`.

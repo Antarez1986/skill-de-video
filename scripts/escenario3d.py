@@ -8,7 +8,7 @@
 Los personajes 2D se colocan como «carteles» en el mundo con `proyectar()` (escala y posición según la distancia).
 Cada escenario define: sala (cuarto cerrado) o exterior, cajas (muebles, árboles, edificios), ventanas con sol, lámparas, puntos de interés y zona permitida de cámara.
 """
-import math
+import math, os
 import numpy as np
 from PIL import Image, ImageFilter
 
@@ -18,6 +18,19 @@ def base_camara(yaw, pitch, roll):
     fwd = np.array([sy * cp, sp, cy * cp]); der = np.cross([0, 1, 0], fwd); der /= np.linalg.norm(der); arr = np.cross(fwd, der)
     cr, sr = math.cos(roll), math.sin(roll)
     return der * cr + arr * sr, -der * sr + arr * cr, fwd
+
+
+ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets_salon')
+_IMG = {}
+
+
+def _img(ruta):
+    """Imagen (RGBA 0-1) de un cartel: ruta absoluta o relativa a assets_salon/. None si no se puede leer."""
+    p = ruta if os.path.isabs(ruta) else os.path.join(ASSETS, ruta)
+    if p not in _IMG:
+        try: _IMG[p] = np.asarray(Image.open(p).convert('RGBA'), np.float32) / 255.0
+        except Exception: _IMG[p] = None
+    return _IMG[p]
 
 
 def _h(a): return (np.sin(a * 127.1 + 311.7) * 43758.5453) % 1.0
@@ -123,6 +136,14 @@ def m_pared_deco(x, y, z, col, P):
             pers = d.get('persiana', 0)
             if pers > 0:
                 lim = v1 - (v1 - v0) * pers; sl = vid & (y > lim); c[sl] = _col((.93, .90, .80)); e[sl] = 0; c[sl & (np.abs(y / .045 % 1 - .5) > .38)] *= .75
+        elif t == 'imagen':          # cartel/mural con una imagen (PNG/JPG): se recorta para cubrir el rectángulo sin deformarla
+            c[(u > a - .03) & (u < b + .03) & (y > v0 - .03) & (y < v1 + .03)] = _col((.96, .95, .90)); arr = _img(d['ruta'])
+            if arr is None or not m.any(): c[m] = _col((.8, .8, .82))
+            else:
+                Ht, Wt = arr.shape[:2]; su = (u[m] - a) / (b - a); sv = (v1 - y[m]) / (v1 - v0); ra, ri = (b - a) / (v1 - v0), Wt / Ht
+                if ra > ri: sv = .5 + (sv - .5) * (ri / ra)
+                else: su = .5 + (su - .5) * (ra / ri)
+                px = arr[np.clip((sv * (Ht - 1)).astype(int), 0, Ht - 1), np.clip((su * (Wt - 1)).astype(int), 0, Wt - 1)]; al = px[:, 3:4]; c[m] = px[:, :3] * al + c[m] * (1 - al)
         elif t == 'pizarra':
             ver = d.get('tipo', 'verde') == 'verde'; marco = (u > a - fr) & (u < b + fr) & (y > v0 - fr) & (y < v1 + fr); c[marco] = _col((.62, .42, .25) if ver else (.80, .80, .82))
             base = _col((.13, .31, .24)) if ver else _col((.96, .96, .95)); c[m] = base
